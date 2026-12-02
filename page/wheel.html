@@ -75,7 +75,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 }
 .side{display:grid;gap:14px;align-self:stretch;align-content:start}
 @media(min-width:961px){.side #filters{position:sticky;top:16px;z-index:1}}
-.float{position:absolute;z-index:6;width:min(340px,46%);pointer-events:none;box-shadow:0 14px 40px #0e2a1438,0 2px 8px #0e2a1424;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.float{position:fixed;z-index:15;box-sizing:border-box;pointer-events:none;box-shadow:0 14px 40px #0e2a1438,0 2px 8px #0e2a1424;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .float.on{opacity:1;transform:none}
 .float .count{margin-bottom:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow2)}
@@ -276,7 +276,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 </div></header>
 <main>
 <section class="band" style="padding-top:6px" id="garden"><div class="wrap stage">
-<div class="wheelbox"><div class="panel float" id="float" hidden aria-hidden="true"></div><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><button class="fsb" id="fsb" type="button">⛶ Full screen</button><h3>Find and filter</h3>
@@ -355,6 +355,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <ul class="wild" id="wild"></ul>
 </div></section>
 </main>
+<div class="panel float" id="float" hidden aria-hidden="true"></div>
 <div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
 <section class="band" style="padding-top:8px" id="packets"><div class="wrap">
 <h2>Seed packets: languages for writing an event model</h2>
@@ -626,10 +627,10 @@ const floatOn=()=>matchMedia('(min-width: 961px) and (hover: hover)').matches;
 const FL=document.getElementById('float');let flT=null;
 const flHide=()=>{clearTimeout(flT);FL.classList.remove('on');flT=setTimeout(()=>{if(!FL.classList.contains('on'))FL.hidden=true},160)};
 const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;
- const box=FL.parentElement.getBoundingClientRect(),r=t.getBoundingClientRect(),cx=r.left+r.width/2-box.left,cy=r.top+r.height/2-box.top;
- const w=FL.offsetWidth,h=FL.offsetHeight,gap=Math.max(r.width,r.height)/2+18;
- let x=cx<box.width/2?cx+gap:cx-gap-w;x=Math.max(6,Math.min(x,box.width-w-6));
- let y=cy-h/2;y=Math.max(6,Math.min(y,box.height-h-6));FL.style.left=x+'px';FL.style.top=y+'px';requestAnimationFrame(()=>FL.classList.add('on'))};
+ const f=document.getElementById('filters').getBoundingClientRect(),fs=document.body.classList.contains('fs')||!f.width;
+ if(fs){FL.style.left='';FL.style.right='16px';FL.style.top='76px';FL.style.width='340px';FL.style.minHeight=''}
+ else{FL.style.right='';FL.style.left=f.left+'px';FL.style.top=Math.max(f.top,8)+'px';FL.style.width=f.width+'px';FL.style.minHeight=Math.min(f.height,innerHeight-16)+'px'}
+ requestAnimationFrame(()=>FL.classList.add('on'))};
 const peek=(fn,arg,t)=>{if(!floatOn()||!t){fn(arg);return}fn(arg);const html=now.innerHTML;show(null);flShow(html,t)};
 const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
 const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
