@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <rect width="512" height="512" fill="#2f5a36"/>
+ <circle cx="256" cy="256" r="200" fill="#e9efdc"/>
+ <path d="M256 56A200 200 0 0 1 429.2 356L256 256Z" fill="#cde3b2"/>
+ <path d="M429.2 356A200 200 0 0 1 82.8 356L256 256Z" fill="#cfe0f2"/>
+ <path d="M82.8 356A200 200 0 0 1 256 56L256 256Z" fill="#ecc6a3"/>
+ <circle cx="256" cy="256" r="200" fill="none" stroke="#c2ad83" stroke-width="14"/>
+ <ellipse cx="256" cy="372" rx="70" ry="14" fill="#1f3d25" opacity=".25"/>
+ <path d="M244 372V270q0-14 12-22q12 8 12 22v102z" fill="#7a5232"/>
+ <circle cx="256" cy="210" r="96" fill="#3f8a4a"/><circle cx="214" cy="190" r="58" fill="#4c9a57"/><circle cx="296" cy="182" r="54" fill="#4c9a57"/>
+ <g font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#fff">
+  <circle cx="200" cy="236" r="27" fill="#5f9f50" stroke="#fff" stroke-width="4"/><text x="200" y="247">E</text>
+  <circle cx="256" cy="176" r="27" fill="#3f7fbf" stroke="#fff" stroke-width="4"/><text x="256" y="187">V</text>
+  <circle cx="312" cy="236" r="27" fill="#c4743f" stroke="#fff" stroke-width="4"/><text x="312" y="247">E</text>
+ </g>
+</svg>
