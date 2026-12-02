@@ -1,0 +1,71 @@
+{
+  "name": "EVE Template",
+  "beds": [
+    "modeling",
+    "slices",
+    "sourcing"
+  ],
+  "placement": "sleeping-bag",
+  "what": "A GitHub template for vibe coding responsibly: plan your app with your AI in an Event Book you can comment on, tick each slice Refined, then the AI builds it slice by slice, tests first, while you watch each Given/When/Then turn green. The app is plain JavaScript and keeps its events in the browser. The map maker's own, camping by the tent.",
+  "url": "https://jocelynenglund.github.io/itsybit-eve-template/",
+  "maintainer": "The maker of this map",
+  "family": "",
+  "ecosystem": "JavaScript (Node 18+, nothing to install); works with Claude Code, Cursor, Codex or any assistant that reads AGENTS.md",
+  "status": "beta, active (v2026-11-14.3)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "Built for AI assistants: they plan in the Event Book, answer your comments, and build each refined slice test-first",
+  "event_model_in_repo": "Yes: the plan is plan/model.json in your repo, with your feedback rounds and test results (plan/built.json) beside it.",
+  "event_modeling_native": true,
+  "integrations": "Exports the plan to EM-Studio (eventmodelers.ai)",
+  "confidence": "high",
+  "logo": "logos/eve-template.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "How it goes",
+        "url": "https://jocelynenglund.github.io/itsybit-eve-template/"
+      }
+    ],
+    "slices": [
+      {
+        "label": "Template on GitHub",
+        "url": "https://github.com/jocelynenglund/itsybit-eve-template"
+      }
+    ]
+  },
+  "sources": [
+    "https://jocelynenglund.github.io/itsybit-eve-template/",
+    "https://github.com/jocelynenglund/itsybit-eve-template",
+    "https://github.com/jocelynenglund/itsybit-eve-template/blob/main/eve/AGENTS.md",
+    "https://github.com/jocelynenglund/itsybit-eve-template/blob/main/plan/README.md"
+  ],
+  "people": [
+    {
+      "name": "Jocelyn Englund",
+      "role": "maker",
+      "url": "https://www.linkedin.com/in/jenglund/"
+    }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/jocelynenglund/itsybit-eve-template/issues"
+    }
+  ],
+  "news": [],
+  "languages": [
+    "JavaScript"
+  ],
+  "storage": [
+    "In the browser"
+  ],
+  "is_store": false
+}
