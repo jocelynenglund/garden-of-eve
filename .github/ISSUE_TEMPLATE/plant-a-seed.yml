@@ -1,0 +1,28 @@
+name: Plant a seed
+description: A tool, library or service for Event Modeling, vertical slices or event sourcing that the garden is missing
+title: "Seed: "
+labels: [seed]
+body:
+  - type: input
+    id: name
+    attributes: {label: Name, description: "The product's name"}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: Website, description: Its own site or repo}
+    validations: {required: true}
+  - type: checkboxes
+    id: beds
+    attributes:
+      label: Which beds does it grow in?
+      description: Tick each part it covers itself
+      options:
+        - label: Event modeling (you draw or edit an event model in it)
+        - label: Vertical slices (it builds or hosts slices of a system)
+        - label: Event sourcing (it stores events or builds on an event store)
+  - type: input
+    id: docs
+    attributes: {label: Docs links, description: "Pages showing how it does each part (optional)"}
+  - type: textarea
+    id: notes
+    attributes: {label: Anything else, description: "Licence, DCB support, AI features, who makes it"}

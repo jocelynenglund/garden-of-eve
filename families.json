@@ -1,0 +1,35 @@
+[
+ {"name":"JasperFx (Critter Stack)","offerings":[
+  {"n":"Marten","parts":["sourcing"],"planted":"Marten","note":"Event store and document DB on PostgreSQL, with DCB"},
+  {"n":"Wolverine","parts":["slices"],"planted":"Wolverine","note":"Handlers, HTTP endpoints, messaging"},
+  {"n":"Polecat","parts":["sourcing"],"planted":"Polecat","note":"Event store on SQL Server, with DCB"},
+  {"n":"AI Skills","parts":["slices"],"note":"Paid: import an eventmodelers.ai board into specs and scaffold slices"},
+  {"n":"CritterWatch","parts":[],"note":"Paid monitoring console; draws the running system as an event model"},
+  {"n":"Stoat","parts":[],"note":"0.6.0 public preview: plans for agents, draws the model beside them"}]},
+ {"name":"Axoniq","offerings":[
+  {"n":"Axon Framework","parts":["slices","sourcing"],"planted":"Axon Framework (Axoniq)","note":"Commands, events, queries and event sourcing on the JVM, with DCB"},
+  {"n":"Axon Server","parts":["sourcing"],"planted":"Axon Server","note":"Event store and message router, with DCB"},
+  {"n":"Developer Agent","parts":["slices"],"note":"Axoniq Platform: generates features from specifications"},
+  {"n":"Insights","parts":[],"note":"Axoniq Platform: ask your event history in natural language"},
+  {"n":"Capture / Clarity","parts":[],"note":"Private preview: mines legacy systems for business facts"}]},
+ {"name":"Nebulit","offerings":[
+  {"n":"EM-Studio","parts":["modeling","slices","sourcing"],"planted":"EM-Studio (Nebulit)","note":"Event Modeling board; build kits implement slices on your stack"},
+  {"n":"Eventmodeling app for Miro","parts":["modeling"],"note":"Event Modeling inside Miro"},
+  {"n":"Build kits","parts":["slices","sourcing"],"note":"Agents implement slices for Axon, Kurrent, Marten, Node, Python"}]},
+ {"name":"Cratis","offerings":[
+  {"n":"Screenplay","parts":["modeling"],"planted":"Cratis","note":"Text language for event models that generates code"},
+  {"n":"Studio","parts":["modeling"],"note":"Paid shared modeling workspace, in beta"},
+  {"n":"Arc","parts":["slices"],"note":"MIT: ASP.NET Core commands and queries, one slice per pattern"},
+  {"n":"Chronicle","parts":["sourcing"],"note":"MIT event store with projections, partial DCB"}]},
+ {"name":"prooph software","offerings":[
+  {"n":"prooph board","parts":["modeling"],"planted":"prooph board","note":"Event Modeling board with an MCP API for agents"},
+  {"n":"Cody Engine","parts":["slices","sourcing"],"note":"MIT: generates a TypeScript/React app with an event store"},
+  {"n":"Cody SDK","parts":["slices"],"note":"MIT: write your own generator for any stack"}]},
+ {"name":"Kurrent","offerings":[
+  {"n":"KurrentDB","parts":["sourcing"],"planted":"KurrentDB (formerly EventStoreDB)","note":"Stream-based event store, source-available"},
+  {"n":"Kurrent Cloud","parts":["sourcing"],"note":"Managed KurrentDB"},
+  {"n":"Capacitor","parts":[],"note":"Shared memory for coding agents, built on KurrentDB"}]},
+ {"name":"the native web","offerings":[
+  {"n":"EventSourcingDB","parts":["sourcing"],"planted":"EventSourcingDB","note":"Event store with DCB and an MCP server"},
+  {"n":"ESDM","parts":["modeling"],"planted":"ESDM (Event-Sourced Domain Modeling)","note":"YAML domain-model language kept in the repo"}]}
+]
