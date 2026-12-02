@@ -476,7 +476,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 </div></section>
 </main>
 <div class="panel float" id="float" hidden aria-hidden="true"></div>
-<div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
+<div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fspin" type="button" hidden></button><button id="fsshot" type="button">Share image</button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
 
 
 <footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a> The gardener tends this in their free time, so updates may be slow.</div></footer>
@@ -915,16 +915,24 @@ document.getElementById('notes').innerHTML=NOTES.map(n=>`<div class="note"><h3>$
  LN.forEach(l=>h+=stone(l,lx[l],ly(l,yL,sL,LN),'ln'));DB.forEach(d=>h+=stone(d,dx[d],ly(d,yD,sD,DB),'db'));
  P.forEach(o=>{const p=o.p;h+=`<g class="sp" tabindex="0" role="button" data-p="${o.i}" transform="translate(${o.x} ${yP})"><title>${esc(p.n)}: ${esc([p.ln.join(', '),p.db.join(', ')].filter(Boolean).join(' · '))}</title><line y1="18" y2="${soilY-yP+4}" style="stroke:var(--hedge1)" stroke-width="2"/><circle class="ring" r="15"/>${p.lg?`<image href="${p.lg}" x="-11" y="-11" width="22" height="22"/>`:''}<text class="pn" transform="translate(4 -22) rotate(-50)">${esc(sn(p.n))}</text></g>`});
  SV.setAttribute('viewBox',`0 0 ${W0} ${H}`);SV.innerHTML=h;
+ const pins=new Set();
+ const litP=i=>{SV.querySelectorAll(`[data-p="${i}"]`).forEach(e=>e.classList.add('on'));const p=D[i];[...p.ln,...p.db,...p.vx.map(k=>k.v)].forEach(s=>SV.querySelectorAll(`.stn[data-s="${CSS.escape(s)}"],.knot[data-s="${CSS.escape(s)}"]`).forEach(e=>e.classList.add('on')))};
  const hov=(sel)=>{SV.classList.toggle('hov',!!sel);SV.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel)return;
-  if(sel.p!=null){SV.querySelectorAll(`[data-p="${sel.p}"]`).forEach(e=>e.classList.add('on'));const p=D[sel.p];[...p.ln,...p.db,...p.vx.map(k=>k.v)].forEach(s=>SV.querySelectorAll(`.stn[data-s="${CSS.escape(s)}"],.knot[data-s="${CSS.escape(s)}"]`).forEach(e=>e.classList.add('on')))}
+  if(sel.ps){sel.ps.forEach(litP);return}
+  if(sel.p!=null){litP(sel.p);pins.forEach(litP)}
   else{SV.querySelectorAll(`[data-s="${CSS.escape(sel.s)}"]`).forEach(e=>{e.classList.add('on');if(e.dataset.p)SV.querySelector(`.sp[data-p="${e.dataset.p}"]`).classList.add('on')})}};
- const picked=()=>f.ln||f.db?{s:f.ln||f.db}:null;
+ const picked=()=>f.ln||f.db?{s:f.ln||f.db}:pins.size?{ps:[...pins]}:null;
+ const fpin=document.getElementById('fspin');
+ const syncPin=()=>{const n=[...pins].map(i=>D[i].n.replace(/\s*\(.*?\)/g,''));fpin.hidden=!n.length;fpin.textContent=n.join(' + ')+' ✕';fpin.setAttribute('aria-label','Stop lighting the roots of '+n.join(' and '));hov(picked())};
+ fpin.onclick=()=>{pins.clear();syncPin()};
+ window.soilPin=a=>{pins.clear();a.forEach(i=>pins.add(i));syncPin()};
+ window.soilWhat=()=>f.ln||f.db?'Everything growing in '+(f.ln||f.db):pins.size?[...pins].map(i=>D[i].n.replace(/\s*\(.*?\)/g,'')).join(' + ')+': roots':'Underground: languages and databases';
  SV.addEventListener('pointerover',e=>{const g=e.target.closest('.sp,.stn,.knot');hov(g?(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s}):picked())});
  SV.addEventListener('pointerleave',()=>hov(picked()));
  SV.addEventListener('focusin',e=>{const g=e.target.closest('.sp,.stn');if(g)hov(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s})});
  SV.addEventListener('focusout',()=>hov(picked()));
  const pick=(k,s)=>{const o=k==='ln'?'db':'ln';f[k]=f[k]===s?null:s;filt();if(document.body.classList.contains('fs-under')&&f[k]){document.getElementById('fsflip').click();return}if(f[k])document.getElementById('wheel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
- const act=e=>{const g=e.target.closest('.sp,.stn');if(!g)return;if(g.dataset.p!=null)open(+g.dataset.p);else pick(g.dataset.k,g.dataset.s)};
+ const act=e=>{const g=e.target.closest('.sp,.stn');if(!g)return;if(g.dataset.p!=null){pins.clear();pins.add(+g.dataset.p);syncPin();open(+g.dataset.p)}else pick(g.dataset.k,g.dataset.s)};
  SV.addEventListener('click',act);SV.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
  // phones: the same stones as chips
  const chips=(t,k,L)=>`<div><h3>${t}</h3><div class="chips">${L.map(s=>`<button class="chip" data-${k}="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div></div>`;
@@ -1000,7 +1008,7 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
  function drawCard(){const c=cur();
   document.getElementById('mycard').innerHTML=`<div class="ch"><b>${esc(title())}</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}${r.pv?' <span class="pvt">'+LOCK+'private</span>':''}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE</small><b>#evestack</b></div>`;
   document.getElementById('btxt').textContent=text();
-  W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));c.forEach((i,k)=>{if(own[k]==null)W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk')})}
+  W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));c.forEach((i,k)=>{if(own[k]==null)W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk')});window.soilPin?.([...new Set(c.filter((i,k)=>own[k]==null))])}
  bnd.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f){const j=+f.dataset.k,n=T[j].length;at[j]=(at[j]+ +f.dataset.d+n)%n;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="${f.dataset.d}"]`).focus();return}
   const a=e.target.closest('[data-all]');if(a){setAll(+a.dataset.all);return}
   const on=e.target.closest('[data-ownon]');if(on){const j=+on.dataset.ownon;own[j]='';draw();document.getElementById('own'+j).focus();return}
@@ -1030,13 +1038,35 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
  bsh.onclick=async()=>{const f=new File([await png()],'my-eve-stack.png',{type:'image/png'});const d={text:text(),files:[f]};try{await navigator.share(navigator.canShare?.(d)?d:{text:text()})}catch{}};
  document.getElementById('brn').onclick=()=>{at=T.map(L=>Math.floor(Math.random()*L.length));draw()};
  document.getElementById('bndx').onclick=()=>bnd.close();
- const opener=document.getElementById('spine');opener.onclick=()=>{draw();bnd.showModal()};
- bnd.addEventListener('close',()=>{W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'))});
  const qs=new URLSearchParams(location.search).get('stack');
+ const opener=document.getElementById('spine');opener.onclick=()=>{draw();bnd.showModal()};
+ bnd.addEventListener('close',()=>{W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));if(!qs)window.soilPin?.([])});
  if(qs){const ids=qs.split(',');ids.slice(0,3).forEach((s,k)=>{const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});draw();
-  const keep=()=>cur().forEach(i=>W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk'));keep();bnd.addEventListener('close',keep);}}
+  const keep=()=>cur().forEach(i=>W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk'));keep();bnd.addEventListener('close',keep);}
+ window.stackWhat=()=>{const r=rows();return r.length===1?r[0].n+' for all three':r.map(x=>x.n).join(' + ')};window.stackLit=()=>!!W.querySelector('.p.stk')}
 }
 
+// full screen: share the view as an image (what is lit stays lit)
+{const SP=['stop-color','stop-opacity','flood-color','flood-opacity','lighting-color','fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-opacity','stroke-linejoin','stroke-linecap','paint-order','opacity','display','visibility','filter','font-family','font-size','font-weight','font-style','letter-spacing','text-anchor','dominant-baseline','text-transform','scale','transform-origin','transform-box'];
+ async function shot(){const under=document.body.classList.contains('fs-under'),src=document.getElementById(under?'under':'wheel');await document.fonts.ready;
+  const cl=src.cloneNode(true),A=[src,...src.querySelectorAll('*')],B=[cl,...cl.querySelectorAll('*')];
+  A.forEach((e,i)=>{const cs=getComputedStyle(e);B[i].setAttribute('style',SP.map(k=>k+':'+cs.getPropertyValue(k).replace(/url\("?[^)"]*#([^)"]+)"?\)/g,'url(#$1)')).join(';'));B[i].removeAttribute('class')});
+  const vb=src.viewBox.baseVal,defs=document.querySelector('body>svg[width="0"]');if(defs)cl.insertAdjacentHTML('afterbegin',defs.innerHTML);
+  const bg=getComputedStyle(document.body).backgroundColor;cl.insertAdjacentHTML('afterbegin',`<rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="${bg}"/>`);
+  const Wd=1600,Hd=Math.round(Wd*vb.height/vb.width);cl.setAttribute('width',Wd);cl.setAttribute('height',Hd);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));
+  const img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url});
+  const F=96,cv=document.createElement('canvas');cv.width=Wd;cv.height=Hd+F;const g=cv.getContext('2d');g.drawImage(img,0,0,Wd,Hd);URL.revokeObjectURL(url);
+  g.fillStyle='#17301c';g.fillRect(0,Hd,Wd,F);const what=under?window.soilWhat():(window.stackLit?.()?window.stackWhat():'The landscape of the Event modeling · Vertical slices · Event sourcing stack');
+  g.fillStyle='#eef5e9';g.font='400 34px "Young Serif", Georgia, serif';g.fillText('The Garden of EVE',40,Hd+44);g.fillStyle='#a8c9a6';g.font='500 22px Figtree, sans-serif';
+  let t=what;while(g.measureText(t).width>Wd-360&&t.length>8)t=t.slice(0,-2);if(t!==what)t=t.trim()+'…';g.fillText(t,40,Hd+76);
+  g.fillStyle='#f2c98a';g.font='700 32px Figtree, sans-serif';g.textAlign='right';g.fillText('#evestack',Wd-40,Hd+58);
+  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),what,name:under?'garden-of-eve-underground.png':'garden-of-eve.png'}}
+ document.getElementById('fsshot').addEventListener('click',async e=>{const b=e.currentTarget,l=b.textContent;b.textContent='Making it…';
+  try{const {blob,what,name}=await shot(),f=new File([blob],name,{type:'image/png'}),txt=what+' · in the Garden of EVE #evestack\n'+location.origin+location.pathname;
+   if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:txt}).catch(()=>{})}
+   else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+   b.textContent='Saved ✓'}catch(err){b.textContent='Couldn’t make it'}setTimeout(()=>b.textContent=l,2200)});}
 // installable: register the offline cache; offer Install where the browser allows it
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 {let ask=null;const ib=document.getElementById('inst');
