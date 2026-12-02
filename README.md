@@ -4,7 +4,7 @@ See something missing or misplaced? [Plant a seed](https://github.com/jocelyneng
 
 A map of the tech providers in the **E**vent modeling · **V**ertical slices · **E**vent sourcing stack, drawn as a round garden seen from above.
 
-Live (public): https://claude.ai/artifact/W29ndqDhti7qnjy7XCcKj6 (artifact slug `eb022e12-ca3d-4344-a50c-132262dd0f79`)
+Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and published by `.github/workflows/pages.yml` on every merge to main). A copy also lives at https://claude.ai/artifact/W29ndqDhti7qnjy7XCcKj6.
 
 ## How it's planted
 - **Three beds:** Event modeling, Vertical slices, Event sourcing. A provider grows in each bed it covers.
@@ -34,5 +34,6 @@ Live (public): https://claude.ai/artifact/W29ndqDhti7qnjy7XCcKj6 (artifact slug 
 ```sh
 cd garden-of-eve && python3 -I fixes.py
 cd page && python3 -I build.py
+# or: npm install && npm run build && npm run check   (check: JS errors, broken images, label overlaps at desktop, dark and phone)
 ```
 Then republish `page/index.html` to the artifact. It's public, so every republish goes straight to everyone with the link.
