@@ -199,8 +199,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .wheel .vine2{fill:none;stroke:var(--vine);stroke-width:1.6;opacity:.55}
 .wheel .vleaf{fill:var(--vine)}
 .eve{display:inline-block;vertical-align:middle;flex:none}
-.ltree{position:relative;flex:none;display:block;aspect-ratio:100/110}.ltree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ltree .nl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:58%;height:auto;aspect-ratio:1;margin:0}
+.ltree{position:relative;flex:none;display:block;aspect-ratio:100/124}.ltree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ltree .nl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:58%;top:35.5%;height:auto;aspect-ratio:1;margin:0}
 .evel{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin:2px 0 6px}
 .dh .evel{color:#cfe0c8;margin:10px 0 0}
 .ftree{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
@@ -242,13 +242,14 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .shed{font-size:14px;color:var(--soft);margin:14px 0 0}
 .fedit{font-size:13.5px;color:var(--soft);margin:12px 0 0}.fedit a{color:var(--leaf)}
 /* full screen: the garden alone, or what's underground */
-.fsb{position:absolute;top:6px;right:6px;z-index:5;font:600 13.5px Figtree,sans-serif;color:var(--leaf);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.fsb{position:static;float:right;margin:-4px 0 0 8px;font:600 13.5px Figtree,sans-serif;color:var(--leaf);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .fsb:hover{border-color:var(--leaf)}.fsb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .fsbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 24px #0e2a1430}
 .fsbar button{white-space:nowrap;font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;background:transparent;color:var(--ink)}
 .fsbar #fsclr{background:var(--bg2);border:1px solid var(--line)}
 .fsbar button.go{background:var(--deep);color:#eef5e9}.fsbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 body.fs{overflow:hidden}
+.fsbar[hidden],.fsbar [hidden],.float[hidden]{display:none}
 
 .fsbar .sht{display:none}@media(max-width:600px){.fsbar .lng{display:none}.fsbar .sht{display:inline}.fsbar button{padding:9px 13px}}
 body.fs.fs-under{overflow:auto}
@@ -267,10 +268,10 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 </div></header>
 <main>
 <section class="band" style="padding-top:6px" id="garden"><div class="wrap stage">
-<div class="wheelbox"><div class="panel float" id="float" hidden aria-hidden="true"></div><button class="fsb" id="fsb" type="button">⛶ Full screen</button><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><div class="panel float" id="float" hidden aria-hidden="true"></div><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
- <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3>Find and filter</h3>
+ <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><button class="fsb" id="fsb" type="button">⛶ Full screen</button><h3>Find and filter</h3>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   <input type="search" id="q" placeholder="Name, language or maker" aria-label="Search by name, language or maker"></div>
   <div class="chips" id="bedchips"></div>
@@ -399,8 +400,8 @@ let fid=0;
 const fruitAt=([k,l,c],ripe,X,Y)=>{const t=`translate(${X} ${Y-15})`;return ripe
  ?`<g transform="${t}"><path d="M0 6.5V-4" stroke="#6b4a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M1 2.6c2.4-2.6 5.8-2.4 6.9-.4c-2.4 1.7-5 1.7-6.9.4z" fill="#4c9a57"/><circle cy="15" r="9.4" fill="${c}"/><circle cy="15" r="9.4" fill="url(#frg)"/><ellipse cx="-3.2" cy="11.4" rx="2.6" ry="1.7" fill="#fff" opacity=".6"/><text y="19" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="11" fill="#fff">${l}</text></g>`
  :`<g transform="${t}" opacity=".85"><path d="M0 7V-3" stroke="#8a7a5a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/><circle cy="15" r="8.4" fill="var(--card)" stroke="${c}" stroke-width="1.5" stroke-dasharray="2.6 2.1"/><text y="18.8" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="10" fill="${c}">${l}</text></g>`};
-const ltree=(p,w,parts)=>{const pts=[[18,84],[50,94],[82,84]],rim=[[10,52],[16,26],[34,10],[58,7],[80,16],[92,38],[90,64],[70,78],[30,78]];
- return `<span class="ltree" style="width:${w}px;--rc:${p.tn?'#4d8fb8':RING[p.k]}" role="img" aria-label="${esc(covers(parts))}" title="${esc(covers(parts))}"><svg viewBox="0 0 100 110" aria-hidden="true"><g fill="#2d6b35">${rim.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15"/>`).join('')}</g><ellipse cx="50" cy="44" rx="42" ry="36" fill="#3f8a4a"/><ellipse cx="40" cy="26" rx="22" ry="9" fill="#5aa863" opacity=".5"/>${FR.map((f,j)=>fruitAt(f,parts.includes(f[0]),...pts[j])).join('')}</svg><span class="nl">${lg(p,Math.round(w*.38))}</span></span>`};
+const ltree=(p,w,parts)=>{const pts=[[14,80],[30,92],[86,82]],rim=[[10,52],[16,26],[34,10],[58,7],[80,16],[92,38],[90,64],[70,78],[30,78]];
+ return `<span class="ltree" style="width:${w}px;--rc:${p.tn?'#4d8fb8':RING[p.k]}" role="img" aria-label="${esc(covers(parts))}" title="${esc(covers(parts))}"><svg viewBox="0 0 100 124" aria-hidden="true"><path d="M43 70C45 88 44 104 38 121h26c-6-17-7-33-5-51z" fill="#7a5233"/><path d="M47 76c1 14 0 28-3 42" stroke="#5e3d24" stroke-width="2" fill="none" opacity=".6"/><path d="M38 121c-5 1-9 1-12 0M64 121c5 1 9 1 12 0" stroke="#7a5233" stroke-width="4" stroke-linecap="round"/><g fill="#2d6b35">${rim.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15"/>`).join('')}</g><ellipse cx="50" cy="44" rx="42" ry="36" fill="#3f8a4a"/><ellipse cx="40" cy="26" rx="22" ry="9" fill="#5aa863" opacity=".5"/>${FR.map((f,j)=>fruitAt(f,parts.includes(f[0]),...pts[j])).join('')}</svg><span class="nl">${lg(p,Math.round(w*.38))}</span></span>`};
 const eve=(parts,h=20)=>{const g=FR.map(([k,l,c],j)=>{const x=11+j*21,ripe=parts.includes(k);
  return ripe?`<g><path d="M${x} 6.5q.6-3.4 2.4-5" stroke="#6b4a2a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M${x+1} 4.2c2.2-2.4 5.4-2.2 6.4-.4c-2.2 1.6-4.6 1.6-6.4.4z" fill="#4c9a57"/><circle cx="${x}" cy="15" r="8.6" fill="${c}"/><circle cx="${x}" cy="15" r="8.6" fill="url(#frg)"/><ellipse cx="${x-3}" cy="11.6" rx="2.4" ry="1.6" fill="#fff" opacity=".6"/><text x="${x}" y="18.6" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="10" fill="#fff">${l}</text></g>`
  :`<g opacity=".75"><path d="M${x} 6.5q.4-2.4 1.6-3.6" stroke="${c}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="${x}" cy="15" r="7.6" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="1.4" stroke-dasharray="2.4 2"/><text x="${x}" y="18.4" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="9.5" fill="${c}">${l}</text></g>`}).join('');
@@ -622,7 +623,7 @@ const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;
  let x=cx<box.width/2?cx+gap:cx-gap-w;x=Math.max(6,Math.min(x,box.width-w-6));
  let y=cy-h/2;y=Math.max(6,Math.min(y,box.height-h-6));FL.style.left=x+'px';FL.style.top=y+'px';requestAnimationFrame(()=>FL.classList.add('on'))};
 const peek=(fn,arg,t)=>{if(!floatOn()||!t){fn(arg);return}fn(arg);const html=now.innerHTML;show(null);flShow(html,t)};
-const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:'';
+const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
 const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
 const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(...counts);
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]} ${m[1]}`:''};
