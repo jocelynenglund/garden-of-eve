@@ -74,7 +74,11 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
  @keyframes drift{to{transform:translate(18px,-14px)}}
 }
 .side{display:grid;gap:14px;align-self:stretch;align-content:start}
-@media(min-width:961px){.side #filters{position:sticky;top:16px;z-index:1}}
+@media(min-width:961px){.side #now{position:sticky;top:16px;z-index:1}}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px}
+.fbar .search{flex:1 1 240px;margin:0}.fbar .chips{gap:6px}.fbar .chip{min-height:40px;padding:6px 12px}
+.fbar .count{margin:0 4px;font-size:13.5px}.fbar .fsb{margin:0 0 0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .float{position:fixed;z-index:15;box-sizing:border-box;pointer-events:none;box-shadow:0 14px 40px #0e2a1438,0 2px 8px #0e2a1424;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .float.on{opacity:1;transform:none}
 .float .count{margin-bottom:0}
@@ -147,7 +151,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .wild{columns:2 300px;padding-left:18px;color:var(--soft)}.wild li{margin-bottom:4px;break-inside:avoid}.wild b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
-@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#filters{order:-1}.wheelbox{order:0}#now{order:1}.dir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#now{order:1}.dir{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wheel .lb{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
 .wheelbox{position:relative}
 .skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
@@ -161,6 +165,11 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .ptag span small{font-weight:500;opacity:.85}
 .ptag span.grown{background:linear-gradient(#d9efc7,#bfe0a6);color:#173d1f}.ptag span.grown::before{background:#2c6a38}
 .now .ptag{margin:6px 0 0}.now .ptag span{font-size:12px;padding:3px 10px 3px 20px}.now .ptag span::before{left:9px}
+.tal summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}.tal summary::-webkit-details-marker{display:none}
+.tal summary b{font:400 17px/1.2 'Young Serif',serif}.tal .mini{display:flex;gap:10px;font:700 13.5px Figtree,sans-serif}.tal .mini span{display:flex;gap:5px;align-items:center}
+.tal .mini i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}.tal[open] .mini{display:none}
+.tal .more{margin-left:auto;font:600 13px Figtree,sans-serif;color:var(--leaf)}.tal .more::after{content:"More ▾"}.tal[open] .more::after{content:"Less ▴"}
+.tal summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .tnote{font-size:13.5px;color:var(--soft);margin:2px 0 10px}
 .key h4{grid-column:1/-1;font:600 13.5px Figtree;color:var(--ink);margin:8px 0 0}
 .key h4:first-child{margin-top:0}
@@ -242,7 +251,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .shed{font-size:14px;color:var(--soft);margin:14px 0 0}
 .fedit{font-size:13.5px;color:var(--soft);margin:12px 0 0}.fedit a{color:var(--leaf)}
 /* full screen: the garden alone, or what's underground */
-.fsb{position:static;float:right;margin:-4px 0 0 8px;font:600 13.5px Figtree,sans-serif;color:var(--leaf);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.fsb{position:static;font:600 13.5px Figtree,sans-serif;color:var(--leaf);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .fsb:hover{border-color:var(--leaf)}.fsb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .fsbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 24px #0e2a1430}
 .fsbar button{white-space:nowrap;font:600 14px Figtree,sans-serif;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;background:transparent;color:var(--ink)}
@@ -275,22 +284,23 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <p class="lede">Every provider is a plant with its sources; the key under the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
 <main>
-<section class="band" style="padding-top:6px" id="garden"><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
-<aside class="side">
- <div class="panel" id="now"></div>
- <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><button class="fsb" id="fsb" type="button">⛶ Full screen</button><h3>Find and filter</h3>
+<section class="band" style="padding-top:6px" id="garden"><div class="wrap">
+ <div class="panel fbar" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3 class="sr">Find and filter</h3>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   <input type="search" id="q" placeholder="Name, language or maker" aria-label="Search by name, language or maker"></div>
   <div class="chips" id="bedchips"></div>
-  <div class="chips" style="margin-top:8px">
+  <div class="chips">
    <button class="chip" data-f="d" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#apple"/></svg>DCB</button>
    <button class="chip" data-f="a" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#spark"/></svg>AI</button>
    <button class="chip" data-f="r" aria-pressed="false" title="The event model can live as text files in your own repository"><svg width="15" height="15" aria-hidden="true"><use href="#repo"/></svg>Event model in repo</button>
    <button class="chip" data-f="open" aria-pressed="false" title="Open source, including open core with paid extras">Open source</button>
   </div>
-  <div class="count" id="count" aria-live="polite"></div>
+  <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button">⛶ Full screen</button>
  </div>
+</div><div class="wrap stage">
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<aside class="side">
+ <div class="panel" id="now"></div>
 </aside>
 </div>
 <div class="wrap"><details class="panel" id="keyp"><summary><h3>Reading the garden</h3><span class="ksub">the key to beds, rings and marks</span></summary><div class="keycols"><div class="key">
@@ -623,13 +633,10 @@ const unvine=()=>{if(dlg.open)return;vineFor=undefined;VN.classList.remove('on')
 // side panel (no live region: hover would chatter)
 const touch=matchMedia('(hover: none)').matches;
 const now=document.getElementById('now');
-const floatOn=()=>matchMedia('(min-width: 961px) and (hover: hover)').matches;
+const floatOn=()=>document.body.classList.contains('fs')&&matchMedia('(hover: hover)').matches;
 const FL=document.getElementById('float');let flT=null;
 const flHide=()=>{clearTimeout(flT);FL.classList.remove('on');flT=setTimeout(()=>{if(!FL.classList.contains('on'))FL.hidden=true},160)};
-const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;
- const f=document.getElementById('filters').getBoundingClientRect(),fs=document.body.classList.contains('fs')||!f.width;
- if(fs){FL.style.left='';FL.style.right='16px';FL.style.top='76px';FL.style.width='340px';FL.style.minHeight=''}
- else{FL.style.right='';FL.style.left=f.left+'px';FL.style.top=Math.max(f.top,8)+'px';FL.style.width=f.width+'px';FL.style.minHeight=Math.min(f.height,innerHeight-16)+'px'}
+const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;FL.style.right='16px';FL.style.top='76px';FL.style.width='340px';
  requestAnimationFrame(()=>FL.classList.add('on'))};
 const peek=(fn,arg,t)=>{if(!floatOn()||!t){fn(arg);return}fn(arg);const html=now.innerHTML;show(null);flShow(html,t)};
 const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
@@ -638,7 +645,7 @@ const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]} ${m[1]}`:''};
 const ptag=(p,short)=>p.mc?`<span class="grown" title="Checked by its maintainer">Grower's label ✓${short?'':` <small>checked by its maintainer, ${esc(p.mc.who)}, ${fmtD(p.mc.date)}</small>`}</span>`:`<span title="Researched by the gardener from its own site and docs">Gardener's label${short?'':` <small>gathered from its own site and docs, ${fmtD(p.rs)}</small>`}</span>`;
 const show=p=>{now.innerHTML=p?`<div class="now">${ltree(p,92,partsOf(p))}<div><b>${esc(p.n).replace(/\.(?=\S)/g,'.<wbr>')}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><p class="ptag">${ptag(p,true)}</p></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
- :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the hammock aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':(floatOn()?'Hover or tab to a plant for a quick look; click it for the full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.')}</p>`};show(null);
+ :`<details class="tal"${talOpen?' open':''} ontoggle="talOpen=this.open"><summary><b>${plantedN} plants in three beds</b><span class="mini">${BEDS.map((b,j)=>`<span title="${b.t}"><i style="background:${b.dot}"></i>${counts[j]}</span>`).join('')}</span><span class="more" aria-hidden="true"></span></summary><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the hammock aren't counted.</p></details><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':(floatOn()?'Hover or tab to a plant for a quick look; click it for the full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.')}</p>`};var talOpen=false;show(null);
 // the company tree: one fruit per offering, planted siblings open their own card
 const famTree=p=>{const f=famOf(p);if(!f)return '';
  const items=f.offerings.map(o=>{const j=o.planted?D.findIndex(q=>q.n===o.planted):-1,here=o.planted===p.n,onMap=j>=0;
