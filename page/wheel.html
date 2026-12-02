@@ -378,6 +378,8 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 .strip .tl .wh{font-size:14px;color:#5b6b5d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.strip .tl small{font-size:13px;color:#8a7a5e}
 .strip .also{all:unset;cursor:pointer;justify-self:start;min-height:30px;padding:0 10px;border-radius:999px;border:1px dashed #b9a77d;background:#fff8e6;font:600 12.5px Figtree,sans-serif;color:#4a3d2a}
 .strip .ownb{all:unset;cursor:pointer;color:#2f6b38;text-decoration:underline;text-underline-offset:2px;font-size:13px;min-height:24px}.strip .ownb:focus-visible{outline:2px solid #1f4a26}
+.strip .ownp{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#4a3d2a;min-height:32px}.strip .ownp input{width:18px;height:18px;accent-color:#1f4a26}
+.mycard .pvt{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffffff22;color:#f2c98a;font-size:11.5px;font-weight:700;vertical-align:middle}
 .strip .ownl{font-size:13px;font-weight:700;color:#5b4a33}.strip .ownin{min-height:44px;border-radius:10px;border:0;box-shadow:inset 0 0 0 2px #c9b98f;background:#fff;padding:0 12px;font:400 20px 'Young Serif',Georgia,serif;color:#1d2a1f;width:100%;box-sizing:border-box}.strip .ownin:focus{outline:3px solid #f2c98a}
 .mycard{border-radius:14px;padding:18px 20px;background:radial-gradient(120% 90% at 100% 0,#2f6b39,#17301c);color:#eef5e9;display:grid;gap:9px;box-shadow:0 18px 34px -18px #000a;margin-top:14px}
 .mycard .ch{display:flex;justify-content:space-between;align-items:baseline}.mycard .ch b{font:400 22px 'Young Serif',Georgia,serif}.mycard .ch small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8c9a6}
@@ -959,29 +961,31 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
  const what=p=>{let w=String(p.w||'').split(/(?<=[.;:])\s/)[0].replace(/[.;:]$/,'');return w.length>80?w.slice(0,78).replace(/\s\S*$/,'')+'…':w};
  const T=SP.map(([k])=>D.map((p,i)=>i).filter(i=>!D[i].o&&!D[i].wd&&D[i].c.includes(k)).sort((a,b)=>nm(D[a]).localeCompare(nm(D[b]),'en',{sensitivity:'base'})));
  const start=['event-book','wolverine','marten'];let at=T.map((L,k)=>Math.max(0,L.findIndex(i=>id(D[i])===start[k])));
- const cur=()=>T.map((L,k)=>L[at[k]]);let own=[null,null,null];
+ const LOCK='<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+ const cur=()=>T.map((L,k)=>L[at[k]]);let own=[null,null,null],priv=[false,false,false];
  const nameAt=k=>own[k]!=null?(own[k].trim()||'…'):nm(D[cur()[k]]);const anyOwn=()=>own.some(v=>v!=null);
  const dots=p=>`<span class="edots" aria-hidden="true">${SP.map(([k,l,c])=>`<i class="${p.c.includes(k)?'':'off'}" style="background:${c}">${l}</i>`).join('')}</span>`;
- const rows=()=>{const r=[];SP.forEach((_,k)=>{const n=nameAt(k),L=r[r.length-1];if(L&&L.n===n)L.ks.push(k);else r.push({n,ks:[k]})});return r};
+ const rows=()=>{const r=[];SP.forEach((_,k)=>{const n=nameAt(k),pv=own[k]!=null&&priv[k],L=r[r.length-1];if(L&&L.n===n&&L.pv===pv)L.ks.push(k);else r.push({n,pv,ks:[k]})});return r};
  const label=ks=>ks.length===3?'All three':ks.map(k=>SP[k][4]).join(', ').replace(', B',', b').replace(', K',', k');
  const link=()=>location.origin+location.pathname+(anyOwn()?'':'?stack='+cur().map(i=>id(D[i])).join(','));
- const text=()=>{const r=rows();return 'My EVE stack: '+(r.length===1?r[0].n+' for all three':r.map(x=>x.n).join(' + '))+'. What’s yours? #evestack\n'+link()};
+ const text=()=>{const r=rows(),nn=x=>x.n+(x.pv?' (in-house)':'');return 'My EVE stack: '+(r.length===1?nn(r[0])+' for all three':r.map(nn).join(' + '))+'. What’s yours? #evestack\n'+link()};
  const setAll=i=>{SP.forEach(([k],j)=>{const n=T[j].indexOf(i);if(n>=0){at[j]=n;own[j]=null}});draw()};
  function draw(){const c=cur();
   document.getElementById('strips').innerHTML=SP.map(([k,l,col,part],j)=>{const p=D[c[j]],oth=SP.filter(([o],m)=>o!==k&&p.c.includes(o)&&c[m]!==c[j]);
    return `<div class="strip"><div class="slt"><i style="background:${col}">${l}</i>${part}</div><button type="button" class="fl" data-k="${j}" data-d="-1" aria-label="Previous ${part} tool">‹</button>
-   ${own[j]!=null?`<div class="tl"><label class="ownl" for="own${j}">Your own ${part.toLowerCase()} tool</label><input class="ownin" id="own${j}" data-own="${j}" maxlength="40" autocomplete="off" value="${esc(own[j])}" placeholder="Its name"><button type="button" class="ownb" data-back="${j}">Back to the garden's tools</button></div>`
+   ${own[j]!=null?`<div class="tl"><label class="ownl" for="own${j}">Your own ${part.toLowerCase()} tool</label><input class="ownin" id="own${j}" data-own="${j}" maxlength="40" autocomplete="off" value="${esc(own[j])}" placeholder="Its name"><label class="ownp"><input type="checkbox" data-priv="${j}"${priv[j]?' checked':''}> It's private (in-house)</label><button type="button" class="ownb" data-back="${j}">Back to the garden's tools</button></div>`
    :`<div class="tl"><b>${esc(nm(p))}</b><span class="wh">${esc(what(p))}</span>${oth.length?`<button type="button" class="also" data-all="${c[j]}">Also does ${oth.map(o=>o[5]).join(' + ')} · use it there</button>`:''}<small>${at[j]+1} of ${T[j].length} · <button type="button" class="ownb" data-ownon="${j}">not here? type your own</button></small></div>`}
    <button type="button" class="fl" data-k="${j}" data-d="1" aria-label="Next ${part} tool">›</button></div>`}).join('');
   drawCard()}
  function drawCard(){const c=cur();
-  document.getElementById('mycard').innerHTML=`<div class="ch"><b>My EVE stack</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE</small><b>#evestack</b></div>`;
+  document.getElementById('mycard').innerHTML=`<div class="ch"><b>My EVE stack</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}${r.pv?' <span class="pvt">'+LOCK+'private</span>':''}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE</small><b>#evestack</b></div>`;
   document.getElementById('btxt').textContent=text();
   W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));c.forEach((i,k)=>{if(own[k]==null)W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk')})}
  bnd.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f){const j=+f.dataset.k,n=T[j].length;at[j]=(at[j]+ +f.dataset.d+n)%n;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="${f.dataset.d}"]`).focus();return}
   const a=e.target.closest('[data-all]');if(a){setAll(+a.dataset.all);return}
   const on=e.target.closest('[data-ownon]');if(on){const j=+on.dataset.ownon;own[j]='';draw();document.getElementById('own'+j).focus();return}
   const bk=e.target.closest('[data-back]');if(bk){const j=+bk.dataset.back;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="1"]`).focus();return}if(e.target===bnd)bnd.close()});
+ bnd.addEventListener('change',e=>{const c=e.target.closest('[data-priv]');if(c){priv[+c.dataset.priv]=c.checked;drawCard()}});
  bnd.addEventListener('input',e=>{const t=e.target.closest('[data-own]');if(t){own[+t.dataset.own]=t.value.replace(/[\u0000-\u001f]/g,'').slice(0,40);drawCard()}});
  const Q=document.getElementById('bq'),H=document.getElementById('bhits');
  Q.addEventListener('input',()=>{const v=Q.value.trim().toLowerCase();if(!v){H.hidden=true;return}
@@ -996,7 +1000,7 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
   g.fillStyle='#a8c9a6';g.font='700 22px Figtree, sans-serif';g.textAlign='right';g.fillText('GARDEN OF EVE',w-80,132);g.textAlign='left';
   const R=rows(),mx=Math.max(...R.map(r=>r.ks.length)),LX=104+mx*58,TX=LX+250,gap=R.length===1?0:Math.min(110,330/(R.length-1));let y=R.length===1?330:250;
   R.forEach(r=>{r.ks.forEach((k,m)=>{const x=104+m*58;g.fillStyle=SP[k][2];g.beginPath();g.arc(x,y,24,0,7);g.fill();g.fillStyle='#fff';g.font='700 24px Figtree, sans-serif';g.textAlign='center';g.fillText(SP[k][1],x,y+8);g.textAlign='left'});
-   g.fillStyle='#a8c9a6';g.font='500 24px Figtree, sans-serif';g.fillText(label(r.ks),LX,y+8);g.fillStyle='#eef5e9';g.font='700 44px Figtree, sans-serif';g.fillText(r.n,TX,y+15);y+=gap});
+   g.fillStyle='#a8c9a6';g.font='500 24px Figtree, sans-serif';g.fillText(label(r.ks),LX,y+8);g.fillStyle='#eef5e9';g.font='700 44px Figtree, sans-serif';g.fillText(r.n,TX,y+15);if(r.pv){const tw=g.measureText(r.n).width,px=TX+tw+20,pw=134;g.fillStyle='#ffffff22';g.beginPath();g.roundRect(px,y-16,pw,36,18);g.fill();g.fillStyle='#f2c98a';g.fillRect(px+16,y-1,16,13);g.strokeStyle='#f2c98a';g.lineWidth=3;g.beginPath();g.arc(px+24,y-2,6,Math.PI,0);g.stroke();g.font='700 20px Figtree, sans-serif';g.fillText('private',px+42,y+9);g.font='700 44px Figtree, sans-serif'};y+=gap});
   g.fillStyle='#a8c9a6';g.font='500 24px Figtree, sans-serif';g.fillText('Build yours in the Garden of EVE',80,h-70);g.fillStyle='#f2c98a';g.font='700 34px Figtree, sans-serif';g.textAlign='right';g.fillText('#evestack',w-80,h-66);
   return new Promise(r=>cv.toBlob(r,'image/png'))}
  document.getElementById('bdl').onclick=async()=>{const b=await png(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='my-eve-stack.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Saved my-eve-stack.png. Post it with the text below.')};
