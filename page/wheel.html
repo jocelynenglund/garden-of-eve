@@ -486,8 +486,14 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?
  const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'?.5:0);
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
  svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
-{const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp){const x=t.x+64,y=t.y+10;
- svg+=`<a class="wpk" href="#pk-0" aria-label="${esc(tp.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g transform="rotate(8)"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">model.md</text></a>`;}}
+// seed packets drawn in the garden: the map maker's format by the tent, independent notations (packets.json "wheel") on free soil in the modeling bed
+{const pkt=(p,x,y,rot)=>`<a class="wpk" href="#pk-${PK.indexOf(p)}" aria-label="${esc(p.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g class="pg" transform="rotate(${rot})"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">${esc(p.wn||p.n)}</text></a>`;
+ const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp)svg+=pkt(tp,t.x+94,t.y-4,8);
+ const b=BEDS[0],taken=items.map(o=>[o.x,o.y+14]),pw=PK.filter(p=>p.wheel);
+ pw.forEach((p,j)=>{let best=null,bs=-1;
+  for(let r=R0+60;r<=450;r+=10)for(let a=b.a0+4;a<=b.a1-4;a+=1){const pad=(26+18)/r*180/Math.PI;if(a<b.a0+pad||a>b.a1-pad)continue;
+   const [x,y]=pt(r,a),dm=Math.min(...taken.map(([u,v])=>Math.hypot(x-u,(y+12-v)*1.3)));if(dm>bs){bs=dm;best=[x,y]}}
+  if(best){taken.push([best[0],best[1]+12]);svg+=pkt(p,best[0],best[1],j%2?-7:7)}});}
 const W=document.getElementById('wheel');W.innerHTML=svg;
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
