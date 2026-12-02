@@ -28,6 +28,8 @@ jobs:
         run: |
           mkdir -p _site
           cp page/index.html _site/index.html
+          cp page/manifest.webmanifest page/sw.js _site/
+          cp -r page/icons _site/icons
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

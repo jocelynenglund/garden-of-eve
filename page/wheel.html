@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2f5a36"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Garden of EVE">
 <title>The Garden of EVE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +41,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .hl.b1{background:var(--b1)}.hl.b2{background:var(--b2)}.hl.b3{background:var(--b3)}
 .lede{max-width:72ch;margin:14px 0 0;color:var(--soft)}
 .lede a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
+.theme[hidden]{display:none}.inst{margin-left:auto;margin-right:8px}.inst+.theme{margin-left:0}
 .theme{flex:none;font:600 14px Figtree,sans-serif;min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .theme svg{width:22px;height:22px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:8px}
@@ -53,6 +54,8 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .wheel .fr1,.wheel .fr2{fill:none;opacity:0}.wheel .fr1{stroke:#0c1f11;stroke-width:4.5}.wheel .fr2{stroke:#fff;stroke-width:3}
 .wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
 .wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
+.zbar{display:none}
+.wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}
 .wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
 .wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
 .wheel .bn{font:400 29px 'Young Serif',serif;fill:#f6faef;letter-spacing:.4px}
@@ -144,6 +147,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .scr input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed #2f6b3f;color:#d6ffe0;font:inherit;text-shadow:inherit;padding:4px 2px;min-height:32px;caret-color:#8dfba6}.scr input::placeholder{color:#3f8a55}.scr input:focus{outline:none;border-bottom-color:#8dfba6}
 .dlist{list-style:none;margin:0;padding:0}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) 64px 110px 120px 52px;gap:10px;align-items:center;padding:1px 0}
+.dlist .drow[hidden]{display:none}
 .drow.dhd{color:#5fcf7d;border-bottom:1px solid #1f4a2b;margin-bottom:4px;padding-bottom:3px}
 .drow button{all:unset;cursor:pointer;color:#c9ffd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:28px;line-height:28px}.drow button:hover,.drow button:focus-visible{background:#8dfba6;color:#06110a;text-shadow:none}
 .drow a{color:#8dfba6;text-decoration:none;font-size:12.5px}.drow a:hover,.drow a:focus-visible{background:#8dfba6;color:#06110a;outline:none}
@@ -194,7 +198,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#now{order:1}.dir{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.wheel .lb{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
+@media(max-width:600px){.wheel:not(.zoomed) .lb{display:none}.wheel.zoomed .lb{font-size:22px}.zbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.zbar span{font:600 13px Figtree,sans-serif;width:100%;color:var(--ink);opacity:.8}.zbar button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Figtree,sans-serif;box-shadow:inset 0 -3px 0 var(--zc,transparent)}.zbar button.on{background:var(--zc);color:#1d2a1f}.zbar .zall{background:var(--ink);color:var(--card);box-shadow:none}.zbar .zall[hidden]{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
 .wheelbox{position:relative}
 .skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
 .skip:focus{transform:none;opacity:1}
@@ -234,7 +238,9 @@ svg [tabindex]:focus,svg:focus{outline:none}
 .soil .pn{font-size:12px;fill:var(--ink)}
 .soil .layer{font:600 12px Figtree,sans-serif;fill:#f3ead9;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .stones{display:none}
-@media(max-width:760px){.soilwrap{display:none}.stones{display:grid;gap:12px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
+@media(max-width:760px){.soilwrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;position:relative}.soilwrap .soil{width:1000px;max-width:none}.soilhint{display:block!important}.stones{display:grid;gap:12px;margin-top:14px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
+.soilhint{display:none;margin:0 0 8px;font-size:14px;color:var(--ink);opacity:.8}
+body.fs #roots .soilhint{margin-left:12px}
 .keycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,48px);align-items:start}
 #keyp{margin-top:clamp(16px,2.6vw,28px)}
 #keyp>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;min-height:44px;align-content:center}
@@ -381,6 +387,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 .strip .ownp{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#4a3d2a;min-height:32px}.strip .ownp input{width:18px;height:18px;accent-color:#1f4a26}
 .mycard .pvt{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:999px;background:#ffffff22;color:#f2c98a;font-size:11.5px;font-weight:700;vertical-align:middle}
 .strip .ownl{font-size:13px;font-weight:700;color:#5b4a33}.strip .ownin{min-height:44px;border-radius:10px;border:0;box-shadow:inset 0 0 0 2px #c9b98f;background:#fff;padding:0 12px;font:400 20px 'Young Serif',Georgia,serif;color:#1d2a1f;width:100%;box-sizing:border-box}.strip .ownin:focus{outline:3px solid #f2c98a}
+.bnd .ctl{display:block;margin:12px 0 4px;font-size:13px;font-weight:700;color:#5b4a33}.bnd .cti{width:100%;box-sizing:border-box;min-height:44px;border-radius:10px;border:0;box-shadow:inset 0 0 0 2px #c9b98f;background:#fffdf6;padding:0 12px;font:400 19px 'Young Serif',Georgia,serif;color:#1d2a1f}.bnd .cti:focus{outline:3px solid #f2c98a}
 .mycard{border-radius:14px;padding:18px 20px;background:radial-gradient(120% 90% at 100% 0,#2f6b39,#17301c);color:#eef5e9;display:grid;gap:9px;box-shadow:0 18px 34px -18px #000a;margin-top:14px}
 .mycard .ch{display:flex;justify-content:space-between;align-items:baseline}.mycard .ch b{font:400 22px 'Young Serif',Georgia,serif}.mycard .ch small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a8c9a6}
 .mycard .row{display:grid;grid-template-columns:auto 112px minmax(0,1fr);align-items:center;gap:8px}.mycard .row small{font-size:12px;color:#a8c9a6;line-height:1.25}.mycard .row b{font-size:17px}
@@ -393,7 +400,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 @media(prefers-reduced-motion:reduce){#bnd[open]{animation:none}.spine{transition:none}}
 </style></head><body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
-<div class="top"><h1>The Garden of EVE</h1><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
+<div class="top"><h1>The Garden of EVE</h1><button class="theme inst" id="inst" type="button" aria-label="Install the garden as an app" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Install</span></button><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
 <p class="sub">The landscape of the <span class="hl b1"><b>E</b>vent modeling</span>&nbsp;· <span class="hl b2"><b>V</b>ertical slices</span>&nbsp;· <span class="hl b3"><b>E</b>vent sourcing</span> stack, as a garden seen from above.</p>
 <p class="lede">Every provider is a plant with its sources; the key under the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
@@ -413,7 +420,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -446,7 +453,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <section class="band tabp" data-tab="garden" style="padding-top:8px" id="roots"><div class="wrap">
 <h2>Underground: the languages and databases they grow in</h2>
 <p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in, sometimes through an adapter (dashed knots). Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
-<div class="fsrow"><button class="fsb" id="fsbu" type="button" style="position:static;margin:0 0 12px">⛶ Full screen</button></div><div class="soilwrap"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
+<div class="fsrow"><button class="fsb" id="fsbu" type="button" style="position:static;margin:0 0 12px">⛶ Full screen</button></div><p class="soilhint">Swipe sideways to follow the roots; tap a plant or a stone.</p><div class="soilwrap" tabindex="0" aria-label="The underground drawing, scrolls sideways"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
 <div class="stones" id="stones"></div>
 </div></section>
 <section class="band tabp" data-tab="garden" style="padding-top:8px" id="packets"><div class="wrap">
@@ -479,7 +486,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="cover" style="margin-top:14px"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="bfind"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b5a43" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="bq" type="search" autocomplete="off" placeholder="Find a tool: Marten, Axon, Elixir…" aria-label="Find a tool" aria-controls="bhits"><div class="bhits" id="bhits" hidden></div></div>
    <div id="strips"></div></div></div>
- <div><h2 style="font-size:24px;margin-top:40px">Your card</h2><div class="mycard" id="mycard"></div>
+ <div><h2 style="font-size:24px;margin-top:40px">Your card</h2><label class="ctl" for="ctitle">Title on your card</label><input class="cti" id="ctitle" maxlength="32" autocomplete="off" value="My EVE stack" placeholder="My EVE stack"><div class="mycard" id="mycard"></div>
   <div class="bacts"><button type="button" class="pri" id="bdl">Download image</button><button type="button" id="bcp">Copy text and link</button><button type="button" id="bsh" hidden>Share…</button><button type="button" id="brn">Shuffle</button></div>
   <div class="bshare" id="btxt"></div><p class="bnote" id="bmsg" aria-live="polite">The image is made in your browser. Nothing is stored and no pull request is needed. A tool you type yourself goes on your card, but the link then opens the plain garden.</p></div>
 </div></dialog>
@@ -724,6 +731,18 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'|
    const [x,y]=pt(r,a),dm=Math.min(...taken.map(([u,v])=>Math.hypot(x-u,(y+12-v)*1.3)));if(dm>bs){bs=dm;best=[x,y]}}
   if(best){taken.push([best[0],best[1]+12]);svg+=pkt(p,best[0],best[1],j%2?-7:7)}});}
 const W=document.getElementById('wheel');W.innerHTML=svg;
+// phones: zoom into one bed (names show when zoomed), and back to the whole garden
+{const VB0=[-110,-100,1220,1220],zb=document.getElementById('zbar');let vb=VB0.slice(),anim=0;
+ const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))};
+ const go=t=>{cancelAnimationFrame(anim);const f=vb.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+  const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+ const boxFor=z=>{const pts=items.filter(o=>o.kind==='plant'||o.kind==='tree'||o.kind==='heart').filter(o=>{const c=o.p?.c||[];return z==='centre'?o.kind==='heart':o.kind!=='heart'&&c.includes(z)});
+  if(!pts.length)return VB0;let x0=Math.min(...pts.map(o=>o.x)),x1=Math.max(...pts.map(o=>o.x)),y0=Math.min(...pts.map(o=>o.y)),y1=Math.max(...pts.map(o=>o.y));
+  const side=Math.max(x1-x0,y1-y0)+190,cx=(x0+x1)/2,cy=(y0+y1)/2;return [cx-side/2,cy-side/2,side,side]};
+ zb.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
+  zb.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b&&z!=='all'));zb.querySelector('.zall').hidden=z==='all';
+  W.classList.toggle('zoomed',z!=='all');go(z==='all'?VB0:boxFor(z));if(z==='all')zb.querySelector('[data-z="modeling"]').focus()});
+ addEventListener('resize',()=>{if(!matchMedia('(max-width:600px)').matches&&W.classList.contains('zoomed')){W.classList.remove('zoomed');zb.querySelector('.zall').hidden=true;zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));setVB(VB0)}});}
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
 const VN=document.getElementById('vines');let vineFor=null;
@@ -970,13 +989,14 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
  const T=SP.map(([k])=>D.map((p,i)=>i).filter(i=>!D[i].o&&!D[i].wd&&D[i].c.includes(k)).sort((a,b)=>nm(D[a]).localeCompare(nm(D[b]),'en',{sensitivity:'base'})));
  const start=['event-book','wolverine','marten'];let at=T.map((L,k)=>Math.max(0,L.findIndex(i=>id(D[i])===start[k])));
  const LOCK='<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+ const title=()=>(document.getElementById('ctitle').value.replace(/[\u0000-\u001f]/g,'').trim()||'My EVE stack').slice(0,32);
  const cur=()=>T.map((L,k)=>L[at[k]]);let own=[null,null,null],priv=[false,false,false];
  const nameAt=k=>own[k]!=null?(own[k].trim()||'…'):nm(D[cur()[k]]);const anyOwn=()=>own.some(v=>v!=null);
  const dots=p=>`<span class="edots" aria-hidden="true">${SP.map(([k,l,c])=>`<i class="${p.c.includes(k)?'':'off'}" style="background:${c}">${l}</i>`).join('')}</span>`;
  const rows=()=>{const r=[];SP.forEach((_,k)=>{const n=nameAt(k),pv=own[k]!=null&&priv[k],L=r[r.length-1];if(L&&L.n===n&&L.pv===pv)L.ks.push(k);else r.push({n,pv,ks:[k]})});return r};
  const label=ks=>ks.length===3?'All three':ks.map(k=>SP[k][4]).join(', ').replace(', B',', b').replace(', K',', k');
  const link=()=>location.origin+location.pathname+(anyOwn()?'':'?stack='+cur().map(i=>id(D[i])).join(','));
- const text=()=>{const r=rows(),nn=x=>x.n+(x.pv?' (in-house)':'');return 'My EVE stack: '+(r.length===1?nn(r[0])+' for all three':r.map(nn).join(' + '))+'. What’s yours? #evestack\n'+link()};
+ const text=()=>{const r=rows(),nn=x=>x.n+(x.pv?' (in-house)':'');return title()+': '+(r.length===1?nn(r[0])+' for all three':r.map(nn).join(' + '))+'. What’s yours? #evestack\n'+link()};
  const setAll=i=>{SP.forEach(([k],j)=>{const n=T[j].indexOf(i);if(n>=0){at[j]=n;own[j]=null}});draw()};
  function draw(){const c=cur();
   document.getElementById('strips').innerHTML=SP.map(([k,l,col,part],j)=>{const p=D[c[j]],oth=SP.filter(([o],m)=>o!==k&&p.c.includes(o)&&c[m]!==c[j]);
@@ -986,7 +1006,7 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
    <button type="button" class="fl" data-k="${j}" data-d="1" aria-label="Next ${part} tool">›</button></div>`}).join('');
   drawCard()}
  function drawCard(){const c=cur();
-  document.getElementById('mycard').innerHTML=`<div class="ch"><b>My EVE stack</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}${r.pv?' <span class="pvt">'+LOCK+'private</span>':''}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE</small><b>#evestack</b></div>`;
+  document.getElementById('mycard').innerHTML=`<div class="ch"><b>${esc(title())}</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}${r.pv?' <span class="pvt">'+LOCK+'private</span>':''}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE</small><b>#evestack</b></div>`;
   document.getElementById('btxt').textContent=text();
   W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));c.forEach((i,k)=>{if(own[k]==null)W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk')});window.soilPin?.([...new Set(c.filter((i,k)=>own[k]==null))])}
  bnd.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f){const j=+f.dataset.k,n=T[j].length;at[j]=(at[j]+ +f.dataset.d+n)%n;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="${f.dataset.d}"]`).focus();return}
@@ -994,6 +1014,7 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
   const on=e.target.closest('[data-ownon]');if(on){const j=+on.dataset.ownon;own[j]='';draw();document.getElementById('own'+j).focus();return}
   const bk=e.target.closest('[data-back]');if(bk){const j=+bk.dataset.back;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="1"]`).focus();return}if(e.target===bnd)bnd.close()});
  bnd.addEventListener('change',e=>{const c=e.target.closest('[data-priv]');if(c){priv[+c.dataset.priv]=c.checked;drawCard()}});
+ document.getElementById('ctitle').addEventListener('input',()=>drawCard());
  bnd.addEventListener('input',e=>{const t=e.target.closest('[data-own]');if(t){own[+t.dataset.own]=t.value.replace(/[\u0000-\u001f]/g,'').slice(0,40);drawCard()}});
  const Q=document.getElementById('bq'),H=document.getElementById('bhits');
  Q.addEventListener('input',()=>{const v=Q.value.trim().toLowerCase();if(!v){H.hidden=true;return}
@@ -1004,7 +1025,7 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
  const msg=t=>document.getElementById('bmsg').textContent=t;
  async function png(){await document.fonts.ready;const w=1200,h=630,cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
   const gr=g.createRadialGradient(w,0,40,w*.7,h*.5,w);gr.addColorStop(0,'#2f6b39');gr.addColorStop(1,'#14291a');g.fillStyle=gr;g.fillRect(0,0,w,h);
-  g.fillStyle='#eef5e9';g.font='400 64px "Young Serif", Georgia, serif';g.fillText('My EVE stack',80,140);
+  g.fillStyle='#eef5e9';const tt=title();let fs=64;do{g.font=`400 ${fs}px "Young Serif", Georgia, serif`;fs-=2}while(g.measureText(tt).width>760&&fs>30);g.fillText(tt,80,140);
   g.fillStyle='#a8c9a6';g.font='700 22px Figtree, sans-serif';g.textAlign='right';g.fillText('GARDEN OF EVE',w-80,132);g.textAlign='left';
   const R=rows(),mx=Math.max(...R.map(r=>r.ks.length)),LX=104+mx*58,TX=LX+250,gap=R.length===1?0:Math.min(110,330/(R.length-1));let y=R.length===1?330:250;
   R.forEach(r=>{r.ks.forEach((k,m)=>{const x=104+m*58;g.fillStyle=SP[k][2];g.beginPath();g.arc(x,y,24,0,7);g.fill();g.fillStyle='#fff';g.font='700 24px Figtree, sans-serif';g.textAlign='center';g.fillText(SP[k][1],x,y+8);g.textAlign='left'});
@@ -1046,4 +1067,10 @@ document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc
    if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:txt}).catch(()=>{})}
    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
    b.textContent='Saved ✓'}catch(err){b.textContent='Couldn’t make it'}setTimeout(()=>b.textContent=l,2200)});}
+// installable: register the offline cache; offer Install where the browser allows it
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+{let ask=null;const ib=document.getElementById('inst');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;ib.hidden=false});
+ ib.addEventListener('click',async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;ib.hidden=true});
+ addEventListener('appinstalled',()=>{ib.hidden=true})}
 </script></body></html>
