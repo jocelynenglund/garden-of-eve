@@ -22,7 +22,7 @@
     "text": "not stated"
   },
   "ai": "MCP API for coding agents; Vibe Cody (beta) builds and updates models from prompts",
-  "event_model_in_repo": "",
+  "event_model_in_repo": "Partly: a board exports as a file (XML) you can keep in your repo and open again from its GitHub link, and a playshot export (JSON) goes into a Cody Engine app's repo at data/playshot.json. You still edit the model on the board.",
   "event_modeling_native": "yes: its own Event Modeling board; Cody generates code from it",
   "integrations": "MCP; Event Engine (prooph, separate project)",
   "confidence": "high",
@@ -64,7 +64,9 @@
     "https://wiki.prooph-board.com/cody/introduction.html",
     "https://wiki.prooph-board.com/cody_engine/introduction.html",
     "https://github.com/proophboard/cody-engine",
-    "https://github.com/proophboard/node-cody-server"
+    "https://github.com/proophboard/node-cody-server",
+    "https://github.com/proophboard/example-boards",
+    "https://github.com/proophboard/cody-engine#import-cody-playshot"
   ],
   "contact": [
     {
