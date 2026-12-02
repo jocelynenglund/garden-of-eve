@@ -34,6 +34,7 @@
   "out": false,
   "wild": false,
   "family": "Nebulit",
+  "repo_model": "Partly: The board is the source of truth, but its CLI fetches each slice (with its specs) into .slices/ JSON files in your repo for the build agent; changes are made on the board.",
   "docs": {
    "modeling": [
     {
@@ -338,7 +339,9 @@
   "integrations": "AsyncAPI, OpenAPI, Confluence, Miro, Slack",
   "confidence": "medium",
   "sources": [
-   "https://www.eventcatalog.dev/"
+   "https://www.eventcatalog.dev/",
+   "https://www.eventcatalog.dev/docs/development/getting-started/introduction",
+   "https://www.eventcatalog.dev/docs/development/guides/domains/introduction"
   ],
   "logo": "9",
   "lc": "source",
@@ -348,6 +351,7 @@
   "out": true,
   "wild": false,
   "family": "",
+  "repo_model": "Partly: Domains, services, events, commands, queries and flows are Markdown files in your repo that EventCatalog renders; it is a documentation catalog, with no slices or Given/When/Then.",
   "docs": {
    "modeling": [
     {
@@ -382,7 +386,8 @@
   "integrations": "PlantUML, MDSL, JHipster",
   "confidence": "medium",
   "sources": [
-   "https://contextmapper.org/"
+   "https://contextmapper.org/",
+   "https://contextmapper.org/docs/language-reference/"
   ],
   "logo": "10",
   "lc": "open",
@@ -392,6 +397,7 @@
   "out": true,
   "wild": false,
   "family": "",
+  "repo_model": "Partly: Models are .cml text files in your repo (bounded contexts, aggregates, domain events, commands, flows); it is strategic DDD, with no slices or Given/When/Then.",
   "docs": {
    "modeling": [
     {
@@ -468,7 +474,8 @@
   "sources": [
    "https://heise.de/-11283335",
    "https://www.eventfoundation.io/products/eventsourcingdb",
-   "https://github.com/thenativeweb/esdm"
+   "https://github.com/thenativeweb/esdm",
+   "https://www.esdm.io/"
   ],
   "logo": "12",
   "lc": "open",
@@ -478,6 +485,7 @@
   "out": true,
   "wild": false,
   "family": "the native web",
+  "repo_model": "Yes: Models are YAML files next to your code, checked by a linter and reviewed in pull requests; an extension adds Given/When/Then scenarios.",
   "docs": {
    "modeling": [
     {
@@ -1894,7 +1902,8 @@
    "https://www.cratis.io/chronicle/compliance/",
    "https://docs.cratis.studio/check/",
    "https://cratis.no/about/",
-   "https://cratis.direct/"
+   "https://cratis.direct/",
+   "https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md"
   ],
   "logo": "42",
   "lc": "mixed",
@@ -1904,6 +1913,7 @@
   "out": false,
   "wild": false,
   "family": "Cratis",
+  "repo_model": "Yes: The model is a text .play file (Screenplay: commands, events, views, specifications) kept in your repo; VS Code, Studio and Stage read it.",
   "docs": {
    "modeling": [
     {
@@ -2080,7 +2090,8 @@
   "url": "https://eventbook.itsybit.se/",
   "sources": [
    "https://eventbook.itsybit.se/",
-   "https://github.com/jocelynenglund/event-book-mcp"
+   "https://github.com/jocelynenglund/event-book-mcp",
+   "https://adventvibes.itsybit.se/event-model.md"
   ],
   "confidence": "high",
   "lc": "none",
@@ -2092,6 +2103,7 @@
   "tent": true,
   "family": "",
   "logo": "eventbook",
+  "repo_model": "Partly: Reads and writes a plain-text model.md (events, commands, views, Given/When/Then) at a path you choose, and generates spec stubs into your repo; the live book itself is kept in the browser or the MCP store, not in the repo.",
   "docs": {
    "modeling": [
     {
@@ -2134,6 +2146,7 @@
   "wild": false,
   "family": "",
   "logo": "emlang",
+  "repo_model": "Yes: Models are YAML files in your repo (slices, steps, Given/When/Then); the emlang CLI lints, formats and draws them.",
   "docs": {}
  }
 ]

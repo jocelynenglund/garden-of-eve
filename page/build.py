@@ -14,6 +14,7 @@ for p in d:
       'n': p['name'], 'c': p['columns'], 'w': p.get('what', ''), 'e': p.get('ecosystem', ''),
       'l': p.get('licence', ''), 'k': p.get('lc', 'paid'), 'lu': bool(p.get('lu')), 'm': p.get('maintainer', ''), 's': p.get('status', ''),
       'dcb': str(p.get('dcb', '')), 'd': bool(p.get('dcb_flag')), 'af': af, 'a': bool(af),
+      'rp': p.get('repo_model', ''), 'r': bool(p.get('repo_model')),
       'em': str(p.get('event_modeling_native', '')), 'i': p.get('integrations', ''),
       'o': bool(p.get('out')), 'wd': bool(p.get('wild')), 'tn': bool(p.get('tent')), 'fm': p.get('family', '') or '',
       'lg': logo(str(p.get('logo', ''))), 'u': p.get('url', ''), 'src': p.get('sources', []), 'dx': p.get('docs', {}), 'q': p.get('confidence', 'high'),
