@@ -74,8 +74,10 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
  @keyframes drift{to{transform:translate(18px,-14px)}}
 }
 .side{display:grid;gap:14px;align-self:stretch;align-content:start}
-.side #filters{order:-1}
-@media(min-width:961px){.side #now{position:sticky;top:16px;z-index:1}}
+@media(min-width:961px){.side #filters{position:sticky;top:16px;z-index:1}}
+.float{position:absolute;z-index:6;width:min(340px,46%);pointer-events:none;box-shadow:0 14px 40px #0e2a1438,0 2px 8px #0e2a1424;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.float.on{opacity:1;transform:none}
+.float .count{margin-bottom:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow2)}
 .panel h3{font:600 15px Figtree;margin:0 0 12px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -244,7 +246,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 </div></header>
 <main>
 <section class="band" style="padding-top:6px"><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><div class="panel float" id="float" hidden aria-hidden="true"></div><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3>Find and filter</h3>
@@ -584,13 +586,22 @@ const unvine=()=>{if(dlg.open)return;vineFor=undefined;VN.classList.remove('on')
 // side panel (no live region: hover would chatter)
 const touch=matchMedia('(hover: none)').matches;
 const now=document.getElementById('now');
+const floatOn=()=>matchMedia('(min-width: 961px) and (hover: hover)').matches;
+const FL=document.getElementById('float');let flT=null;
+const flHide=()=>{clearTimeout(flT);FL.classList.remove('on');flT=setTimeout(()=>{if(!FL.classList.contains('on'))FL.hidden=true},160)};
+const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;
+ const box=FL.parentElement.getBoundingClientRect(),r=t.getBoundingClientRect(),cx=r.left+r.width/2-box.left,cy=r.top+r.height/2-box.top;
+ const w=FL.offsetWidth,h=FL.offsetHeight,gap=Math.max(r.width,r.height)/2+18;
+ let x=cx<box.width/2?cx+gap:cx-gap-w;x=Math.max(6,Math.min(x,box.width-w-6));
+ let y=cy-h/2;y=Math.max(6,Math.min(y,box.height-h-6));FL.style.left=x+'px';FL.style.top=y+'px';requestAnimationFrame(()=>FL.classList.add('on'))};
+const peek=(fn,arg,t)=>{if(!floatOn()||!t){fn(arg);return}fn(arg);const html=now.innerHTML;show(null);flShow(html,t)};
 const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
 const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
 const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(...counts);
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]} ${m[1]}`:''};
 const ptag=(p,short)=>p.mc?`<span class="grown" title="Checked by its maintainer">Grower's label ✓${short?'':` <small>checked by its maintainer, ${esc(p.mc.who)}, ${fmtD(p.mc.date)}</small>`}</span>`:`<span title="Researched by the gardener from its own site and docs">Gardener's label${short?'':` <small>gathered from its own site and docs, ${fmtD(p.rs)}</small>`}</span>`;
 const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div><p class="ptag">${ptag(p,true)}</p></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
- :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the hammock aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
+ :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the hammock aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':(floatOn()?'Hover or tab to a plant for a quick look; click it for the full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.')}</p>`};show(null);
 // the company tree: one fruit per offering, planted siblings open their own card
 const famTree=p=>{const f=famOf(p);if(!f)return '';
  const items=f.offerings.map(o=>{const j=o.planted?D.findIndex(q=>q.n===o.planted):-1,here=o.planted===p.n,onMap=j>=0;
@@ -606,7 +617,7 @@ const linkRow=(title,links)=>{const L=(links||[]).filter(l=>okUrl(l.url));return
 const reachRows=p=>linkRow('People',p.pp)+linkRow('Contact',p.ct)+linkRow('News and updates',p.nw);
 const fixLink=(n,file)=>{document.getElementById('dedit').href='https://github.com/jocelynenglund/garden-of-eve/edit/main/'+file;document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
-function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
+function open(i){FL.classList.remove('on');FL.hidden=true;const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
  document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=lg(p,52);
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
  document.getElementById('dtag').innerHTML=ptag(p);document.getElementById('dtag').hidden=false;const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
@@ -627,10 +638,10 @@ W.addEventListener('keydown',e=>{const t=e.target.closest('.p');if(!t)return;
  const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
  if(step||e.key==='Home'||e.key==='End'){e.preventDefault();const v=vis();if(!v.length)return;let i=v.indexOf(t);
   i=e.key==='Home'?0:e.key==='End'?v.length-1:(i+step+v.length)%v.length;cur=v[i];setTab();cur.focus()}});
-W.addEventListener('pointerover',e=>{const t=e.target.closest('.p');if(t){show(D[+t.dataset.i]);vine(+t.dataset.i)}});
-W.addEventListener('pointerout',e=>{const t=e.target.closest('.p');if(t&&!t.contains(e.relatedTarget))unvine()});
-W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))unvine()});
-W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setTab();show(D[+t.dataset.i]);vine(+t.dataset.i)}});
+W.addEventListener('pointerover',e=>{const t=e.target.closest('.p');if(t){peek(show,D[+t.dataset.i],t);vine(+t.dataset.i)}});
+W.addEventListener('pointerout',e=>{const t=e.target.closest('.p,.wpk');if(t&&!t.contains(e.relatedTarget)){if(t.matches('.p'))unvine();if(floatOn())flHide()}});
+W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget)){unvine();if(floatOn())flHide()}});
+W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setTab();peek(show,D[+t.dataset.i],t);vine(+t.dataset.i)}});
 // seed packets in the garden: the same preview and card as a plant
 const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="true"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
 const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l">${icon('spark')}AI</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
@@ -644,8 +655,8 @@ function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.g
  document.getElementById('dd').innerHTML=reachRows(p)+`<dt>Links</dt><dd class="dx"><div class="dxr"><span></span><span>${p.docs.filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div></dd>`+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
 const pkOf=e=>e.target.closest('.wpk');
-W.addEventListener('pointerover',e=>{const t=pkOf(e);if(t)showPk(PK[+t.dataset.pk])});
-W.addEventListener('focusin',e=>{const t=pkOf(e);if(t)showPk(PK[+t.dataset.pk])});
+W.addEventListener('pointerover',e=>{const t=pkOf(e);if(t)peek(showPk,PK[+t.dataset.pk],t)});
+W.addEventListener('focusin',e=>{const t=pkOf(e);if(t)peek(showPk,PK[+t.dataset.pk],t)});
 W.addEventListener('click',e=>{const t=pkOf(e);if(t)openPk(+t.dataset.pk)});
 W.addEventListener('keydown',e=>{const t=pkOf(e);if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPk(+t.dataset.pk)}});
 document.getElementById('dx').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{vineFor=undefined;unvine()});document.getElementById('keyfruit').innerHTML=eve(['modeling','sourcing'],22);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
