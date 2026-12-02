@@ -234,7 +234,9 @@ svg [tabindex]:focus,svg:focus{outline:none}
 .soil .pn{font-size:12px;fill:var(--ink)}
 .soil .layer{font:600 12px Figtree,sans-serif;fill:#f3ead9;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .stones{display:none}
-@media(max-width:760px){.soilwrap{display:none}.stones{display:grid;gap:12px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
+@media(max-width:760px){.soilwrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;position:relative}.soilwrap .soil{width:1000px;max-width:none}.soilhint{display:block!important}.stones{display:grid;gap:12px;margin-top:14px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
+.soilhint{display:none;margin:0 0 8px;font-size:14px;color:var(--ink);opacity:.8}
+body.fs #roots .soilhint{margin-left:12px}
 .keycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,48px);align-items:start}
 #keyp{margin-top:clamp(16px,2.6vw,28px)}
 #keyp>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;min-height:44px;align-content:center}
@@ -442,7 +444,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <section class="band tabp" data-tab="garden" style="padding-top:8px" id="roots"><div class="wrap">
 <h2>Underground: the languages and databases they grow in</h2>
 <p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in, sometimes through an adapter (dashed knots). Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
-<div class="fsrow"><button class="fsb" id="fsbu" type="button" style="position:static;margin:0 0 12px">⛶ Full screen</button></div><div class="soilwrap"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
+<div class="fsrow"><button class="fsb" id="fsbu" type="button" style="position:static;margin:0 0 12px">⛶ Full screen</button></div><p class="soilhint">Swipe sideways to follow the roots; tap a plant or a stone.</p><div class="soilwrap" tabindex="0" aria-label="The underground drawing, scrolls sideways"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
 <div class="stones" id="stones"></div>
 </div></section>
 <section class="band tabp" data-tab="garden" style="padding-top:8px" id="packets"><div class="wrap">
