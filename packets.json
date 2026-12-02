@@ -31,31 +31,29 @@
  {
   "n": "Emlang",
   "f": "YAML",
-  "m": "The Emlang Project",
+  "m": "The Emlang Project (independent)",
   "lc": "open",
   "lic": "MIT",
   "st": "spec 1.2, toolchain v1.6.0 (1 Dec 2026)",
   "code": false,
   "ai": "",
-  "w": "Steps, slices, timelines and given/when/then tests in YAML. Its CLI lints, formats and draws an HTML diagram, and the same toolchain runs in a browser playground. eventmodelers.ai can export to it (one way).",
-  "g": [
-   "EM-Studio (Nebulit)"
-  ],
+  "w": "Steps, slices, timelines and given/when/then tests in YAML. Its own CLI lints, formats and draws an HTML diagram, and the same toolchain runs in a browser playground. An independent project: eventmodelers.ai has an export it calls Emlang, but it doesn't follow the spec (its x: means processor, the spec's means exception).",
+  "g": [],
   "docs": [
    {
-    "label": "Home",
-    "url": "https://emlang-project.github.io/"
+    "label": "GitHub (emlang-project)",
+    "url": "https://github.com/emlang-project"
+   },
+   {
+    "label": "Toolchain repo",
+    "url": "https://github.com/emlang-project/emlang"
    },
    {
     "label": "Specification 1.2",
     "url": "https://emlang-project.github.io/spec-1.2.html"
    },
    {
-    "label": "CLI reference",
-    "url": "https://emlang-project.github.io/cli.html"
-   },
-   {
-    "label": "Playground (WASM, in browser)",
+    "label": "Playground",
     "url": "https://emlang-project.github.io/repl.html"
    }
   ]
@@ -63,7 +61,7 @@
  {
   "n": "Event Modeling HCL",
   "f": "HCL",
-  "m": "The event-modeling-hcl org",
+  "m": "The event-modeling-hcl project (independent)",
   "lc": "open",
   "lic": "Apache-2.0",
   "st": "experimental: spec v0.8.0, CLI v0.18.0",
@@ -73,12 +71,16 @@
   "g": [],
   "docs": [
    {
-    "label": "Get started",
-    "url": "https://event-modeling-hcl.github.io/start.html"
+    "label": "GitHub (event-modeling-hcl)",
+    "url": "https://github.com/event-modeling-hcl"
    },
    {
-    "label": "Language reference",
-    "url": "https://event-modeling-hcl.github.io/reference.html"
+    "label": "CLI repo (emhcl)",
+    "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl"
+   },
+   {
+    "label": "Get started",
+    "url": "https://event-modeling-hcl.github.io/start.html"
    },
    {
     "label": "AI plugin",
@@ -164,7 +166,7 @@
   "st": "experimental, v7.1.0 (Nov 2026)",
   "code": true,
   "ai": "MCP server",
-  "w": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps; a VS Code extension edits it.",
+  "w": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps, and Stage.Axon (experimental) renders it into Java/Spring Boot/Axon; `cratis screenplay generate` and a VS Code extension work with it.",
   "g": [
    "Cratis"
   ],

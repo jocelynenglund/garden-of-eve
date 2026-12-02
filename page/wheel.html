@@ -216,7 +216,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <div class="chips" style="margin-top:8px">
    <button class="chip" data-f="d" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#apple"/></svg>DCB</button>
    <button class="chip" data-f="a" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#spark"/></svg>AI</button>
-   <button class="chip" data-f="open" aria-pressed="false">Open source</button>
+   <button class="chip" data-f="open" aria-pressed="false" title="Open source, including open core with paid extras">Open source</button>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
  </div>
@@ -232,7 +232,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/></svg><span>Open source</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#a7b36a" stroke-width="3.2"/></svg><span>Free to use</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#6f8294" stroke-width="3.2"/></svg><span>Source-available</span>
-  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/><path d="M0-10A10 10 0 0 1 0 10" fill="none" stroke="#c8962e" stroke-width="3.2"/></svg><span>Open core or dual licence</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/><path d="M0-10A10 10 0 0 1 0 10" fill="none" stroke="#c8962e" stroke-width="3.2"/></svg><span>Open core or dual licence (counts as open source in the filter)</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#c8962e" stroke-width="3.2"/></svg><span>Commercial</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#9aa39a" stroke-width="3.2" stroke-dasharray="4 3"/></svg><span>No licence yet</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2" stroke-dasharray="4 3"/></svg><span>Dashed in any colour: licence unconfirmed</span>
@@ -262,7 +262,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 <p>The rule for the event modeling bed: a tool of your own where you draw or edit the event model. Reading someone else's board, or drawing the code you already have, doesn't count.</p>
 <p><b>EM-Studio (Nebulit)</b> builds onto any stack: the board holds the model, and its build kits have coding agents implement each slice on the stack you pick (Axon, Kurrent, Marten, Node, Python), without an event store of its own.</p>
 <p><b>prooph board</b> generates its own: Cody Engine (open source, MIT) turns the board into a TypeScript/React app with an event store (Postgres or in-memory), and the Cody SDK lets you write a generator for any other stack.</p>
-<p><b>Cratis</b> builds into its own: Screenplay and Studio for modeling, Arc for slices and Chronicle (MIT) for sourcing. Its DCB is partial, and its generator builds only into Arc and Chronicle.</p>
+<p><b>Cratis</b> builds mostly into its own: Screenplay and Studio for modeling, Arc for slices and Chronicle (MIT) for sourcing, and Stage.Axon (experimental) also renders Screenplay into Java/Spring Boot/Axon. It maintains the eventmodelers.ai build kits that turn EM-Studio boards into Arc + Chronicle. Its DCB is partial: conditional appends guarded by concurrency scopes, without tag-based queries.</p>
 <p><b>Just outside the middle: the Critter Stack</b> (now folded into Marten, Wolverine and Polecat) reads models but has no modeling tool of its own: its paid AI Skills import an eventmodelers.ai board export into specs and scaffold the slices, and CritterWatch draws your running system as an event model.</p>
 </div>
 <div class="notes">
@@ -558,7 +558,7 @@ const f={d:false,a:false,open:false,bed:null};const q=document.getElementById('q
 document.getElementById('bedchips').innerHTML=BEDS.map(b=>`<button class="chip" data-bed="${b.k}" aria-pressed="false"><i style="background:${b.dot}"></i>${b.t}</button>`).join('');
 function filt(){const s=q.value.trim().toLowerCase();let n=0;
  els.forEach(el=>{const p=D[+el.dataset.i];const hay=(p.n+' '+p.e+' '+p.m+' '+p.fm+' '+p.w).toLowerCase();
-  const ok=(!s||hay.includes(s))&&(!f.d||p.d)&&(!f.a||p.a)&&(!f.open||p.k==='open')&&(!f.bed||p.c.includes(f.bed));el.classList.toggle('dim',!ok);
+  const ok=(!s||hay.includes(s))&&(!f.d||p.d)&&(!f.a||p.a)&&(!f.open||p.k==='open'||p.k==='mixed')&&(!f.bed||p.c.includes(f.bed));el.classList.toggle('dim',!ok);
   if(ok){el.removeAttribute('aria-hidden');n++}else el.setAttribute('aria-hidden','true');});
  W.querySelectorAll('.bed').forEach(el=>el.classList.toggle('dim',!!f.bed&&el.dataset.bed!==f.bed));setTab();
  document.getElementById('count').textContent=`${n} of ${els.length} showing`;}
