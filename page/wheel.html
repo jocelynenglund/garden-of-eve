@@ -249,6 +249,14 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .fsbar #fsclr{background:var(--bg2);border:1px solid var(--line)}
 .fsbar button.go{background:var(--deep);color:#eef5e9}.fsbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 body.fs{overflow:hidden}
+/* digging down to what's underground, and back up: the page whooshes past */
+.fsbar{view-transition-name:fsbar}
+html[data-dig]::view-transition-old(root),html[data-dig]::view-transition-new(root){animation-duration:.7s;animation-timing-function:cubic-bezier(.75,0,.2,1);mix-blend-mode:normal}
+html[data-dig=down]::view-transition-old(root){animation-name:dig-out-up}html[data-dig=down]::view-transition-new(root){animation-name:dig-in-up}
+html[data-dig=up]::view-transition-old(root){animation-name:dig-out-down}html[data-dig=up]::view-transition-new(root){animation-name:dig-in-down}
+html[data-dig]::view-transition-group(root){background:linear-gradient(#3e8a47 0 6%,#7a5233 6% 100%)}
+@keyframes dig-out-up{to{transform:translateY(-100%);filter:blur(3px)}}@keyframes dig-in-up{from{transform:translateY(100%);filter:blur(3px)}}
+@keyframes dig-out-down{to{transform:translateY(100%);filter:blur(3px)}}@keyframes dig-in-down{from{transform:translateY(-100%);filter:blur(3px)}}
 .fsbar[hidden],.fsbar [hidden],.float[hidden]{display:none}
 
 .fsbar .sht{display:none}@media(max-width:600px){.fsbar .lng{display:none}.fsbar .sht{display:inline}.fsbar button{padding:9px 13px}}
@@ -713,7 +721,9 @@ q.addEventListener('input',filt);
  const out=()=>{const was=B.classList.contains('fs-under');B.classList.remove('fs','fs-under');bar.hidden=true;FL.hidden=true;
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.getElementById(was?'roots':'garden').scrollIntoView({block:'start'})};
  document.getElementById('fsb').onclick=()=>go(false);document.getElementById('fsbu').onclick=()=>go(true);
- flip.onclick=()=>{B.classList.toggle('fs-under');FL.hidden=true;lab()};document.getElementById('fsx').onclick=out;
+ flip.onclick=()=>{const run=()=>{B.classList.toggle('fs-under');FL.hidden=true;lab()},H=document.documentElement;
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){run();return}
+  H.dataset.dig=B.classList.contains('fs-under')?'up':'down';document.startViewTransition(run).finished.finally(()=>delete H.dataset.dig)};document.getElementById('fsx').onclick=out;
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&B.classList.contains('fs'))out()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&B.classList.contains('fs')&&!dlg.open)out()});}
 // underground: plants → languages → databases
