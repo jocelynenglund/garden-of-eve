@@ -532,17 +532,16 @@ const tent=o=>{const p=o.p,R=19;let s=`<ellipse cx="4" cy="26" rx="54" ry="9" fi
  if(p.r)s+=`<use href="#repo" x="${f1(R*.6)}" y="${f1(R*.32)}" width="15" height="15"/>`;
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;return `<g transform="scale(1.18)">${s}</g>`;};
 // the sleeping bag: rolled out beside the tent, its pillow is the plant's disc
-const bag=o=>{const p=o.p,R=15;let s=`<ellipse cx="0" cy="17" rx="54" ry="7" fill="#10301a" opacity=".2"/><g transform="rotate(-6)">`;
- // pillow, then the head (the plant's disc) resting on it
- s+=`<rect x="16" y="-17" width="38" height="31" rx="12" fill="#f6efe0" stroke="#d9ccb0" stroke-width="1.2"/>`;
- s+=`<g transform="translate(33 -2) rotate(8)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
+const bag=o=>{const p=o.p,R=14;let s=`<ellipse cx="0" cy="19" rx="56" ry="7" fill="#10301a" opacity=".2"/><g transform="rotate(-6)">`;
+ // one centre line (y=0): pillow behind, the head (the plant's disc) on it, the bag pulled up to the chin
+ s+=`<rect x="12" y="-17" width="42" height="34" rx="13" fill="#f6efe0" stroke="#d9ccb0" stroke-width="1.2"/>`;
+ s+=`<g transform="translate(33 0)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
  const im=R*1.4;s+=p.lg?`<image href="${esc(p.lg)}" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid meet"/>`:'';
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;
- // the bag, tucked up to the chin, with its folded top edge over the head's shoulders
- s+=`<path d="M22-12H-36a12 12 0 0 0 -12 12v2a12 12 0 0 0 12 12H22z" fill="#c8623d"/><path d="M22-12H-36a12 12 0 0 0 -12 12H22z" fill="#dd7c55"/>`;
- s+=`<path d="M-28-12v26M-10-12v26M6-12v26" stroke="#a84e2f" stroke-width="1.4" opacity=".7"/><path d="M-46 3h60" stroke="#f3d9b0" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>`;
- s+=`<rect x="14" y="-14" width="12" height="30" rx="5" fill="#e98f68" stroke="#b9573a" stroke-width="1"/>`;
- if(p.r)s+=`<use href="#repo" x="40" y="5" width="13" height="13"/>`;
+ s+=`<path d="M20-16H-38a16 16 0 0 0 0 32H20z" fill="#c8623d"/><path d="M20-16H-38a16 16 0 0 0 -16 16H20z" fill="#dd7c55"/>`;
+ s+=`<path d="M-30-16v32M-12-16v32M4-16v32" stroke="#a84e2f" stroke-width="1.4" opacity=".7"/><path d="M-50 4h64" stroke="#f3d9b0" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>`;
+ s+=`<rect x="13" y="-17" width="10" height="34" rx="5" fill="#e98f68" stroke="#b9573a" stroke-width="1"/>`;
+ if(p.r)s+=`<use href="#repo" x="-50" y="-26" width="13" height="13"/>`;
  return s+`</g>`};
 svg+=`<g class="vines" id="vines" aria-hidden="true"></g>`;
 const angOf=o=>(Math.atan2(o.x-C,-(o.y-C))*180/Math.PI+360)%360;
