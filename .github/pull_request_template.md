@@ -1,0 +1,10 @@
+<!-- Thanks for tending the garden! -->
+
+**What changes on the map:**
+
+**Source** (the provider's own site, docs or repo, one link per fact):
+
+- [ ] Every new or changed fact has a source from the provider itself
+- [ ] Placement follows the rules in CONTRIBUTING.md (beds, paths, over the wall, packets)
+
+The check runs on its own: it builds the page and looks for JS errors, broken images and overlapping labels at desktop, dark and phone sizes.

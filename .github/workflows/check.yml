@@ -1,0 +1,34 @@
+name: Check the garden
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the page
+        run: |
+          python3 -I fixes.py
+          cd page && python3 -I build.py
+      - name: Check it at desktop, dark and phone
+        run: |
+          npm ci
+          npm run check -- --shots
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: garden-screenshots
+          path: tools/shots/
+          retention-days: 3
