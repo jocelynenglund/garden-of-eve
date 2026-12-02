@@ -12,10 +12,12 @@ Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and
 - **The centre:** providers with an Event Modeling tool of their own that also build slices and event-sourced code (EM-Studio, prooph board, Cratis).
 - **Event modeling bed rule:** a tool of your own where you draw or edit the event model. Reading someone else's board, or drawing existing code, doesn't count.
 - **Over the wall:** neighbouring methods that don't support Event Modeling itself, and things that aren't event stores (Kafka).
-- **The tent:** Event Book, a personal project, camping on the hedge by the Event modeling bed.
+- **The tent and the hammock:** the gardener's own projects camp outside the garden: Event Book in the tent, the EVE template in a hammock beside it, and the model.md seed packet by the tent.
 - **Not planted:** quiet tools and entries that couldn't be confirmed.
 - **Groves:** a company's offerings grow together; hovering one links its siblings with a vine, and its card shows the company tree with E·V·E fruits.
 - **Marks:** ring = licence class, red apple = DCB in the product itself, gold spark = AI features, page = the event model can live as text files in your repo.
+- **Underground:** roots run from each plant to the languages you write your app in, sometimes through an adapter (JPA, Marten…), and into the databases it keeps events in. Hover a plant to trace its roots; pick a stone to filter the garden.
+- **Plant labels:** every card carries the gardener's wooden label (researched from the provider's own site and docs, with the date) or, once the tool's maintainer has checked every field, the green Grower's label ✓. Maintainers: see [Is this your tool?](CONTRIBUTING.md#is-this-your-tool).
 
 ## Files
 | Where | What |
