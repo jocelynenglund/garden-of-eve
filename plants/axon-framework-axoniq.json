@@ -79,6 +79,7 @@
     "https://github.com/AxonFramework/AxonFramework",
     "https://github.com/AxonIQ/AxonFramework/blob/main/eventsourcing/src/main/java/org/axonframework/eventsourcing/eventstore/jpa/AggregateBasedJpaEventStorageEngine.java"
   ],
+  "researched": "2026-12-02",
   "contact": [
     {
       "label": "Contact",

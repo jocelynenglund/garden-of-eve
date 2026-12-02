@@ -151,6 +151,12 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 #filters:focus{outline:none}#filters:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .by{font-size:14px;color:var(--soft);margin-top:2px}
 .dh .by{color:#cfe0c8;margin:6px 0 0}
+.ptag{margin:12px 0 0}
+.ptag span{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 24px;font:600 13px/1.25 Figtree,sans-serif;color:#3d2c17;background:linear-gradient(#efdcb4,#e2c995);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);position:relative}
+.ptag span::before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#7a5a3a}
+.ptag span small{font-weight:500;opacity:.85}
+.ptag span.grown{background:linear-gradient(#d9efc7,#bfe0a6);color:#173d1f}.ptag span.grown::before{background:#2c6a38}
+.now .ptag{margin:6px 0 0}.now .ptag span{font-size:12px;padding:3px 10px 3px 20px}.now .ptag span::before{left:9px}
 .tnote{font-size:13.5px;color:var(--soft);margin:2px 0 10px}
 .key h4{grid-column:1/-1;font:600 13.5px Figtree;color:var(--ink);margin:8px 0 0}
 .key h4:first-child{margin-top:0}
@@ -324,7 +330,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 
 <footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a> The gardener tends this in their free time, so updates may be slow.</div></footer>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><p class="ptag" id="dtag"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="appleg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ef5a4a"/><stop offset="1" stop-color="#a8231d"/></radialGradient>
@@ -581,7 +587,9 @@ const now=document.getElementById('now');
 const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
 const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
 const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(...counts);
-const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]} ${m[1]}`:''};
+const ptag=(p,short)=>p.mc?`<span class="grown" title="Checked by its maintainer">Grower's label ✓${short?'':` <small>checked by its maintainer, ${esc(p.mc.who)}, ${fmtD(p.mc.date)}</small>`}</span>`:`<span title="Researched by the gardener from its own site and docs">Gardener's label${short?'':` <small>gathered from its own site and docs, ${fmtD(p.rs)}</small>`}</span>`;
+const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div><p class="ptag">${ptag(p,true)}</p></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
  :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the sleeping bag aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
 // the company tree: one fruit per offering, planted siblings open their own card
 const famTree=p=>{const f=famOf(p);if(!f)return '';
@@ -601,7 +609,7 @@ const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="n
 function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
  document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=lg(p,52);
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
- const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
+ document.getElementById('dtag').innerHTML=ptag(p);document.getElementById('dtag').hidden=false;const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
  const dv=document.getElementById('dv');if(/^https?:\/\//.test(p.u)){dv.href=p.u;dv.textContent='Visit '+p.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
  const em=p.em==='True'?'Yes, a modeling tool of its own':p.em;
  const rows=[['Where',where(p)],['Family',p.fm],['Ecosystem',p.e],['Licence',p.tn&&!p.sb?p.l:`${LK[p.k]}${p.lu?' (unconfirmed)':''}: ${p.l}`],['Maintainer',p.m],['Status',p.s],['DCB',p.dcb],['AI',p.af],['Event model in repo',p.rp],['From event models',em],['Works with',Array.isArray(p.i)?p.i.join(', '):p.i],['Notes',cut?p.w:'']].filter(r=>r[1]&&r[1]!=='n/a'&&r[1]!=='False');
@@ -628,7 +636,7 @@ const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="t
 const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l">${icon('spark')}AI</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
 function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
  document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=`<span class="nl" style="--rc:${RING[p.lc]||RING.none};width:52px;height:52px">${pkIcon}</span>`;
- const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
+ document.getElementById('dtag').hidden=true;const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
  const d0=p.docs[0],dv=document.getElementById('dv');if(d0&&/^https?:\/\//.test(d0.url)){dv.href=d0.url;dv.textContent='Visit '+d0.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
  const gi=p.g.filter(n=>D.some(q=>q.n===n)).join(', ');

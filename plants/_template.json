@@ -66,5 +66,6 @@
   "sources": [
     "https://example.com/",
     "https://github.com/example/my-tool"
-  ]
+  ],
+  "researched": "2026-12-02"
 }

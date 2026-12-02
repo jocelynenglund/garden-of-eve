@@ -12,6 +12,8 @@ The garden is a community map. Anyone can suggest a change, and maintainers of t
 ## Is this your tool?
 Your plant is one file, `plants/<your-tool>.json`. Keep it current: what it does, its status and version, its licence, its DCB and AI marks, whether the event model lives in the repo, and links to your docs. Add the people to follow (you, your team), how to reach you, and where your news lands (blog, releases, LinkedIn page): they show on your card. Point `sources` at your own site, docs or repo for each claim; that's what the gardener checks. Logos go in `logos/`, named like the plant's file (`logos/<your-tool>.png`). If your company has several offerings, `families.json` holds the company tree.
 
+When you've gone over every field, add `"maintainer_checked": {"who": "your name or GitHub handle", "date": "YYYY-MM-DD"}` in the same pull request. Your card then carries the green **Grower's label ✓** instead of the gardener's wooden one. Say in the pull request how you're connected to the tool (a maintainer listed in its repo or on its site), so the gardener can see it's you.
+
 Where your plant grows (bed, path or centre) follows the rules below, the same for everyone. If you think it's in the wrong place, say why in the pull request.
 
 ## How plants are placed
@@ -42,6 +44,8 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 | `docs` | Links per part: `modeling`, `slices`, `sourcing`, `dcb` (https only) |
 | `sources` | Links that back up the facts, from the provider's own site, docs or repo |
 | `logo` | `logos/<file>.png` (or .jpg, .gif, .webp), or empty |
+| `researched` | The date the gardener last checked the plant against its sources; it shows as the *Gardener's label* |
+| `maintainer_checked` | `{"who", "date"}`: the tool's maintainer has checked every field. Shows as the green *Grower's label ✓*. Only the maintainer sets it; anyone else changing a checked plant removes it |
 | `languages`, `storage` | What it grows in underground: the languages you write your app in, and the databases it keeps events in, from the word lists in `tools/validate.py`. A database reached through an adapter is `{"via": "JPA", "db": ["PostgreSQL"]}`. Event stores set `"is_store": true` |
 | `people` | People to follow for this tool, **opt-in only**: `{"name", "role", "url"}`, where `url` is a public profile (LinkedIn, GitHub, a homepage). Add yourself, or someone who has agreed to be listed; the gardener never adds people on their own |
 | `contact` | How to reach them for more info: `{"label", "url"}`, such as a contact page, Discord, Slack, GitHub Discussions or a `mailto:` the provider publishes |

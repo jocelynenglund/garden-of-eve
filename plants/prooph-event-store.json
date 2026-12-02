@@ -32,6 +32,7 @@
     "https://github.com/prooph/event-sourcing/blob/master/README.md",
     "https://github.com/prooph/pdo-event-store"
   ],
+  "researched": "2026-12-02",
   "contact": [
     {
       "label": "GitHub Issues",
