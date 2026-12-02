@@ -34,5 +34,25 @@
       "label": "Axoniq Conference 2025 talk",
       "url": "https://www.axoniq.io/events/axoniq-conference-2025/videos/axoniq-conference-2025-day-1-emn-specification-from-event-models-to-axon-framework-5-code"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/holixon/emn-kotlin/issues"
+    },
+    {
+      "label": "Contact (Holisticon)",
+      "url": "https://www.holisticon.de/kontakt"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/holixon/emn-kotlin/releases"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/holisticon-ag"
+    }
   ]
 }

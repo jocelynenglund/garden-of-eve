@@ -10,7 +10,7 @@ The garden is a community map. Anyone can suggest a change, and maintainers of t
 3. **Send a pull request** from your own clone (see "Build and check" below).
 
 ## Is this your tool?
-Your plant is one file, `plants/<your-tool>.json`. Keep it current: what it does, its status and version, its licence, its DCB and AI marks, whether the event model lives in the repo, and links to your docs. Point `sources` at your own site, docs or repo for each claim; that's what the gardener checks. Logos go in `logos/`, named like the plant's file (`logos/<your-tool>.png`). If your company has several offerings, `families.json` holds the company tree.
+Your plant is one file, `plants/<your-tool>.json`. Keep it current: what it does, its status and version, its licence, its DCB and AI marks, whether the event model lives in the repo, and links to your docs. Add the people to follow (you, your team), how to reach you, and where your news lands (blog, releases, LinkedIn page): they show on your card. Point `sources` at your own site, docs or repo for each claim; that's what the gardener checks. Logos go in `logos/`, named like the plant's file (`logos/<your-tool>.png`). If your company has several offerings, `families.json` holds the company tree.
 
 Where your plant grows (bed, path or centre) follows the rules below, the same for everyone. If you think it's in the wrong place, say why in the pull request.
 
@@ -42,6 +42,9 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 | `docs` | Links per part: `modeling`, `slices`, `sourcing`, `dcb` (https only) |
 | `sources` | Links that back up the facts, from the provider's own site, docs or repo |
 | `logo` | `logos/<file>.png` (or .jpg, .gif, .webp), or empty |
+| `people` | People to follow for this tool, **opt-in only**: `{"name", "role", "url"}`, where `url` is a public profile (LinkedIn, GitHub, a homepage). Add yourself, or someone who has agreed to be listed; the gardener never adds people on their own |
+| `contact` | How to reach them for more info: `{"label", "url"}`, such as a contact page, Discord, Slack, GitHub Discussions or a `mailto:` the provider publishes |
+| `news` | Where to follow the latest news and updates: `{"label", "url"}`, such as a blog, changelog, releases, newsletter or LinkedIn page |
 
 ## Build and check
 ```sh

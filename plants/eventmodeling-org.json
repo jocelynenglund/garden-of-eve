@@ -44,5 +44,17 @@
   "sources": [
     "https://eventmodeling.org/resources/",
     "https://yowcon.com/sydney-2023/tags/1182"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/Sw4MvagftJ"
+    }
+  ],
+  "news": [
+    {
+      "label": "Newsletter",
+      "url": "https://newsletter.nebulit.de/"
+    }
   ]
 }

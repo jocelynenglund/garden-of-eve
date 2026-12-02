@@ -31,5 +31,17 @@
     "https://emlang-project.github.io/cli.html",
     "https://emlang-project.github.io/repl.html",
     "https://github.com/emlang-project/emlang"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/emlang-project/emlang/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/emlang-project/emlang/releases"
+    }
   ]
 }

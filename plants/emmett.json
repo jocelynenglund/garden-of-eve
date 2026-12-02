@@ -55,5 +55,17 @@
   "sources": [
     "https://event-driven-io.github.io/emmett/",
     "https://github.com/event-driven-io/emmett"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/fTpqUTMmVa"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/event-driven-io/emmett/releases"
+    }
   ]
 }

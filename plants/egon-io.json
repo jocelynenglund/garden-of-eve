@@ -39,5 +39,21 @@
   },
   "sources": [
     "https://egon.io/"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/WPS/egon.io/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Changelog",
+      "url": "https://egon.io/changelog"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/WPS/egon.io/releases"
+    }
   ]
 }

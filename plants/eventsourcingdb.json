@@ -54,5 +54,17 @@
   "sources": [
     "https://www.eventfoundation.io/products/eventsourcingdb",
     "https://dcb.events/resources/libraries/"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://www.eventfoundation.io/contact"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://www.eventfoundation.io/resources/blog"
+    }
   ]
 }

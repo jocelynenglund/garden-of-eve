@@ -38,5 +38,17 @@
       "label": "Playground",
       "url": "https://emlang-project.github.io/repl.html"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/emlang-project/emlang/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/emlang-project/emlang/releases"
+    }
   ]
 }

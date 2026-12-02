@@ -41,5 +41,25 @@
     "https://spring.io/projects/spring-modulith",
     "https://docs.spring.io/spring-modulith/reference/events.html",
     "https://heise.de/-11180592"
+  ],
+  "contact": [
+    {
+      "label": "Community",
+      "url": "https://spring.io/community"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/spring-projects/spring-modulith/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://spring.io/blog"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/spring-projects/spring-modulith/releases"
+    }
   ]
 }

@@ -24,5 +24,17 @@
       "label": "Mermaid 11.15.0 release",
       "url": "https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.15.0"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/mermaid-js/mermaid/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/mermaid-js/mermaid/releases"
+    }
   ]
 }

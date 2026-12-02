@@ -46,5 +46,25 @@
     "https://www.eventfoundation.io/products/eventsourcingdb",
     "https://github.com/thenativeweb/esdm",
     "https://www.esdm.io/"
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "url": "mailto:hello@thenativeweb.io"
+    },
+    {
+      "label": "Contact",
+      "url": "https://www.eventfoundation.io/contact"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/thenativeweb/esdm/releases"
+    },
+    {
+      "label": "Event Foundation blog",
+      "url": "https://www.eventfoundation.io/resources/blog"
+    }
   ]
 }

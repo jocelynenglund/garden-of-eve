@@ -44,5 +44,25 @@
   "sources": [
     "https://contextmapper.org/",
     "https://contextmapper.org/docs/language-reference/"
+  ],
+  "contact": [
+    {
+      "label": "Getting involved",
+      "url": "https://contextmapper.org/getting-involved/"
+    }
+  ],
+  "news": [
+    {
+      "label": "News",
+      "url": "https://contextmapper.org/allnews/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/ContextMapper/context-mapper-dsl/releases"
+    },
+    {
+      "label": "RSS feed",
+      "url": "https://contextmapper.org/feed.xml"
+    }
   ]
 }

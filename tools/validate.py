@@ -20,15 +20,19 @@ PLANT = {  # key: (type, required)
     'licence': (dict, True), 'dcb': (dict, False), 'ai': (str, False), 'event_model_in_repo': (str, False),
     'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False), 'confidence': (str, False),
     'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
+    'people': (list, False), 'contact': (list, False), 'news': (list, False),
 }
 PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
-                  'event_modeling_native': '', 'integrations': '', 'confidence': 'high', 'logo': '', 'docs': {}}
+                  'event_modeling_native': '', 'integrations': '', 'confidence': 'high', 'logo': '', 'docs': {},
+                  'people': [], 'contact': [], 'news': []}
 PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
     'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
     'grows_in': (list, False), 'by_the_tent': (bool, False), 'in_the_garden': (bool, False), 'docs': (list, True),
+    'people': (list, False), 'contact': (list, False), 'news': (list, False),
 }
-PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False}
+PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
+                   'people': [], 'contact': [], 'news': []}
 
 
 def is_link(u): return isinstance(u, str) and re.match(r'^https?://\S+$', u) is not None
@@ -80,6 +84,14 @@ def load_and_check(root):
     out = []
     plants = load(root, 'plants', PLANT, PLANT_DEFAULTS, out)
     packets = load(root, 'packets', PACKET, PACKET_DEFAULTS, out)
+    for where, x in plants + packets:
+        for l in x.get('people') or []:
+            if not isinstance(l, dict) or not l.get('name') or not is_link(l.get('url')):
+                out.append(f'{where}: each person needs a "name" and a "url" (a public profile), and may have a "role"')
+        for key in ('contact', 'news'):
+            for l in x.get(key) or []:
+                if not isinstance(l, dict) or not l.get('label') or not (is_link(l.get('url')) or str(l.get('url', '')).startswith('mailto:')):
+                    out.append(f'{where}: each "{key}" link needs a "label" and a "url" (https://… or, for contact, mailto:…)')
     try:
         families = json.load(open(os.path.join(root, 'families.json')))
     except json.JSONDecodeError as e:

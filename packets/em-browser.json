@@ -20,5 +20,12 @@
       "label": "Repo / README",
       "url": "https://github.com/avkoval/em-browser"
     }
-  ]
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/avkoval/em-browser/issues"
+    }
+  ],
+  "news": []
 }

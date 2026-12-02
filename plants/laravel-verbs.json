@@ -55,5 +55,21 @@
   "sources": [
     "https://packagist.org/packages/hirethunk/verbs",
     "https://laravel-news.com/event-sourcing-verbs"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/hDhZmD6ZC9"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/hirethunk/verbs/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/hirethunk/verbs/releases"
+    }
   ]
 }

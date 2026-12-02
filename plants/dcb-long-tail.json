@@ -39,5 +39,16 @@
   },
   "sources": [
     "https://dcb.events/resources/libraries/"
-  ]
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/hmfHwuxMft"
+    },
+    {
+      "label": "DCB site",
+      "url": "https://dcb.events/"
+    }
+  ],
+  "news": []
 }

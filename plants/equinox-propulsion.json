@@ -43,5 +43,25 @@
   },
   "sources": [
     "https://github.com/jet/equinox"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/jet/equinox/discussions"
+    },
+    {
+      "label": "Discord (DDD-CQRS-ES)",
+      "url": "https://discord.gg/sEZGSHNNbH"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/jet/equinox/releases"
+    },
+    {
+      "label": "Changelog",
+      "url": "https://github.com/jet/equinox/blob/master/CHANGELOG.md"
+    }
   ]
 }

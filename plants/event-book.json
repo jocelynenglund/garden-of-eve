@@ -41,5 +41,12 @@
     "https://eventbook.itsybit.se/",
     "https://github.com/jocelynenglund/event-book-mcp",
     "https://adventvibes.itsybit.se/event-model.md"
-  ]
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/jocelynenglund/event-book-mcp/issues"
+    }
+  ],
+  "news": []
 }

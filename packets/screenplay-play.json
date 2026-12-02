@@ -30,5 +30,25 @@
       "label": "MCP server",
       "url": "https://www.cratis.io/screenplay/mcp/"
     }
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/kt4AMpV8WV"
+    },
+    {
+      "label": "Community and help",
+      "url": "https://www.cratis.io/community/"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://blog.cratis.io/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/cratis-stack"
+    }
   ]
 }

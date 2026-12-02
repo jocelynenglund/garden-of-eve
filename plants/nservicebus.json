@@ -39,5 +39,25 @@
   },
   "sources": [
     "https://particular.net/nservicebus"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://particular.net/contact"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://particular.net/blog"
+    },
+    {
+      "label": "RSS feed",
+      "url": "https://particular.net/feed.xml"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/nservicebus-ltd"
+    }
   ]
 }

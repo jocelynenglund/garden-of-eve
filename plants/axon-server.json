@@ -52,5 +52,25 @@
     "https://docs.axoniq.io/axon-server-reference/v2026.0/rn-as-major-releases/",
     "https://dcb.events/resources/libraries/",
     "https://docs.axoniq.io/axon-server-reference/v2025.1/rn-as-major-releases/"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://www.axoniq.io/contact"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://www.axoniq.io/blog"
+    },
+    {
+      "label": "Release notes",
+      "url": "https://docs.axoniq.io/axon-server-reference/v2026.0/rn-as-major-releases/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/axoniq"
+    }
   ]
 }

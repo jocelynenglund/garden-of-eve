@@ -47,5 +47,25 @@
     "https://jasperfx-ai-skills.pages.dev/skills/critterstack-arch-vertical-slice-fundamentals",
     "https://jasperfx.net/",
     "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/WMxrvegf8H"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/JasperFx/wolverine/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://jasperfx.net/news/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/JasperFx/wolverine/releases"
+    }
   ]
 }

@@ -43,5 +43,21 @@
   },
   "sources": [
     "https://github.com/zilverline/sequent"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/zilverline/sequent/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog feed",
+      "url": "https://sequent.io/feed.xml"
+    },
+    {
+      "label": "Changelog",
+      "url": "https://github.com/zilverline/sequent/blob/master/CHANGELOG.md"
+    }
   ]
 }

@@ -54,5 +54,17 @@
   },
   "sources": [
     "https://github.com/commanded/commanded"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/commanded/commanded/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/commanded/commanded/releases"
+    }
   ]
 }

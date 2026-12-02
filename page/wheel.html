@@ -542,6 +542,9 @@ const famTree=p=>{const f=famOf(p);if(!f)return '';
 document.getElementById('dfam').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});
 // dialog: two sentences up top, the full text under Notes
 const dlg=document.getElementById('dlg');
+const okUrl=u=>/^(https?:\/\/|mailto:)/.test(u||'');
+const linkRow=(title,links)=>{const L=(links||[]).filter(l=>okUrl(l.url));return L.length?`<dt>${title}</dt><dd class="dx"><div class="dxr"><span></span><span>${L.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.name)}${l.role?` <small>(${esc(l.role)})</small>`:''} ↗</a>`).join('')}</span></div></dd>`:''};
+const reachRows=p=>linkRow('People',p.pp)+linkRow('Contact',p.ct)+linkRow('News and updates',p.nw);
 const fixLink=(n,file)=>{document.getElementById('dedit').href='https://github.com/jocelynenglund/garden-of-eve/edit/main/'+file;document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
 function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
@@ -553,7 +556,7 @@ function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementByI
  const rows=[['Where',where(p)],['Family',p.fm],['Ecosystem',p.e],['Licence',p.tn?p.l:`${LK[p.k]}${p.lu?' (unconfirmed)':''}: ${p.l}`],['Maintainer',p.m],['Status',p.s],['DCB',p.dcb],['AI',p.af],['Event model in repo',p.rp],['From event models',em],['Works with',Array.isArray(p.i)?p.i.join(', '):p.i],['Confidence',p.q],['Notes',cut?p.w:'']].filter(r=>r[1]&&r[1]!=='n/a'&&r[1]!=='False');
  const DXL={modeling:'Event modeling',slices:'Vertical slices',sourcing:'Event sourcing',dcb:'DCB'};
  const dx=p.dx?Object.keys(DXL).filter(k=>p.dx[k]?.length).map(k=>`<div class="dxr"><span>${DXL[k]}</span><span>${p.dx[k].filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div>`).join(''):'';
- document.getElementById('dd').innerHTML=(dx?`<dt>How it's built</dt><dd class="dx">${dx}</dd>`:'')+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(p.src?.length?`<dt>Sources</dt><dd>${p.src.map(link).join('<br>')}</dd>`:'');if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
+ document.getElementById('dd').innerHTML=(dx?`<dt>How it's built</dt><dd class="dx">${dx}</dd>`:'')+reachRows(p)+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(p.src?.length?`<dt>Sources</dt><dd>${p.src.map(link).join('<br>')}</dd>`:'');if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
 // keyboard: one tab stop in the garden, arrow keys move between visible plants
 const els=[...W.querySelectorAll('.p')].sort((x,y)=>+x.dataset.o - +y.dataset.o);
 let cur=els[0];
@@ -579,7 +582,7 @@ function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.g
  const d0=p.docs[0],dv=document.getElementById('dv');if(d0&&/^https?:\/\//.test(d0.url)){dv.href=d0.url;dv.textContent='Visit '+d0.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
  const gi=p.g.filter(n=>D.some(q=>q.n===n)).join(', ');
  const rows=[['Format',p.f],['Licence',`${LK[p.lc]||''}${p.lu?' (unconfirmed)':''}${LK[p.lc]?': ':''}${p.lic}`],['Maintainer',p.m],['Status',p.st],['Turns into code',p.code?'Yes':'No, it draws the model'],['AI',p.ai],['Grows in',gi],['Notes',cut?p.w:'']].filter(r=>r[1]);
- document.getElementById('dd').innerHTML=`<dt>Links</dt><dd class="dx"><div class="dxr"><span></span><span>${p.docs.filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div></dd>`+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ document.getElementById('dd').innerHTML=reachRows(p)+`<dt>Links</dt><dd class="dx"><div class="dxr"><span></span><span>${p.docs.filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div></dd>`+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
  if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
 const pkOf=e=>e.target.closest('.wpk');
 W.addEventListener('pointerover',e=>{const t=pkOf(e);if(t)showPk(PK[+t.dataset.pk])});

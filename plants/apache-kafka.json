@@ -48,5 +48,21 @@
   "sources": [
     "https://conduktor.io/blog/event-sourcing-kafka-patterns-pitfalls",
     "https://medium.com/serialized-io/apache-kafka-is-not-for-event-sourcing-81735c3cf5c"
+  ],
+  "contact": [
+    {
+      "label": "Contact and mailing lists",
+      "url": "https://kafka.apache.org/community/contact/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:dev@kafka.apache.org"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://kafka.apache.org/blog/"
+    }
   ]
 }

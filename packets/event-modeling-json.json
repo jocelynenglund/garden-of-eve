@@ -30,5 +30,25 @@
       "label": "eventmodelers.ai documentation",
       "url": "https://app.eventmodelers.ai/documentation"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/dilgerma/event-modeling-spec/issues"
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/QzfgGk7qjv"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://eventmodelers.ai/docs/blog/"
+    },
+    {
+      "label": "Newsletter",
+      "url": "https://newsletter.nebulit.de/"
+    }
   ]
 }

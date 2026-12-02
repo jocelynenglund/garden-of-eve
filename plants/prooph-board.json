@@ -65,5 +65,17 @@
     "https://wiki.prooph-board.com/cody_engine/introduction.html",
     "https://github.com/proophboard/cody-engine",
     "https://github.com/proophboard/node-cody-server"
+  ],
+  "contact": [
+    {
+      "label": "Email (sales)",
+      "url": "mailto:sales@prooph-board.com"
+    }
+  ],
+  "news": [
+    {
+      "label": "Wiki",
+      "url": "https://wiki.prooph-board.com/"
+    }
   ]
 }

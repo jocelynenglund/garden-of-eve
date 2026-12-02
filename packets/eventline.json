@@ -24,5 +24,12 @@
       "label": "Repo",
       "url": "https://github.com/bytesbybrandon/eventline"
     }
-  ]
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/bytesbybrandon/eventline/issues"
+    }
+  ],
+  "news": []
 }

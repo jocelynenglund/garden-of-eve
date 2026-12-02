@@ -54,5 +54,21 @@
   "sources": [
     "https://github.com/J-Tech-Japan/Sekiban",
     "https://dcb.events/resources/libraries/"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/kMdv978X"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/J-Tech-Japan/Sekiban/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/J-Tech-Japan/Sekiban/releases"
+    }
   ]
 }

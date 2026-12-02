@@ -44,5 +44,17 @@
   "sources": [
     "https://www.github.com/message-db/message-db",
     "https://awesome.ecosyste.ms/projects/github.com%2Fmessage-db%2Fmessage-db"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/message-db/message-db/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/message-db/message-db/releases"
+    }
   ]
 }

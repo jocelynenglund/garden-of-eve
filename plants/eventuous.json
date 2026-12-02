@@ -61,5 +61,21 @@
     "https://github.com/Eventuous/eventuous",
     "https://github.com/Eventuous/eventuous-plugin",
     "https://github.com/Eventuous/eventuous-go"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/ZrqM6vnnmf"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/Eventuous/eventuous/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/Eventuous/eventuous/releases"
+    }
   ]
 }

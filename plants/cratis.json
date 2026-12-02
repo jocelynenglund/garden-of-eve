@@ -131,5 +131,29 @@
     "https://cratis.no/about/",
     "https://cratis.direct/",
     "https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md"
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/kt4AMpV8WV"
+    },
+    {
+      "label": "Community and help",
+      "url": "https://www.cratis.io/community/"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://blog.cratis.io/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/Cratis/Chronicle/releases"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/cratis-stack"
+    }
   ]
 }

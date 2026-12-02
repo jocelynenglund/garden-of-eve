@@ -20,5 +20,17 @@
       "label": "Repo / README",
       "url": "https://github.com/lgazo/event-modeling-tools"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/lgazo/event-modeling-tools/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/lgazo/event-modeling-tools/releases"
+    }
   ]
 }

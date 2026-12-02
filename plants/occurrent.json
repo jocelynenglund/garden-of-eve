@@ -54,5 +54,21 @@
   "sources": [
     "https://occurrent.org/",
     "https://dcb.events/resources/libraries/"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/johanhaleby/occurrent/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "News",
+      "url": "https://occurrent.org/news/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/johanhaleby/occurrent/releases"
+    }
   ]
 }
