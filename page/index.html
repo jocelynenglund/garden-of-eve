@@ -445,9 +445,17 @@ outs.forEach(o=>{const x=o.x,y=o.y;svg+=`<ellipse cx="${x}" cy="${y+30}" rx="46"
 // butterflies by day, fireflies by night, in the gaps outside the hedge
 const bwing='<path d="M1-2C8-16 22-17 21-7C20 0 10 1 1 0Z" fill="CC"/><path d="M1 1C10 2 17 6 13 13C9 17 3 10 1 3Z" fill="CC" opacity=".85"/><circle cx="14" cy="-8" r="2" fill="#fff" opacity=".6"/>';
 const bfly=(x,y,c,rot,sc)=>`<g class="bfm"><g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><g class="bf"><g class="w">${bwing.replaceAll('CC',c)}</g><g transform="scale(-1 1)"><g class="w w2">${bwing.replaceAll('CC',c)}</g></g><path d="M0-7V9" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/><path d="M0-7q-3-6-6-7M0-7q3-6 6-7" stroke="#3a2a1a" stroke-width="1.2" fill="none" stroke-linecap="round"/></g></g></g>`;
-svg+=`<g class="day" aria-hidden="true">${bfly(-80,430,'#e9a23b',-20,1.2)+bfly(1082,470,'#86b2de',18,1.1)}</g>`;
+// they fly unless the visitor asked for less motion: butterflies loop round the outside of the hedge, fireflies wander near their spots
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth=pts=>{const n=pts.length,q=i=>pts[(i+n)%n];let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+ for(let i=0;i<n;i++){const [p0,p1,p2,p3]=[q(i-1),q(i),q(i+1),q(i+2)];d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`}return d+'Z'};
+const loop=(cx,cy,r,f,n,dir=1)=>{const pts=[];for(let k=0;k<n;k++){const t=dir*k/n*2*Math.PI,rr=r+f(t);pts.push([cx+rr*Math.sin(t),cy-rr*Math.cos(t)])}return smooth(pts)};
+const fly=(inner,path,dur,begin)=>`<g pointer-events="none">${inner}<animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" rotate="auto" path="${path}"/></g>`;
+const bfFly=(c,sc,path,dur,begin,x,y,rot)=>still?bfly(x,y,c,rot,sc):fly(`<g transform="rotate(90) scale(${sc})"><g class="bf"><g class="w">${bwing.replaceAll('CC',c)}</g><g transform="scale(-1 1)"><g class="w w2">${bwing.replaceAll('CC',c)}</g></g><path d="M0-7V9" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/></g></g>`,path,dur,begin);
+svg+=`<g class="day" aria-hidden="true">${bfFly('#e9a23b',1.2,loop(C,C,574,t=>38*Math.sin(3*t+.6)+16*Math.sin(7*t)+7*Math.sin(23*t),180),78,-58,-80,430,-20)+bfFly('#86b2de',1.1,loop(C,C,586,t=>34*Math.sin(4*t+2)+14*Math.sin(9*t)+6*Math.sin(29*t),200,-1),96,-72,1082,470,18)}</g>`;
 const FF=[[-90,330],[-75,620],[1090,640],[1080,330],[330,1095],[640,1100],[520,-80]];
-svg+=`<g class="night" fill="#f6e7a0" filter="url(#soft3)" aria-hidden="true">${FF.map(([x,y],k)=>`<circle class="ff" style="--k:${k}" cx="${x}" cy="${y}" r="8"/>`).join('')}</g><g class="night" fill="#fffbe0" aria-hidden="true">${FF.map(([x,y],k)=>`<circle class="ff" style="--k:${k}" cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>`;
+svg+=`<g class="night" aria-hidden="true">${FF.map(([x,y],k)=>{const dot=`<circle class="ff" style="--k:${k}" r="8" fill="#f6e7a0" filter="url(#soft3)"/><circle class="ff" style="--k:${k}" r="2.6" fill="#fffbe0"/>`;
+ return `<g transform="translate(${x} ${y})">${still?dot:fly(dot,loop(0,0,26+k%3*8,t=>10*Math.sin(2*t+k)+6*Math.sin(5*t+k*2),24,k%2?1:-1),11+k%4*2,-k*1.7)}</g>`}).join('')}</g>`;
 // soft shadows under every plant, in their own layer so labels stay crisp
 const Rof=o=>o.kind==='heart'?RH:o.kind==='tree'?25:o.kind==='tent'?18:23;
 svg+=`<g filter="url(#soft3)" fill="#10301a" opacity=".32" pointer-events="none">${items.filter(o=>o.kind!=='tent').map(o=>{const R=o.kind==='tree'?38:Rof(o);return `<ellipse cx="${f1(o.x+3)}" cy="${f1(o.y+6)}" rx="${R}" ry="${f1(R*.92)}"/>`}).join('')}</g>`;
