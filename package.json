@@ -1,0 +1,12 @@
+{
+  "name": "garden-of-eve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 -I fixes.py && cd page && python3 -I build.py",
+    "check": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
