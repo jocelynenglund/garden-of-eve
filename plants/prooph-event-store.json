@@ -49,9 +49,14 @@
     "PHP"
   ],
   "storage": [
-    "MySQL",
-    "MariaDB",
-    "PostgreSQL",
+    {
+      "via": "pdo-event-store",
+      "db": [
+        "MySQL",
+        "MariaDB",
+        "PostgreSQL"
+      ]
+    },
     "KurrentDB"
   ],
   "is_store": false

@@ -115,6 +115,10 @@ def load_and_check(root):
         check_licence(where, p.get('licence'), out)
         for key, words in (('languages', LANGUAGES), ('storage', STORAGE)):
             for w in p.get(key) or []:
+                if key == 'storage' and isinstance(w, dict):
+                    if not isinstance(w.get('via'), str) or not w['via'] or not isinstance(w.get('db', []), list) or any(x not in STORAGE for x in w.get('db', [])):
+                        out.append(f'{where}: a storage adapter is {{"via": "the adapter", "db": [databases from the garden\'s words], "note": "optional"}}')
+                    continue
                 if w not in words:
                     out.append(f'{where}: {key} "{w}" isn\'t one of the garden\'s words ({", ".join(words)}); use one of those, or add the word to tools/validate.py in the same pull request')
         dcb = p.get('dcb')

@@ -77,7 +77,8 @@
     "https://dcb.events/",
     "https://docs.axoniq.io/axon-framework-reference/5.4/events/event-store-internals/",
     "https://docs.axoniq.io/axon-framework-reference/5.4/extensions/kotlin/",
-    "https://github.com/AxonFramework/AxonFramework"
+    "https://github.com/AxonFramework/AxonFramework",
+    "https://github.com/AxonIQ/AxonFramework/blob/main/eventsourcing/src/main/java/org/axonframework/eventsourcing/eventstore/jpa/AggregateBasedJpaEventStorageEngine.java"
   ],
   "contact": [
     {
@@ -108,7 +109,12 @@
     "Kotlin"
   ],
   "storage": [
-    "Axon Server"
+    "Axon Server",
+    {
+      "via": "JPA",
+      "db": [],
+      "note": "any SQL database JPA can reach"
+    }
   ],
   "is_store": false
 }

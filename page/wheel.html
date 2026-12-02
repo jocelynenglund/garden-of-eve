@@ -161,10 +161,11 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .soil .dirt{fill:url(#dirtg)}
 .soil .rt{fill:none;stroke:var(--rootc);stroke-width:1.4;opacity:.42;transition:opacity .2s,stroke-width .2s}
 .soil .rt.db{stroke:var(--rootdb);stroke-dasharray:2 3}
-.soil.hov .rt{opacity:.08}.soil.hov .rt.on{opacity:1;stroke-width:3;stroke:var(--gold);stroke-dasharray:none}
+.soil.hov .rt{opacity:0}.soil.hov .rt.on{opacity:1;stroke-width:3;stroke:var(--gold);stroke-dasharray:none}
 .soil .sp circle.ring{fill:#fff;stroke:var(--line);stroke-width:2}
-.soil .sp{cursor:pointer}.soil .sp:focus-visible{outline:none}.soil .sp:focus-visible circle.ring{stroke:var(--gold);stroke-width:4}
-.soil.hov .sp:not(.on){opacity:.35}.soil.hov .stn:not(.on){opacity:.35}
+.soil .sp,.soil .stn,.soil .knot{transition:opacity .2s}.soil .sp{cursor:pointer}.soil .sp:focus-visible{outline:none}.soil .sp:focus-visible circle.ring{stroke:var(--gold);stroke-width:4}
+.soil .knot rect{fill:light-dark(#f6efe0,#4a3c2c);stroke:#c9ae84;stroke-width:1.2;stroke-dasharray:3 2}.soil .knot text{fill:var(--ink)}
+.soil.hov .knot:not(.on){opacity:.12}.soil.hov .sp:not(.on){opacity:.22}.soil.hov .stn:not(.on){opacity:.18}
 .soil .stn{cursor:pointer}.soil .stn rect{transition:fill .2s}.soil .stn.pick rect{stroke:var(--gold);stroke-width:3}
 .soil .stn:focus-visible{outline:none}.soil .stn:focus-visible rect{stroke:var(--gold);stroke-width:3}
 .soil text{font-family:Figtree,sans-serif}
@@ -174,6 +175,12 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 @media(max-width:760px){.soilwrap{display:none}.stones{display:grid;gap:12px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
 .keycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,48px);align-items:start}
 #keyp{margin-top:clamp(16px,2.6vw,28px)}
+#keyp>summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;min-height:44px;align-content:center}
+#keyp>summary::-webkit-details-marker{display:none}
+#keyp>summary h3{margin:0}#keyp>summary::after{content:"Show ▾";margin-left:auto;font:600 13.5px Figtree;color:var(--leaf)}
+#keyp[open]>summary::after{content:"Hide ▴"}#keyp[open]>summary{margin-bottom:10px}
+#keyp .ksub{font-size:13.5px;color:var(--soft)}
+#keyp>summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .wheel .k-tent .lb{font-weight:700}
 .wheel .glow{fill:#f3c64f;opacity:0;transition:opacity .3s}
 .wheel .p.sib{opacity:1!important}.wheel .p.sib .glow{opacity:.55}
@@ -246,7 +253,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  </div>
 </aside>
 </div>
-<div class="wrap"><div class="panel" id="keyp"><h3>Reading the garden</h3><div class="keycols"><div class="key">
+<div class="wrap"><details class="panel" id="keyp"><summary><h3>Reading the garden</h3><span class="ksub">the key to beds, rings and marks</span></summary><div class="keycols"><div class="key">
   <h4>Where things grow</h4>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#cfe0f2"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
@@ -267,12 +274,12 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="18" height="18" aria-hidden="true"><use href="#apple"/></svg><span>DCB in the product itself</span>
   <svg width="18" height="18" aria-hidden="true"><use href="#spark"/></svg><span>Has AI features (the card says which)</span>
   <svg width="18" height="18" aria-hidden="true"><use href="#repo"/></svg><span>Event model in repo: the model lives as text files in your own repository</span>
- </div></div></div>
+ </div></div></details>
 </div></section>
 
 <section class="band" style="padding-top:8px" id="roots"><div class="wrap">
 <h2>Underground: the languages and databases they grow in</h2>
-<p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in. Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
+<p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in, sometimes through an adapter (dashed knots). Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
 <div class="soilwrap"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
 <div class="stones" id="stones"></div>
 </div></section>
@@ -648,7 +655,10 @@ q.addEventListener('input',filt);
  P.forEach(o=>o.x0=mean(o.p.ln.map(l=>lx[l])));P.sort((a,b)=>a.x0-b.x0||a.p.n.localeCompare(b.p.n));P.forEach((o,j)=>o.x=xs(P.length,j));
  const dm=cnt('db'),DB=Object.keys(dm).map(d=>({d,x0:mean(P.filter(o=>o.p.db.includes(d)).map(o=>o.x))})).sort((a,b)=>a.x0-b.x0).map(o=>o.d);
  const dx={};DB.forEach((d,j)=>dx[d]=xs(DB.length,j));
- const yP=172,yL=330,yD=520,H=640,soilY=204;
+ const KN={};P.forEach(o=>o.p.vx.forEach(k=>{(KN[k.v]=KN[k.v]||{v:k.v,db:new Set(),px:[],nt:k.nt}).px.push(o.x);k.db.forEach(d=>KN[k.v].db.add(d))}));
+ const KL=Object.values(KN).map(k=>({...k,x:mean(k.db.size?[...k.db].map(d=>dx[d]):k.px)})).sort((a,b)=>a.x-b.x);
+ KL.forEach((k,j)=>{if(j&&k.x<KL[j-1].x+120)k.x=KL[j-1].x+120});const kx={};KL.forEach(k=>kx[k.v]=Math.min(k.x,W0-70));
+ const yP=172,yL=330,yK=455,yD=560,H=680,soilY=204;
  const sn=n=>n.replace(/\s*\([^)]*\)/g,'').trim();const plantOf=n=>D.findIndex(p=>p.ist&&(p.n===n||sn(p.n)===n));
  const sw=t=>Math.max(64,t.length*7.6+26)+(plantOf(t)>=0?22:0);
  const stag=(L,pos)=>{const gap=L.length>1?Math.abs(pos[L[1]]-pos[L[0]]):999,mw=Math.max(...L.map(sw));return gap<mw+10};
@@ -659,17 +669,21 @@ q.addEventListener('input',filt);
  h+=`<text class="layer" x="18" y="${yL-34}">Languages</text><text class="layer" x="18" y="${yD-34}">Databases</text>`;
  const curve=(x1,y1,x2,y2)=>`M${x1} ${y1}C${x1} ${(y1+y2)/2+20} ${x2} ${(y1+y2)/2-20} ${x2} ${y2}`;
  P.forEach(o=>{o.p.ln.forEach(l=>h+=`<path class="rt" data-p="${o.i}" data-s="${esc(l)}" d="${curve(o.x,yP+18,lx[l],ly(l,yL,sL,LN)-16)}"/>`);
-  o.p.db.forEach(d=>h+=`<path class="rt db" data-p="${o.i}" data-s="${esc(d)}" d="${curve(o.x,yP+18,dx[d],ly(d,yD,sD,DB)-16)}"/>`)});
+  o.p.dd.forEach(d=>h+=`<path class="rt db" data-p="${o.i}" data-s="${esc(d)}" d="${curve(o.x,yP+18,dx[d],ly(d,yD,sD,DB)-16)}"/>`);
+  o.p.vx.forEach(k=>{h+=`<path class="rt db" data-p="${o.i}" data-s="${esc(k.v)}" d="${curve(o.x,yP+18,kx[k.v],yK-12)}"/>`;
+   k.db.forEach(d=>h+=`<path class="rt db" data-p="${o.i}" data-s="${esc(d)}" d="${curve(kx[k.v],yK+12,dx[d],ly(d,yD,sD,DB)-16)}"/>`)})});
  const stone=(t,x,y,kind)=>{const w=sw(t),j=plantOf(t);
   return `<g class="stn" tabindex="0" role="button" aria-pressed="false" data-s="${esc(t)}" data-k="${kind}" transform="translate(${x} ${y})"><title>${esc(t)}: pick to show the plants growing in it</title><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="${kind==='ln'?15:6}" style="fill:${kind==='ln'?'light-dark(#efe6d2,#5a4a36)':'light-dark(#dfe7ef,#34404d)'}" stroke="${kind==='ln'?'#b9a27c':'#8ea3b8'}" stroke-width="1.5"/>${j>=0&&D[j].lg?`<image href="${D[j].lg}" x="${-w/2+6}" y="-9" width="18" height="18"/>`:''}<text text-anchor="middle" x="${j>=0&&D[j].lg?11:0}" y="4.5" font-size="13" font-weight="600" style="fill:var(--ink)">${esc(t)}</text></g>`};
+ KL.forEach(k=>{const j=D.findIndex(p=>sn(p.n)===k.v||p.n.startsWith(k.v+' ')),w=k.v.length*6.6+(j>=0&&D[j].lg?40:22);h+=`<g class="knot" data-s="${esc(k.v)}" transform="translate(${kx[k.v]} ${yK})"><title>${esc(k.v)}: an adapter between the code and the database${k.nt?` (${esc(k.nt)})`:''}</title><rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12"/>${j>=0&&D[j].lg?`<image href="${D[j].lg}" x="${-w/2+5}" y="-8" width="16" height="16"/>`:''}<text text-anchor="middle" x="${j>=0&&D[j].lg?9:0}" y="4" font-size="11.5" font-style="italic">${esc(k.v)}${k.nt&&!k.db.size?' …':''}</text></g>`});
+ h+=`<text class="layer" x="18" y="${yK-22}">Through</text>`;
  LN.forEach(l=>h+=stone(l,lx[l],ly(l,yL,sL,LN),'ln'));DB.forEach(d=>h+=stone(d,dx[d],ly(d,yD,sD,DB),'db'));
  P.forEach(o=>{const p=o.p;h+=`<g class="sp" tabindex="0" role="button" data-p="${o.i}" transform="translate(${o.x} ${yP})"><title>${esc(p.n)}: ${esc([p.ln.join(', '),p.db.join(', ')].filter(Boolean).join(' · '))}</title><line y1="18" y2="${soilY-yP+4}" style="stroke:var(--hedge1)" stroke-width="2"/><circle class="ring" r="15"/>${p.lg?`<image href="${p.lg}" x="-11" y="-11" width="22" height="22"/>`:''}<text class="pn" transform="translate(4 -22) rotate(-50)">${esc(sn(p.n))}</text></g>`});
  SV.setAttribute('viewBox',`0 0 ${W0} ${H}`);SV.innerHTML=h;
  const hov=(sel)=>{SV.classList.toggle('hov',!!sel);SV.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel)return;
-  if(sel.p!=null){SV.querySelectorAll(`[data-p="${sel.p}"]`).forEach(e=>e.classList.add('on'));const p=D[sel.p];[...p.ln,...p.db].forEach(s=>SV.querySelectorAll(`.stn[data-s="${CSS.escape(s)}"]`).forEach(e=>e.classList.add('on')))}
+  if(sel.p!=null){SV.querySelectorAll(`[data-p="${sel.p}"]`).forEach(e=>e.classList.add('on'));const p=D[sel.p];[...p.ln,...p.db,...p.vx.map(k=>k.v)].forEach(s=>SV.querySelectorAll(`.stn[data-s="${CSS.escape(s)}"],.knot[data-s="${CSS.escape(s)}"]`).forEach(e=>e.classList.add('on')))}
   else{SV.querySelectorAll(`[data-s="${CSS.escape(sel.s)}"]`).forEach(e=>{e.classList.add('on');if(e.dataset.p)SV.querySelector(`.sp[data-p="${e.dataset.p}"]`).classList.add('on')})}};
  const picked=()=>f.ln||f.db?{s:f.ln||f.db}:null;
- SV.addEventListener('pointerover',e=>{const g=e.target.closest('.sp,.stn');hov(g?(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s}):picked())});
+ SV.addEventListener('pointerover',e=>{const g=e.target.closest('.sp,.stn,.knot');hov(g?(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s}):picked())});
  SV.addEventListener('pointerleave',()=>hov(picked()));
  SV.addEventListener('focusin',e=>{const g=e.target.closest('.sp,.stn');if(g)hov(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s})});
  SV.addEventListener('focusout',()=>hov(picked()));

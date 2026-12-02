@@ -51,24 +51,7 @@
     }
   ],
   "news": [],
-  "languages": [
-    "C#",
-    "Elixir",
-    "Go",
-    "Java",
-    "JavaScript",
-    "TypeScript",
-    "Kotlin",
-    "PHP",
-    "Python",
-    "Ruby",
-    "Rust",
-    "Scala"
-  ],
-  "storage": [
-    "PostgreSQL",
-    "SQLite",
-    "File system"
-  ],
+  "languages": [],
+  "storage": [],
   "is_store": false
 }

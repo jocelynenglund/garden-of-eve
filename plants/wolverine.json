@@ -48,7 +48,9 @@
     "https://jasperfx.net/",
     "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import",
     "https://wolverinefx.net/guide/durability/",
-    "https://wolverinefx.net/tutorials/vertical-slice-architecture.html"
+    "https://wolverinefx.net/tutorials/vertical-slice-architecture.html",
+    "https://wolverinefx.net/guide/durability/marten/event-sourcing.html",
+    "https://wolverinefx.net/guide/durability/polecat/"
   ],
   "contact": [
     {
@@ -75,8 +77,18 @@
     "F#"
   ],
   "storage": [
-    "PostgreSQL",
-    "SQL Server"
+    {
+      "via": "Marten",
+      "db": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "via": "Polecat",
+      "db": [
+        "SQL Server"
+      ]
+    }
   ],
   "is_store": false
 }
