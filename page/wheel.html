@@ -74,9 +74,10 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
  @keyframes drift{to{transform:translate(18px,-14px)}}
 }
 .side{display:grid;gap:14px;align-self:stretch;align-content:start}
-@media(min-width:961px){.side #now{position:sticky;top:16px;z-index:1}}
+@media(min-width:961px){.fwrap{position:sticky;top:0;z-index:12;padding-top:8px}.fwrap .fbar{box-shadow:0 10px 24px -12px #0e2a1440}
+ .side #now{position:sticky;top:calc(var(--fbh,120px) + 12px);z-index:1}}
 .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px}
-.fbar .search{flex:1 1 240px;margin:0}.fbar .chips{gap:6px}.fbar .chip{min-height:40px;padding:6px 12px}
+.fbar .search{flex:1 1 150px;margin:0}.fbar .search input{min-height:40px;padding-top:6px;padding-bottom:6px}.fbar .chips{gap:5px}.fbar .chip{min-height:38px;padding:5px 10px;font-size:13.5px}.fbar .fsb{min-height:40px;min-width:40px;padding:0;font-size:18px;line-height:1}
 .fbar .count{margin:0 4px;font-size:13.5px}.fbar .fsb{margin:0 0 0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .float{position:fixed;z-index:15;box-sizing:border-box;pointer-events:none;box-shadow:0 14px 40px #0e2a1438,0 2px 8px #0e2a1424;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
@@ -284,10 +285,10 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <p class="lede">Every provider is a plant with its sources; the key under the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
 <main>
-<section class="band" style="padding-top:6px" id="garden"><div class="wrap">
+<section class="band" style="padding-top:6px" id="garden"><div class="wrap fwrap" id="fwrap">
  <div class="panel fbar" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3 class="sr">Find and filter</h3>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-  <input type="search" id="q" placeholder="Name, language or maker" aria-label="Search by name, language or maker"></div>
+  <input type="search" id="q" placeholder="Search plants" title="Search by name, language or maker" aria-label="Search by name, language or maker"></div>
   <div class="chips" id="bedchips"></div>
   <div class="chips">
    <button class="chip" data-f="d" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#apple"/></svg>DCB</button>
@@ -295,7 +296,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
    <button class="chip" data-f="r" aria-pressed="false" title="The event model can live as text files in your own repository"><svg width="15" height="15" aria-hidden="true"><use href="#repo"/></svg>Event model in repo</button>
    <button class="chip" data-f="open" aria-pressed="false" title="Open source, including open core with paid extras">Open source</button>
   </div>
-  <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button">⛶ Full screen</button>
+  <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
 <div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
@@ -721,6 +722,9 @@ function filt(){const s=q.value.trim().toLowerCase();let n=0;
 document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{f[c.dataset.f]=!f[c.dataset.f];c.setAttribute('aria-pressed',f[c.dataset.f]);filt()});
 document.querySelectorAll('.chip[data-bed]').forEach(c=>c.onclick=()=>{f.bed=f.bed===c.dataset.bed?null:c.dataset.bed;document.querySelectorAll('.chip[data-bed]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bed===f.bed));filt()});
 q.addEventListener('input',filt);
+// the filter bar stays at the top; the pinned preview sits just under it
+{const fw=document.getElementById('fwrap'),set=()=>document.documentElement.style.setProperty('--fbh',fw.offsetHeight+'px');
+ set();new ResizeObserver(set).observe(fw);}
 // full screen: the garden alone, with a switch to what's underground
 {const B=document.body,bar=document.getElementById('fsbar'),flip=document.getElementById('fsflip');
  const lab=()=>{flip.innerHTML=B.classList.contains('fs-under')?'<span class="lng">Back to the garden ↑</span><span class="sht">Garden ↑</span>':'What\'s underground ↓'};
