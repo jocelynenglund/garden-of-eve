@@ -41,19 +41,19 @@
   "g": [],
   "docs": [
    {
-    "label": "Home",
-    "url": "https://emlang-project.github.io/"
+    "label": "GitHub (emlang-project)",
+    "url": "https://github.com/emlang-project"
+   },
+   {
+    "label": "Toolchain repo",
+    "url": "https://github.com/emlang-project/emlang"
    },
    {
     "label": "Specification 1.2",
     "url": "https://emlang-project.github.io/spec-1.2.html"
    },
    {
-    "label": "CLI reference",
-    "url": "https://emlang-project.github.io/cli.html"
-   },
-   {
-    "label": "Playground (WASM, in browser)",
+    "label": "Playground",
     "url": "https://emlang-project.github.io/repl.html"
    }
   ]
