@@ -1,6 +1,6 @@
 # The Garden of EVE
 
-See something missing or misplaced? [Plant a seed](https://github.com/jocelynenglund/garden-of-eve/issues/new/choose) or read [CONTRIBUTING](CONTRIBUTING.md).
+See something missing or misplaced? [Plant a seed](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=plant-a-seed.yml) for a tool, [add a seed packet](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=add-a-seed-packet.yml) for a notation, or read [CONTRIBUTING](CONTRIBUTING.md).
 
 A map of the tech providers in the **E**vent modeling · **V**ertical slices · **E**vent sourcing stack, drawn as a round garden seen from above.
 
@@ -17,12 +17,15 @@ Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and
 - **Groves:** a company's offerings grow together; hovering one links its siblings with a vine, and its card shows the company tree with E·V·E fruits.
 - **Marks:** ring = licence class, red apple = DCB in the product itself, gold spark = AI features, page = the event model can live as text files in your repo.
 - **Underground:** roots run from each plant to the languages you write your app in, sometimes through an adapter (JPA, Marten…), and into the databases it keeps events in. Hover a plant to trace its roots; pick a stone to filter the garden.
+- **The seed rack:** text notations for writing an event model (model.md, Emlang, EM HCL…) stand as seed packets in a wooden rack under the soil; hover one to read its back, click it for its card. A packet grows in the tools that read it.
+- **The gardener's notebook:** a second tab with index tabs: the directory on the gardener's little computer (every plant A to Z), the gardener's notes (Markdown files in `notebook/`, each editable on GitHub) and the plants not planted.
 - **Plant labels:** every card carries the gardener's wooden label (researched from the provider's own site and docs, with the date) or, once the tool's maintainer has checked every field, the green Grower's label ✓. Maintainers: see [Is this your tool?](CONTRIBUTING.md#is-this-your-tool).
 
 ## Files
 | Where | What |
 |---|---|
 | `plants/<tool>.json` | One file per plant: everything the map says about it, with its sources. `plants/_template.json` is a blank one |
+| `notebook/NN-<note>.md` | One file per gardener's note, in the notebook tab |
 | `packets/<notation>.json` | One file per seed packet (a text notation for event models) |
 | `families.json` | Companies and all their offerings, for the groves and company trees |
 | `logos/<tool>.png` | Logos, named after the plant's file |
