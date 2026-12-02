@@ -166,7 +166,7 @@
   "st": "experimental, v7.1.0 (Nov 2026)",
   "code": true,
   "ai": "MCP server",
-  "w": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps; a VS Code extension edits it.",
+  "w": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps, and Stage.Axon (experimental) renders it into Java/Spring Boot/Axon; `cratis screenplay generate` and a VS Code extension work with it.",
   "g": [
    "Cratis"
   ],

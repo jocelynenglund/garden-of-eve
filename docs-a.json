@@ -271,12 +271,16 @@
     "url": "https://www.cratis.io/screenplay/overview/"
    },
    {
-    "label": "Modules, features and slices",
-    "url": "https://www.cratis.io/screenplay/slices/"
+    "label": "Cratis Studio docs",
+    "url": "https://docs.cratis.studio/"
    },
    {
-    "label": "Cratis Studio",
-    "url": "https://www.cratis.io/studio/"
+    "label": "Build Kits for eventmodelers.ai",
+    "url": "https://www.cratis.io/eventmodelers-ai/"
+   },
+   {
+    "label": "Stage.Axon (Java/Spring/Axon)",
+    "url": "https://github.com/Cratis/Stage.Axon"
    }
   ],
   "slices": [
@@ -291,6 +295,14 @@
    {
     "label": "Slice location metadata",
     "url": "https://www.cratis.io/arc/backend/csharp/proxy-generation/configuration/slice-location/"
+   },
+   {
+    "label": "Cratis AI",
+    "url": "https://www.cratis.io/ai/"
+   },
+   {
+    "label": "CLI",
+    "url": "https://www.cratis.io/cli/"
    }
   ],
   "sourcing": [
@@ -305,6 +317,18 @@
    {
     "label": "Projections",
     "url": "https://www.cratis.io/chronicle/concepts/projection/"
+   },
+   {
+    "label": "Chronicle clients (.NET, TS, Kotlin, Elixir, Go, Python)",
+    "url": "https://www.cratis.io/chronicle-clients/"
+   },
+   {
+    "label": "DCB in Chronicle",
+    "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/"
+   },
+   {
+    "label": "Chronicle MCP server",
+    "url": "https://www.cratis.io/chronicle-mcp/"
    }
   ],
   "dcb": [

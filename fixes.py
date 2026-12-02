@@ -71,6 +71,25 @@ out.append({'name':'Event Book','columns':['modeling'],'what':"The map maker's o
  'lc':'none','lu':False,'ai_feature':'MCP server (MIT): your agent models events, commands, views and scenarios while you watch the board live','dcb_flag':False,'out':False,'wild':False,'tent':True,'family':'','logo':'eventbook'})
 # Event Modeling HCL and Mermaid's eventmodeling are notations: they live on the seed-packet shelf (packets.json)
 out=[p for p in out if not p['name'].startswith('Mermaid')]
+# Cratis review round (2026-12-02): vendor feedback, each claim checked against Cratis's own sites, docs, repos and NuGet
+for p in out:
+  if p['name']=='Cratis':
+    p.update({
+     'what':"Platform with an open-source (MIT) core: Chronicle (event store with projections and reactors), Arc (CQRS commands and queries with TypeScript proxies), Screenplay (a .play event-model language) and Stage, which runs a model as an app and drafts C# Arc + Chronicle apps (Stage.Axon, experimental, renders Java/Spring Boot/Axon apps). Paid per seat: Studio, a collaborative modeling workspace (event brainstorming, screens, Given/When/Then specs beside slices, Play to click through the model as a working app), and Direct, a control plane for coding agents (coming soon). Chronicle also covers PII protection with key erasure, event redaction, namespaces and multi-tenancy, migrations and webhooks. Over 15 million NuGet downloads.",
+     'ecosystem':".NET first. Chronicle clients for .NET, TypeScript/Node, Kotlin/Java (Spring Boot starter), Elixir, Go (limited) and Python (pre-alpha); Arc on .NET, Spring Boot, Node.js, Go and Elixir/Phoenix. Storage: MongoDB (default), PostgreSQL, SQL Server, SQLite. CLI, Workbench, Narrator (VS Code), Lens (browser), templates, Aspire, Kubernetes, OpenTelemetry, Specifications (BDD).",
+     'licence':"Open-source repos MIT (Chronicle, Arc, Screenplay, Stage, CLI, Cratis AI…); Studio and Direct paid per seat (Studio: 14-day trial)",
+     'status':"active; Studio open for sign-up (no beta label); Screenplay v7.1.0 (27 Nov 2026); Cratis AI in preview; Direct coming soon",
+     'dcb':"partial: DCB-style decisions through fresh reads and conditional appends guarded by concurrency scopes, using event source and stream metadata rather than tags (no tag-based query model)",
+     'ai':"Cratis AI (MIT, preview): `cratis ai install`, a plugin for Claude Code, Codex, Copilot and Cursor, or @cratis/pi; its new-vertical-slice prompt scaffolds a whole slice. Chronicle MCP server inspects and operates a live store and turns plain-language requests into projections and read models. Studio has its own MCP server; Direct has a Claude plugin; Prompter answers docs questions on Discord.",
+     'ai_feature':"Cratis AI (MIT, preview) for Claude Code, Codex, Copilot and Cursor; Chronicle and Studio MCP servers",
+     'integrations':"Maintains the eventmodelers.ai Build Kits (C#, Java, Kotlin; MIT) that turn EM-Studio boards into Arc + Chronicle slices; Stage.Axon renders Screenplay to Java/Spring Boot/Axon; Screenplay.CritterStack reads Marten/Wolverine code into Screenplay",
+     'maintainer':"Cratis, a Norwegian company founded by Einar Ingebrigtsen and Sindre Alstad Wilting (per cratis.no)",
+     'sources': p.get('sources',[])+['https://www.cratis.io/eventmodelers-ai/','https://github.com/Cratis/Stage.Axon','https://www.cratis.io/chronicle-clients/','https://cratis.studio/pricing/','https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/','https://www.cratis.io/ai/','https://www.cratis.io/chronicle-mcp/','https://www.cratis.io/cli/','https://www.cratis.io/chronicle/compliance/','https://docs.cratis.studio/check/','https://cratis.no/about/','https://cratis.direct/'],
+    })
+  if p['name'].startswith('EM-Studio'):
+    p['ecosystem']=p['ecosystem']+"; Cratis maintains build kits for Arc + Chronicle (C#, Java, Kotlin)"
+    p['integrations']="Miro templates; open export formats; build kits target Axon, Kurrent, Marten, and Cratis Arc + Chronicle (Cratis's own kits)"
+    p['what']=p['what'].replace("(Axon, Kurrent, Marten, Node, Python)","(Axon, Kurrent, Marten, Node, Python, and Cratis Arc + Chronicle through Cratis's kits)")
 import os
 DOCS = {}
 for f in ('docs-a.json','docs-b.json'):
