@@ -1,0 +1,52 @@
+{
+  "name": "Apache Kafka (as event store)",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "over-the-wall",
+  "what": "Log/streaming platform often proposed as an event store; caveats: no per-entity optimistic concurrency, costly per-entity reads, compaction/retention can destroy history. Over the wall: Kafka is a log, not an event store (no per-entity streams or optimistic concurrency) (see its sources).",
+  "url": "https://kafka.apache.org/",
+  "maintainer": "Apache / Confluent",
+  "family": "",
+  "ecosystem": "JVM; Confluent and others",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "no"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "event bus beside a real event store",
+  "confidence": "high",
+  "logo": "logos/apache-kafka.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Topics and partitions",
+        "url": "https://kafka.apache.org/44/getting-started/introduction/"
+      },
+      {
+        "label": "Log design and compaction",
+        "url": "https://kafka.apache.org/44/design/design/"
+      },
+      {
+        "label": "Event sourcing use case",
+        "url": "https://kafka.apache.org/44/getting-started/uses/"
+      },
+      {
+        "label": "Why streaming isn't sourcing (event-driven.io)",
+        "url": "https://event-driven.io/en/event_streaming_is_not_event_sourcing/"
+      }
+    ]
+  },
+  "sources": [
+    "https://conduktor.io/blog/event-sourcing-kafka-patterns-pitfalls",
+    "https://medium.com/serialized-io/apache-kafka-is-not-for-event-sourcing-81735c3cf5c"
+  ]
+}

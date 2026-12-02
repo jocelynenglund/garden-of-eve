@@ -1,0 +1,49 @@
+{
+  "name": "EventCatalog",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "over-the-wall",
+  "what": "Architecture documentation catalog for domains, services and messages (events/commands/queries), flows, ubiquitous language, ADRs; documents what exists rather than drawing event models.",
+  "url": "https://www.eventcatalog.dev/",
+  "maintainer": "David Boyne",
+  "family": "",
+  "ecosystem": "Static site (Node/Astro); OpenAPI, AsyncAPI, GraphQL, Avro, JSON Schema, Protobuf",
+  "status": "active",
+  "licence": {
+    "class": "source",
+    "text": "Source-available; commercial annual licence for paid features",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "EventCatalog Assistant; MCP server",
+  "event_model_in_repo": "Partly: Domains, services, events, commands, queries and flows are Markdown files in your repo that EventCatalog renders; it is a documentation catalog, with no slices or Given/When/Then.",
+  "event_modeling_native": false,
+  "integrations": "AsyncAPI, OpenAPI, Confluence, Miro, Slack",
+  "confidence": "medium",
+  "logo": "logos/eventcatalog.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Why EventCatalog",
+        "url": "https://www.eventcatalog.dev/docs/development/getting-started/introduction"
+      },
+      {
+        "label": "Documenting events",
+        "url": "https://www.eventcatalog.dev/docs/development/guides/resources/messages/message-types/events"
+      },
+      {
+        "label": "Services and domains",
+        "url": "https://www.eventcatalog.dev/docs/development/guides/resources/services/introduction"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.eventcatalog.dev/",
+    "https://www.eventcatalog.dev/docs/development/getting-started/introduction",
+    "https://www.eventcatalog.dev/docs/development/guides/domains/introduction"
+  ]
+}

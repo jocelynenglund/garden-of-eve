@@ -1,0 +1,59 @@
+{
+  "name": "Laravel Verbs",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event sourcing for Laravel with minimal boilerplate: events carry their own validate/apply/handle, so each verb reads as a slice.",
+  "url": "https://verbs.thunk.dev/",
+  "maintainer": "Thunk (Daniel Coulbourne, co-creator)",
+  "family": "",
+  "ecosystem": "PHP/Laravel",
+  "status": "active (v0.9.0, 26 Jul 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Laravel 10-13",
+  "confidence": "high",
+  "logo": "logos/laravel-verbs.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Events",
+        "url": "https://verbs.thunk.dev/docs/reference/events"
+      },
+      {
+        "label": "Event lifecycle",
+        "url": "https://verbs.thunk.dev/docs/technical/event-lifecycle"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "States",
+        "url": "https://verbs.thunk.dev/docs/reference/states"
+      },
+      {
+        "label": "Storage",
+        "url": "https://verbs.thunk.dev/docs/technical/storage"
+      },
+      {
+        "label": "Event sourcing in Verbs",
+        "url": "https://verbs.thunk.dev/docs/reference/event-sourcing"
+      }
+    ]
+  },
+  "sources": [
+    "https://packagist.org/packages/hirethunk/verbs",
+    "https://laravel-news.com/event-sourcing-verbs"
+  ]
+}

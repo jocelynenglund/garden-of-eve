@@ -1,0 +1,33 @@
+{
+  "name": "Modellution",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "not-planted",
+  "what": "Listed on eventmodeling.org as a beta web platform for modeling information systems with estimates, Jira/ClickUp integration and code generation; site now shows a Polish 'coming soon' page.",
+  "url": "https://www.modellution.com",
+  "maintainer": "not found",
+  "family": "",
+  "ecosystem": "Web",
+  "status": "placeholder page (2026): relaunch or dormant, unclear",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial (free version listed)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": true,
+  "integrations": "Jira, ClickUp (per eventmodeling.org)",
+  "confidence": "low",
+  "logo": "logos/modellution.png",
+  "docs": {},
+  "sources": [
+    "https://eventmodeling.org/resources/",
+    "https://www.modellution.com"
+  ]
+}

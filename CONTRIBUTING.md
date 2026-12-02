@@ -1,23 +1,52 @@
 # Planting in the Garden of EVE
 
-Suggestions are welcome: open an issue with **Plant a seed** or **Fix a plant**, with a link that backs it up.
+The garden is a community map. Anyone can suggest a change, and maintainers of the tools on it are especially welcome to keep their own plant up to date.
+
+> The gardener tends this in their free time, so replies to issues and pull requests may be slow. Thanks for your patience.
+
+## Three ways to help
+1. **Open an issue:** [Plant a seed](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=plant-a-seed.yml) for something missing, or **Fix a plant** for something wrong. Every card on the page has a *Suggest a fix* link with the name filled in.
+2. **Edit a plant on GitHub:** every card also has *Edit this plant on GitHub*, which opens its file in GitHub's editor. Change it, then *Propose changes*: GitHub makes the pull request for you.
+3. **Send a pull request** from your own clone (see "Build and check" below).
+
+## Is this your tool?
+Your plant is one file, `plants/<your-tool>.json`. Keep it current: what it does, its status and version, its licence, its DCB and AI marks, whether the event model lives in the repo, and links to your docs. Point `sources` at your own site, docs or repo for each claim; that's what the gardener checks. Logos go in `logos/`, named like the plant's file (`logos/<your-tool>.png`). If your company has several offerings, `families.json` holds the company tree.
+
+Where your plant grows (bed, path or centre) follows the rules below, the same for everyone. If you think it's in the wrong place, say why in the pull request.
 
 ## How plants are placed
 - **Event modeling bed:** a tool of its own where you draw or edit an event model. Reading someone else's board, or drawing existing code, doesn't count.
 - **Vertical slices bed:** builds or hosts slices of a system (handlers, endpoints, generated slices).
 - **Event sourcing bed:** stores events, or builds on an event store.
-- **Paths:** covers two beds. **Centre:** its own Event Modeling tool that also builds slices and event-sourced code.
-- **Over the wall:** neighbouring methods that don't support Event Modeling itself, and things that aren't event stores.
-- **Seed packets:** text languages for writing an event model (`packets.json`). A packet isn't a plant; it says which tools it grows in.
-- **Marks:** the ring is the licence class, a red apple means DCB in the product itself, a gold spark means AI features, and a page means the event model can live as text files in your own repo.
+- **Paths:** covers two beds (a tree). **Centre:** its own Event Modeling tool that also builds slices and event-sourced code.
+- **Over the wall** (`"placement": "over-the-wall"`): neighbouring methods that don't support Event Modeling itself, and things that aren't event stores.
+- **Not planted** (`"placement": "not-planted"`): quiet tools and entries that couldn't be confirmed.
+- **Seed packets** (`packets/`): text languages for writing an event model. A packet isn't a plant; `grows_in` names the plants it grows in.
 
-Facts are checked against the provider's own site, docs or repo before they're planted.
+## A plant's fields
+Start from `plants/_template.json` (files starting with `_` are skipped).
 
-## Pull requests are welcome too
-You can change the map directly. Each card on the page also has a **Suggest a fix** link that opens an issue with the plant's name filled in.
+| Field | What to put there |
+|---|---|
+| `name` | The tool's name as people know it |
+| `beds` | One to three of `modeling`, `slices`, `sourcing` |
+| `placement` | `garden` (usually), `over-the-wall`, `not-planted` or `tent` |
+| `what` | One or two plain sentences |
+| `url` | The tool's own web address |
+| `maintainer`, `family` | Who makes it; `family` shows as "by …" and grows a grove when `families.json` lists that company |
+| `ecosystem`, `status` | Languages and platforms; activity and the latest version with its date |
+| `licence` | `class` is one of `open` (open source), `free` (free to use), `source` (source-available), `mixed` (open core or dual), `paid`, `none` (no licence yet); `text` says it in words; `unconfirmed: true` draws a dashed ring |
+| `dcb` | `mark: true` for DCB in the product itself (the red apple); `text` says how |
+| `ai` | Empty, or what its AI features are (the gold spark) |
+| `event_model_in_repo` | Empty, or how the event model lives as text files in your repo ("Yes: …" or "Partly: …") |
+| `docs` | Links per part: `modeling`, `slices`, `sourcing`, `dcb` (https only) |
+| `sources` | Links that back up the facts, from the provider's own site, docs or repo |
+| `logo` | `logos/<file>.png` (or .jpg, .gif, .webp), or empty |
 
-- **Where the data lives:** `providers.json` (one entry per tool), `families.json` (companies and their offerings), `packets.json` (notations on the seed-packet shelf), `docs-*.json` (docs links per part) and `fixes.py` (hand-set facts, licence classes and marks; it writes `providers-fixed.json`).
-- **Every fact needs a source** from the provider's own site, docs or repository. Add the link to the entry's `sources`.
-- **Don't commit build output:** `providers-fixed.json` and `page/index.html` are built by the workflows. To preview locally: `python3 -I fixes.py && (cd page && python3 -I build.py)`, then open `page/index.html`.
-- **The check runs on every pull request:** it builds the page and looks for JS errors, broken images, overlapping labels and sideways scroll at desktop, dark and phone sizes (`npm ci && npm run check`, Google Chrome needed locally).
-- **After merge** the page is rebuilt and published to GitHub Pages.
+## Build and check
+```sh
+python3 -I tools/validate.py     # checks the data and says what to fix, in plain words
+python3 -I page/build.py         # writes page/index.html; open it in a browser
+npm ci && npm run check          # the page in Chrome at desktop, dark and phone sizes
+```
+The same checks run on every pull request. Don't commit `page/index.html`: it is built after merge and published to GitHub Pages.

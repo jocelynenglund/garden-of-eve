@@ -1,0 +1,47 @@
+{
+  "name": "Equinox (+ Propulsion)",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Low-dependency .NET/F# libraries for event-sourced decisions over stream stores (snapshots, caching, OCC); Propulsion handles projections. 'Not a framework'.",
+  "url": "https://github.com/jet/equinox",
+  "maintainer": "jet org (Ruben Bartelink et al.)",
+  "family": "",
+  "ecosystem": ".NET/F#; CosmosDB, DynamoDB, EventStoreDB, MessageDB, SqlStreamStore",
+  "status": "active: Equinox 4.1.4 (22 Sep 2026), Propulsion 3.0.2 (Jun 2026)",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "KurrentDB, Message DB, DynamoDB, Cosmos",
+  "confidence": "medium",
+  "logo": "logos/equinox-propulsion.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Equinox README",
+        "url": "https://github.com/jet/equinox"
+      },
+      {
+        "label": "Equinox documentation",
+        "url": "https://github.com/jet/equinox/blob/master/DOCUMENTATION.md"
+      },
+      {
+        "label": "Propulsion projections",
+        "url": "https://github.com/jet/propulsion"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/jet/equinox"
+  ]
+}

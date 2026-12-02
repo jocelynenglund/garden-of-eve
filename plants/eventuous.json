@@ -1,0 +1,65 @@
+{
+  "name": "Eventuous",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Production-grade event sourcing libraries implementing DDD tactical patterns: aggregates or functional command services, subscriptions, OpenTelemetry.",
+  "url": "https://eventuous.dev/",
+  "maintainer": "Alexey Zimarev (Ubiquitous AS offers support)",
+  "family": "",
+  "ecosystem": ".NET and Go; KurrentDB, PostgreSQL, SQL Server",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0 (Eventuous HQ OU)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "Claude Code plugin (skills and an expert agent, .NET and Go)",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "KurrentDB",
+  "confidence": "high",
+  "logo": "logos/eventuous.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Command service",
+        "url": "https://eventuous.dev/dotnet/application/app-service/"
+      },
+      {
+        "label": "Functional service",
+        "url": "https://eventuous.dev/dotnet/application/func-service/"
+      },
+      {
+        "label": "Command API",
+        "url": "https://eventuous.dev/dotnet/application/command-api/"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Event store",
+        "url": "https://eventuous.dev/dotnet/persistence/event-store/"
+      },
+      {
+        "label": "Event streams",
+        "url": "https://eventuous.dev/dotnet/persistence/aggregate-stream/"
+      },
+      {
+        "label": "Read models",
+        "url": "https://eventuous.dev/dotnet/read-models/rm-concept/"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventuous.dev/",
+    "https://github.com/Eventuous/eventuous",
+    "https://github.com/Eventuous/eventuous-plugin",
+    "https://github.com/Eventuous/eventuous-go"
+  ]
+}

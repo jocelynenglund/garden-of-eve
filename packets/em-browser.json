@@ -1,0 +1,24 @@
+{
+  "name": "em-browser",
+  "short_name": "",
+  "format": "YAML",
+  "what": "event-model.yaml rendered as an offline HTML timeline per chapter, with scenarios, search and a review gate.",
+  "maintainer": "avkoval",
+  "status": "brand new (Nov 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "AGENTS.md and an AI meeting assistant",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Repo / README",
+      "url": "https://github.com/avkoval/em-browser"
+    }
+  ]
+}

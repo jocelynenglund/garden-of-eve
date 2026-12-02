@@ -1,0 +1,44 @@
+{
+  "name": "MediatR",
+  "beds": [
+    "slices"
+  ],
+  "placement": "garden",
+  "what": "In-process mediator (request/handler) widely used for vertical slice architecture in .NET.",
+  "url": "https://mediatr.io/",
+  "maintainer": "Lucky Penny Software (Jimmy Bogard)",
+  "family": "",
+  "ecosystem": ".NET",
+  "status": "active, commercial since July 2025; v15.0.0 (12 Nov 2026)",
+  "licence": {
+    "class": "mixed",
+    "text": "Dual: RPL-1.5 + commercial since 2 July 2025 (free Community edition under USD 5M revenue, for companies that never took more than USD 10M in outside capital)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "ASP.NET Core",
+  "confidence": "high",
+  "logo": "logos/mediatr.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "MediatR README",
+        "url": "https://github.com/LuckyPennySoftware/MediatR"
+      },
+      {
+        "label": "MediatR site",
+        "url": "https://mediatr.io/"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/LuckyPennySoftware/MediatR/discussions/1123",
+    "https://www.componentsource.com/product/mediatr/licensing"
+  ]
+}

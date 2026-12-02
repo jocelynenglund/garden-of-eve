@@ -1,0 +1,34 @@
+{
+  "name": "Screenplay (.play)",
+  "short_name": "",
+  "format": "Own DSL",
+  "what": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps, and Stage.Axon (experimental) renders it into Java/Spring Boot/Axon; `cratis screenplay generate` and a VS Code extension work with it.",
+  "maintainer": "Cratis",
+  "status": "experimental, v7.1.0 (Nov 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT (Cratis Studio is paid)",
+    "unconfirmed": false
+  },
+  "turns_into_code": true,
+  "ai": "MCP server",
+  "grows_in": [
+    "Cratis"
+  ],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Overview",
+      "url": "https://www.cratis.io/screenplay/overview/"
+    },
+    {
+      "label": "Specifications (given/when/then)",
+      "url": "https://www.cratis.io/screenplay/specifications/"
+    },
+    {
+      "label": "MCP server",
+      "url": "https://www.cratis.io/screenplay/mcp/"
+    }
+  ]
+}

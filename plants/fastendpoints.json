@@ -1,0 +1,47 @@
+{
+  "name": "FastEndpoints",
+  "beds": [
+    "slices"
+  ],
+  "placement": "garden",
+  "what": "ASP.NET endpoint library built around REPR (Request-Endpoint-Response): one class per endpoint, which fits slice-per-feature.",
+  "url": "https://fast-endpoints.com/",
+  "maintainer": "dj-nitehawk and contributors",
+  "family": "",
+  "ecosystem": ".NET",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "MIT (community funded)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "FluentValidation",
+  "confidence": "high",
+  "logo": "logos/fastendpoints.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Get started (REPR endpoints)",
+        "url": "https://fast-endpoints.com/docs/get-started"
+      },
+      {
+        "label": "Command bus",
+        "url": "https://fast-endpoints.com/docs/command-bus"
+      },
+      {
+        "label": "Feature scaffolding",
+        "url": "https://fast-endpoints.com/docs/scaffolding"
+      }
+    ]
+  },
+  "sources": [
+    "https://fast-endpoints.com/"
+  ]
+}

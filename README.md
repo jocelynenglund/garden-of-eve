@@ -15,25 +15,27 @@ Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and
 - **The tent:** Event Book, a personal project, camping on the hedge by the Event modeling bed.
 - **Not planted:** quiet tools and entries that couldn't be confirmed.
 - **Groves:** a company's offerings grow together; hovering one links its siblings with a vine, and its card shows the company tree with E·V·E fruits.
-- **Marks:** ring = licence class, red apple = DCB in the product itself, gold spark = AI features.
+- **Marks:** ring = licence class, red apple = DCB in the product itself, gold spark = AI features, page = the event model can live as text files in your repo.
 
 ## Files
-| File | What |
+| Where | What |
 |---|---|
-| `research.md` | The research write-up (2 Dec 2026) |
-| `providers.json` | Raw research data, one entry per provider |
-| `fixes.py` | Hand-set facts on top of the research: licence classes, AI and DCB marks, placement, merges, docs links. Writes `providers-fixed.json` |
-| `families.json` | Companies and all their offerings, for the company trees |
-| `docs-a.json`, `docs-b.json` | Checked links to each provider's docs, per part ("How it's built") |
-| `logos/` | Logos, embedded into the page as data URIs |
+| `plants/<tool>.json` | One file per plant: everything the map says about it, with its sources. `plants/_template.json` is a blank one |
+| `packets/<notation>.json` | One file per seed packet (a text notation for event models) |
+| `families.json` | Companies and all their offerings, for the groves and company trees |
+| `logos/<tool>.png` | Logos, named after the plant's file |
 | `page/wheel.html` | The page template (all CSS and JS inline) |
-| `page/build.py` | Injects the data into the template, writes `page/index.html` |
-| `page/index.html` | The built page (made by the workflows, not committed) |
+| `page/build.py` | Checks the data, injects it into the template, writes `page/index.html` (not committed) |
+| `tools/validate.py` | Checks every plant, packet and family and says what to fix |
+| `tools/check.mjs` | Opens the built page in Chrome: JS errors, broken images, overlapping labels, sideways scroll at desktop, dark and phone |
+| `research/` | The original research and review notes (history; not read by the build) |
 
-## Rebuild
+## Build and check
 ```sh
-cd garden-of-eve && python3 -I fixes.py
-cd page && python3 -I build.py
-# or: npm install && npm run build && npm run check   (check: JS errors, broken images, label overlaps at desktop, dark and phone)
+python3 -I tools/validate.py     # the data, in plain words
+python3 -I page/build.py         # writes page/index.html; open it in a browser
+npm install && npm run check     # the page in Chrome (needs Google Chrome)
 ```
 A merge to main rebuilds and publishes GitHub Pages; the claude.ai copy is republished by hand from the built `page/index.html`.
+
+The garden is tended in free time, so replies to issues and pull requests may be slow. Thanks for your patience.

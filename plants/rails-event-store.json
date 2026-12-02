@@ -1,0 +1,48 @@
+{
+  "name": "Rails Event Store",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event store + pub/sub + aggregates for Ruby/Rails on ActiveRecord.",
+  "url": "https://railseventstore.org/",
+  "maintainer": "Arkency",
+  "family": "",
+  "ecosystem": "Ruby/Rails",
+  "status": "active: v3.3.0 (1 Dec 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Rails",
+  "confidence": "medium",
+  "logo": "logos/rails-event-store.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Publishing events",
+        "url": "https://railseventstore.org/docs/core-concepts/publish"
+      },
+      {
+        "label": "Expected version",
+        "url": "https://railseventstore.org/docs/core-concepts/expected-version"
+      },
+      {
+        "label": "Projections",
+        "url": "https://railseventstore.org/docs/core-concepts/projections"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/RailsEventStore/rails_event_store",
+    "https://daily.dev/posts/railseventstore-2-19-starting-gun-for-3-0-u8am6ucpx.md"
+  ]
+}

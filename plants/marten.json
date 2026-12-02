@@ -1,0 +1,56 @@
+{
+  "name": "Marten",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Document DB + event store on PostgreSQL with projections and async daemon. Part of the Critter Stack (JasperFx): paid AI Skills import an eventmodelers.ai board export into specs and scaffold slices; CritterWatch (paid, read-only mode free) monitors and draws the running system as an event model, with MCP tools and LLM alert triage.",
+  "url": "https://martendb.io/",
+  "maintainer": "JasperFx Software (Jeremy Miller, Babu Annamalai et al.)",
+  "family": "JasperFx (Critter Stack)",
+  "ecosystem": ".NET / PostgreSQL",
+  "status": "active (DCB docs reference Marten 8, 9, 10)",
+  "licence": {
+    "class": "open",
+    "text": "MIT; paid support from JasperFx",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: tag-based DCB since Marten 8; HStore mode in 9; more in 10"
+  },
+  "ai": "JasperFx AI Skills (paid)",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Wolverine, CritterWatch; EM-Studio build kit",
+  "confidence": "high",
+  "logo": "logos/marten.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Appending events",
+        "url": "https://martendb.io/events/appending.html"
+      },
+      {
+        "label": "Projections",
+        "url": "https://martendb.io/events/projections/"
+      },
+      {
+        "label": "Event store quick start",
+        "url": "https://martendb.io/events/quickstart.html"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Dynamic consistency boundary",
+        "url": "https://martendb.io/events/dcb.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://martendb.io/events/dcb.html",
+    "https://eventmodelers.ai/",
+    "https://jasperfx.net/",
+    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import"
+  ]
+}

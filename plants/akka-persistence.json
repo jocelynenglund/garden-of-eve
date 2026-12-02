@@ -1,0 +1,48 @@
+{
+  "name": "Akka Persistence",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event-sourced actors (and Akka SDK event-sourced entities) with pluggable journals.",
+  "url": "https://akka.io/",
+  "maintainer": "Akka (formerly Lightbend)",
+  "family": "",
+  "ecosystem": "JVM (Scala/Java)",
+  "status": "active",
+  "licence": {
+    "class": "source",
+    "text": "BSL 1.1 since Akka 2.7 (2022): source-available; production needs a commercial licence; each version becomes Apache 2.0 after 3 years",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "Akka SDK agent components; akka.io calls Akka \"the Agentic AI Platform for Enterprises\"",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "JDBC, Cassandra, R2DBC journals",
+  "confidence": "medium",
+  "logo": "logos/akka-persistence.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Event sourcing",
+        "url": "https://doc.akka.io/libraries/akka-core/current/typed/persistence.html"
+      },
+      {
+        "label": "Persistence query",
+        "url": "https://doc.akka.io/libraries/akka-core/current/persistence-query.html"
+      },
+      {
+        "label": "Akka Projection",
+        "url": "https://doc.akka.io/libraries/akka-projection/current/overview.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://akka.io/blog/why-we-are-changing-the-license-for-akka",
+    "https://doc.akka.io/docs/akka/current/project/licenses.html"
+  ]
+}

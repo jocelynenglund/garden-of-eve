@@ -1,0 +1,28 @@
+{
+  "name": "Mermaid eventmodeling",
+  "short_name": "",
+  "format": "Mermaid",
+  "what": "An Event Modeling diagram type in Mermaid: timeframes of screens, commands, events and views, drawn by any Mermaid renderer from 11.15.",
+  "maintainer": "mermaid-js (grammar from evml)",
+  "status": "since Mermaid v11.15 (May 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Syntax page",
+      "url": "https://mermaid.js.org/syntax/eventmodeling.html"
+    },
+    {
+      "label": "Mermaid 11.15.0 release",
+      "url": "https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.15.0"
+    }
+  ]
+}

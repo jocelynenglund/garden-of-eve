@@ -1,0 +1,56 @@
+{
+  "name": "Axon Server",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event store and message router (commands/queries/events) for Axon applications.",
+  "url": "https://www.axoniq.io/server",
+  "maintainer": "Axoniq (formerly AxonIQ), NL",
+  "family": "Axoniq",
+  "ecosystem": "JVM",
+  "status": "active (2026.1)",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial (part of Axoniq Platform); free edition not re-checked",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: DCB beta in Axon Server 2025.1 (\"experimentation and early feedback\"); full support with re-tagging in 2025.2"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Axon/Axoniq Framework",
+  "confidence": "high",
+  "logo": "logos/axon-server.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Axon Server introduction",
+        "url": "https://docs.axoniq.io/axon-server-reference/v2026.1/"
+      },
+      {
+        "label": "Persistent streams",
+        "url": "https://docs.axoniq.io/axon-server-reference/v2026.1/axon-server/administration/persistent-streams/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "DCB contexts",
+        "url": "https://docs.axoniq.io/axon-server-reference/v2026.1/axon-server/administration/multi-context/"
+      },
+      {
+        "label": "DCB release notes",
+        "url": "https://docs.axoniq.io/axon-server-reference/v2026.1/rn-as-major-releases/"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.axoniq.io/blog/axon-server-future-proof-event-store",
+    "https://docs.axoniq.io/axon-server-reference/v2026.0/rn-as-major-releases/",
+    "https://dcb.events/resources/libraries/",
+    "https://docs.axoniq.io/axon-server-reference/v2025.1/rn-as-major-releases/"
+  ]
+}

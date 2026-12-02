@@ -1,0 +1,23 @@
+{
+  "name": "My Tool",
+  "beds": ["modeling"],
+  "placement": "garden",
+  "what": "One or two plain sentences: what it is and what it does for Event Modeling, vertical slices or event sourcing.",
+  "url": "https://example.com/",
+  "maintainer": "The company or project that makes it",
+  "family": "",
+  "ecosystem": "Languages, platforms or hosting",
+  "status": "active: v1.2.0 (1 Dec 2026)",
+  "licence": {"class": "open", "text": "MIT", "unconfirmed": false},
+  "dcb": {"mark": false, "text": "n/a"},
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": "",
+  "integrations": "",
+  "confidence": "high",
+  "logo": "logos/my-tool.png",
+  "docs": {
+    "modeling": [{"label": "Getting started", "url": "https://example.com/docs"}]
+  },
+  "sources": ["https://example.com/", "https://github.com/example/my-tool"]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "prooph board",
+  "beds": [
+    "modeling",
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event Modeling board by prooph software, built as a spec for coding agents (MCP API for Claude Code, Codex, Copilot). Its code bot Cody turns a board into working software: Cody Engine (open source, MIT) generates a TypeScript/React app with commands, aggregates, read models, UI and an event store (Postgres or in-memory), and the Cody SDK lets you write your own generator for any stack (PHP Event Engine and NodeJS examples).",
+  "url": "https://prooph-board.com/",
+  "maintainer": "prooph software GmbH (Germany)",
+  "family": "prooph software",
+  "ecosystem": "Web (SaaS, on-prem for Enterprise)",
+  "status": "active (c. 2021-2026)",
+  "licence": {
+    "class": "mixed",
+    "text": "Board: free up to 3 seats, Business EUR 6/seat/month, on-premise by offer. Cody Engine and the Cody SDKs: MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "MCP API for coding agents; Vibe Cody (beta) builds and updates models from prompts",
+  "event_model_in_repo": "",
+  "event_modeling_native": "yes: its own Event Modeling board; Cody generates code from it",
+  "integrations": "MCP; Event Engine (prooph, separate project)",
+  "confidence": "high",
+  "logo": "logos/prooph-board.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Event Modeling on prooph board",
+        "url": "https://wiki.prooph-board.com/event_modeling/event-modeling-on-prooph-board.html"
+      },
+      {
+        "label": "Event Modeling mode",
+        "url": "https://wiki.prooph-board.com/board_workspace/Event-Modeling-Mode.html"
+      }
+    ],
+    "slices": [
+      {
+        "label": "Cody code generation",
+        "url": "https://wiki.prooph-board.com/cody/introduction.html"
+      },
+      {
+        "label": "NodeJS Cody tutorial",
+        "url": "https://wiki.prooph-board.com/cody/nodejs-cody-tutorial.html"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Cody Engine intro",
+        "url": "https://wiki.prooph-board.com/cody_engine/introduction.html"
+      },
+      {
+        "label": "Cody Engine repo",
+        "url": "https://github.com/proophboard/cody-engine"
+      }
+    ]
+  },
+  "sources": [
+    "https://prooph-board.com/",
+    "https://wiki.prooph-board.com/cody/introduction.html",
+    "https://wiki.prooph-board.com/cody_engine/introduction.html",
+    "https://github.com/proophboard/cody-engine",
+    "https://github.com/proophboard/node-cody-server"
+  ]
+}

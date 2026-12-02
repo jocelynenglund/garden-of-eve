@@ -1,0 +1,45 @@
+{
+  "name": "Event Book",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "tent",
+  "what": "The map maker's own Event Modeling book: chapters, slices and Given/When/Then scenarios, built for working with coding agents, with build books made from the app's tests. Its MCP server (open source, MIT) lets your agent model events, commands, views and Given/When/Then scenarios while you watch the board grow live; it runs on your own machine, no account needed. A personal project, not offered commercially.",
+  "url": "https://eventbook.itsybit.se/",
+  "maintainer": "The maker of this map",
+  "family": "",
+  "ecosystem": "Web (local-first); MCP server for Claude Code, Claude Desktop, Cursor and others (Node 22)",
+  "status": "active, personal",
+  "licence": {
+    "class": "none",
+    "text": "Personal project, not offered commercially; the MCP server is MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "MCP server (MIT): your agent models events, commands, views and scenarios while you watch the board live",
+  "event_model_in_repo": "Partly: Reads and writes a plain-text model.md (events, commands, views, Given/When/Then) at a path you choose, and generates spec stubs into your repo; the live book itself is kept in the browser or the MCP store, not in the repo.",
+  "event_modeling_native": true,
+  "integrations": "Given/When/Then exports from .NET and JS tests",
+  "confidence": "high",
+  "logo": "logos/event-book.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Event Book",
+        "url": "https://eventbook.itsybit.se/"
+      },
+      {
+        "label": "MCP server on GitHub",
+        "url": "https://github.com/jocelynenglund/event-book-mcp"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventbook.itsybit.se/",
+    "https://github.com/jocelynenglund/event-book-mcp",
+    "https://adventvibes.itsybit.se/event-model.md"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Spring Modulith",
+  "beds": [
+    "slices"
+  ],
+  "placement": "over-the-wall",
+  "what": "Spring project for modular monoliths: application modules ('functional slices') that talk via events, with an event publication registry. Not event sourcing.",
+  "url": "https://spring.io/projects/spring-modulith",
+  "maintainer": "Spring team (Broadcom)",
+  "family": "",
+  "ecosystem": "Java/Spring",
+  "status": "active (2.2.0)",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Spring Boot",
+  "confidence": "high",
+  "logo": "logos/spring-modulith.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Application modules",
+        "url": "https://docs.spring.io/spring-modulith/reference/fundamentals.html"
+      },
+      {
+        "label": "Application events",
+        "url": "https://docs.spring.io/spring-modulith/reference/events.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://spring.io/projects/spring-modulith",
+    "https://docs.spring.io/spring-modulith/reference/events.html",
+    "https://heise.de/-11180592"
+  ]
+}

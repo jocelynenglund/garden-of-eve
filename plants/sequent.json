@@ -1,0 +1,47 @@
+{
+  "name": "Sequent",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "CQRS and event sourcing framework for Ruby on Postgres.",
+  "url": "https://github.com/zilverline/sequent",
+  "maintainer": "Zilverline",
+  "family": "",
+  "ecosystem": "Ruby",
+  "status": "active: 8.2.0 (Apr 2025) is still the latest tag; commits continue (Dec 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "ActiveRecord/Postgres",
+  "confidence": "medium",
+  "logo": "logos/sequent.jpg",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Event store",
+        "url": "https://www.sequent.io/docs/concepts/event_store.html"
+      },
+      {
+        "label": "Aggregate repository",
+        "url": "https://www.sequent.io/docs/concepts/aggregate-repository.html"
+      },
+      {
+        "label": "Projectors",
+        "url": "https://www.sequent.io/docs/concepts/projector.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/zilverline/sequent"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Egon.io",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "over-the-wall",
+  "what": "Free browser tool for Domain Storytelling (adjacent collaborative modeling, not Event Modeling).",
+  "url": "https://egon.io/",
+  "maintainer": "WPS (wps.de)",
+  "family": "",
+  "ecosystem": "Web",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "GPLv3 per its README (the repo has no LICENSE file)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "none",
+  "confidence": "high",
+  "logo": "logos/egon-io.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "How to use Egon",
+        "url": "https://egon.io/howto"
+      },
+      {
+        "label": "Egon.io repo",
+        "url": "https://github.com/WPS/egon.io"
+      }
+    ]
+  },
+  "sources": [
+    "https://egon.io/"
+  ]
+}

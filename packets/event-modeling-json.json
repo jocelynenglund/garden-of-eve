@@ -1,0 +1,34 @@
+{
+  "name": "Event Modeling JSON",
+  "short_name": "",
+  "format": "JSON Schema",
+  "what": "The slice-based JSON that eventmodelers.ai boards import and export, and that its build kits implement. emhcl converts to and from it.",
+  "maintainer": "Martin Dilger / Nebulit",
+  "status": "no version tags; last change Sep 2026",
+  "licence": {
+    "class": "open",
+    "text": "MIT per its README (no licence file)",
+    "unconfirmed": true
+  },
+  "turns_into_code": true,
+  "ai": "eventmodelers.ai: AI modeling and board agents",
+  "grows_in": [
+    "EM-Studio (Nebulit)"
+  ],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Schema repo",
+      "url": "https://github.com/dilgerma/event-modeling-spec"
+    },
+    {
+      "label": "eventmodeling.schema.json",
+      "url": "https://github.com/dilgerma/event-modeling-spec/blob/main/eventmodeling.schema.json"
+    },
+    {
+      "label": "eventmodelers.ai documentation",
+      "url": "https://app.eventmodelers.ai/documentation"
+    }
+  ]
+}

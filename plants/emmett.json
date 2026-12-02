@@ -1,0 +1,59 @@
+{
+  "name": "Emmett",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event sourcing for Node.js/TypeScript built on Decider and Workflow patterns, with web API helpers and Given/When/Then testing; favours slice-style code.",
+  "url": "https://event-driven-io.github.io/emmett/",
+  "maintainer": "Oskar Dudycz (event-driven.io) and contributors",
+  "family": "",
+  "ecosystem": "TypeScript/Node.js; stores PostgreSQL, EventStoreDB/KurrentDB, MongoDB, SQLite, in-memory",
+  "status": "active",
+  "licence": {
+    "class": "none",
+    "text": "No licence yet: the README says one is pending (probably AGPLv3 and/or SSPL, open core), so nothing is granted for now",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "KurrentDB, PostgreSQL, MongoDB, SQLite",
+  "confidence": "medium",
+  "logo": "logos/emmett.jpg",
+  "docs": {
+    "slices": [
+      {
+        "label": "Command handling",
+        "url": "https://event-driven-io.github.io/emmett/guides/command-handling.html"
+      },
+      {
+        "label": "Getting started",
+        "url": "https://event-driven-io.github.io/emmett/getting-started.html"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Event stores",
+        "url": "https://event-driven-io.github.io/emmett/event-stores/index.html"
+      },
+      {
+        "label": "PostgreSQL event store",
+        "url": "https://event-driven-io.github.io/emmett/event-stores/postgresql.html"
+      },
+      {
+        "label": "Read models",
+        "url": "https://event-driven-io.github.io/emmett/guides/projections.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://event-driven-io.github.io/emmett/",
+    "https://github.com/event-driven-io/emmett"
+  ]
+}

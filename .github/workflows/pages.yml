@@ -23,9 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build the page
-        run: |
-          python3 -I fixes.py
-          cd page && python3 -I build.py
+        run: python3 -I page/build.py
       - name: Collect the site
         run: |
           mkdir -p _site

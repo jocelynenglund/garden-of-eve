@@ -1,0 +1,33 @@
+{
+  "name": "oNote",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "not-planted",
+  "what": "Purpose-built collaborative Event Modeling canvas; generated Avro schemas/code from models (2021).",
+  "url": "https://onote.com",
+  "maintainer": "Evident Systems LLC (Bobby Calderwood)",
+  "family": "",
+  "ecosystem": "Web; Kafka/Avro",
+  "status": "retired: onote.com says \"oNote has been retired\" and points to EvidentSource Designer",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial (free tier in 2021)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": true,
+  "integrations": "Kafka, Avro, event store codegen (webinar)",
+  "confidence": "low",
+  "logo": "",
+  "docs": {},
+  "sources": [
+    "https://eventmodeling.org/resources/",
+    "https://www.slideshare.net/slideshow/modeldriven-and-lowcode-development-for-eventbased-systems-bobby-calderwood-evident-systems-llc/250323987"
+  ]
+}

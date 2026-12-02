@@ -1,0 +1,135 @@
+{
+  "name": "Cratis",
+  "beds": [
+    "modeling",
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Platform with an open-source (MIT) core: Chronicle (event store with projections and reactors), Arc (CQRS commands and queries with TypeScript proxies), Screenplay (a .play event-model language) and Stage, which runs a model as an app and drafts C# Arc + Chronicle apps (Stage.Axon, experimental, renders Java/Spring Boot/Axon apps). Paid per seat: Studio, a collaborative modeling workspace (event brainstorming, screens, Given/When/Then specs beside slices, Play to click through the model as a working app), and Direct, a control plane for coding agents (coming soon). Chronicle also covers PII protection with key erasure, event redaction, namespaces and multi-tenancy, migrations and webhooks. Prologue (MIT, experimental) captures an existing system's behaviour into an event model (SQL Server CDC, Postgres logical replication, an HTTP proxy, OTLP); AuthProxy and Identity (MIT) cover sign-in at the edge and OAuth 2.1. Over 2.5 million downloads across NuGet, npm, Docker Hub and Hex (Cratis's own count, October 2026).",
+  "url": "https://www.cratis.io/",
+  "maintainer": "Cratis, a Norwegian company founded by Einar Ingebrigtsen and Sindre Alstad Wilting (per cratis.no)",
+  "family": "Cratis",
+  "ecosystem": ".NET first. Chronicle clients for .NET, TypeScript/Node, Kotlin/Java (Spring Boot starter), Elixir, Go (limited) and Python (pre-alpha); Arc on .NET, Spring Boot, Node.js, Go and Elixir/Phoenix. Storage: MongoDB (default), PostgreSQL, SQL Server, SQLite. CLI, Workbench, Narrator (VS Code), Lens (browser), templates, Aspire, Kubernetes, OpenTelemetry, Specifications (BDD).",
+  "status": "active (2 Dec 2026): Chronicle v19.198, Arc v25.7, CLI v3.165, Chronicle MCP v3.2, Prologue v3.3 (experimental), Cratis AI v8.3 (preview), Screenplay v7.1.0 (27 Nov 2026); Studio open for sign-up (no beta label); Direct coming soon",
+  "licence": {
+    "class": "mixed",
+    "text": "Open-source repos MIT (Chronicle, Arc, Screenplay, Stage, CLI, Cratis AI…); Studio and Direct paid per seat (Studio: 14-day trial)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "partial: DCB-style decisions through fresh reads and conditional appends guarded by concurrency scopes, using event source and stream metadata rather than tags (no tag-based query model)"
+  },
+  "ai": "Cratis AI (MIT, preview) for Claude Code, Codex, Copilot and Cursor; Chronicle and Studio MCP servers",
+  "event_model_in_repo": "Yes: The model is a text .play file (Screenplay: commands, events, views, specifications) kept in your repo; VS Code, Studio and Stage read it.",
+  "event_modeling_native": "yes: slice types mirror Event Modeling patterns (state change, state view, automation, translation); Screenplay generates code",
+  "integrations": "Maintains the eventmodelers.ai Build Kits (C#, Java, Kotlin; MIT) that turn EM-Studio boards into Arc + Chronicle slices; Stage.Axon renders Screenplay to Java/Spring Boot/Axon; Screenplay.CritterStack reads Marten/Wolverine code into Screenplay",
+  "confidence": "high",
+  "logo": "logos/cratis.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Screenplay language overview",
+        "url": "https://www.cratis.io/screenplay/overview/"
+      },
+      {
+        "label": "Cratis Studio docs",
+        "url": "https://docs.cratis.studio/"
+      },
+      {
+        "label": "Build Kits for eventmodelers.ai",
+        "url": "https://www.cratis.io/eventmodelers-ai/"
+      },
+      {
+        "label": "Stage.Axon (Java/Spring/Axon)",
+        "url": "https://github.com/Cratis/Stage.Axon"
+      }
+    ],
+    "slices": [
+      {
+        "label": "Arc model-bound commands",
+        "url": "https://www.cratis.io/arc/backend/csharp/commands/model-bound/"
+      },
+      {
+        "label": "Arc queries",
+        "url": "https://www.cratis.io/arc/backend/csharp/queries/"
+      },
+      {
+        "label": "Slice location metadata",
+        "url": "https://www.cratis.io/arc/backend/csharp/proxy-generation/configuration/slice-location/"
+      },
+      {
+        "label": "Cratis AI",
+        "url": "https://www.cratis.io/ai/"
+      },
+      {
+        "label": "CLI",
+        "url": "https://www.cratis.io/cli/"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Appending events",
+        "url": "https://www.cratis.io/chronicle/events/appending/"
+      },
+      {
+        "label": "Event sequences",
+        "url": "https://www.cratis.io/chronicle/concepts/event-sequence/"
+      },
+      {
+        "label": "Projections",
+        "url": "https://www.cratis.io/chronicle/concepts/projection/"
+      },
+      {
+        "label": "Chronicle clients (.NET, TS, Kotlin, Elixir, Go, Python)",
+        "url": "https://www.cratis.io/chronicle-clients/"
+      },
+      {
+        "label": "DCB in Chronicle",
+        "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/"
+      },
+      {
+        "label": "Chronicle MCP server",
+        "url": "https://www.cratis.io/chronicle-mcp/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "DCB: when to use it",
+        "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/"
+      },
+      {
+        "label": "DCB in Chronicle",
+        "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/"
+      },
+      {
+        "label": "Appending with tags",
+        "url": "https://www.cratis.io/chronicle/events/appending-with-tags/"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.cratis.io/",
+    "https://github.com/cratis",
+    "https://blog.cratis.io/the-cratis-ecosystem-at-a-glance/",
+    "https://www.cratis.io/screenplay/",
+    "https://www.cratis.io/scenarios/vertical-slices.md",
+    "https://www.cratis.io/chronicle/dynamic-consistency-boundary/",
+    "https://www.cratis.io/screenplay/ecosystem-examples/critter-stack.md",
+    "https://www.cratis.no/",
+    "https://www.cratis.io/eventmodelers-ai/",
+    "https://github.com/Cratis/Stage.Axon",
+    "https://www.cratis.io/chronicle-clients/",
+    "https://cratis.studio/pricing/",
+    "https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/",
+    "https://www.cratis.io/ai/",
+    "https://www.cratis.io/chronicle-mcp/",
+    "https://www.cratis.io/cli/",
+    "https://www.cratis.io/chronicle/compliance/",
+    "https://docs.cratis.studio/check/",
+    "https://cratis.no/about/",
+    "https://cratis.direct/",
+    "https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md"
+  ]
+}

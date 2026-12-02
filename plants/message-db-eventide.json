@@ -1,0 +1,48 @@
+{
+  "name": "Message DB + Eventide",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Pure-Postgres message/event store (Message DB) and the Ruby Eventide toolkit built on it.",
+  "url": "https://github.com/message-db/message-db",
+  "maintainer": "Eventide Project",
+  "family": "",
+  "ecosystem": "PostgreSQL; Ruby (clients in other langs)",
+  "status": "quiet: last push seen Apr 2024, not archived",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "no"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Equinox (MessageDB store)",
+  "confidence": "medium",
+  "logo": "logos/message-db-eventide.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Message DB README",
+        "url": "https://github.com/message-db/message-db"
+      },
+      {
+        "label": "Expected version",
+        "url": "https://eventide-project.org/user-guide/writing/expected-version.html"
+      },
+      {
+        "label": "Entity projection",
+        "url": "https://eventide-project.org/user-guide/projection.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.github.com/message-db/message-db",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fmessage-db%2Fmessage-db"
+  ]
+}

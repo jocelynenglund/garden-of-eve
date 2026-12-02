@@ -1,0 +1,57 @@
+{
+  "name": "KurrentDB (formerly EventStoreDB)",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Purpose-built event-native database with streams, subscriptions and projections; Kurrent Cloud (managed), Enterprise (self-managed), Community. Kurrent (the company) now leads with kcap (formerly Capacitor, renamed Oct 2026), shared memory for coding agents built on KurrentDB (separate product).",
+  "url": "https://kurrentdb.kurrent.io/kurrentdb",
+  "maintainer": "Kurrent Inc. (formerly Event Store Ltd)",
+  "family": "Kurrent",
+  "ecosystem": "Server + clients (.NET, Java, Node, Go, Rust, Python...)",
+  "status": "active; rename announced Dec 2024, first KurrentDB release 25.0 (2025); latest v26.2.3 (19 Oct 2026)",
+  "licence": {
+    "class": "source",
+    "text": "Kurrent License v1: source-available, \"not an OSI-approved Open Source License\"; enterprise features by key",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "partial: since 26.1, appendRecords checks the state of other streams at write time (\"enables Dynamic Consistency Boundary patterns\"); stream-based, no tag queries"
+  },
+  "ai": "KurrentDB MCP server (MIT); coding-agent skills for Claude Code and Codex; kurrent-agents (Apache 2.0, early)",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Eventuous, Emmett, Equinox, EM-Studio build kit",
+  "confidence": "high",
+  "logo": "logos/kurrentdb.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Appending events",
+        "url": "https://docs.kurrent.io/clients/dotnet/v1.4/appending-events.html"
+      },
+      {
+        "label": "Event streams",
+        "url": "https://docs.kurrent.io/server/latest/features/streams.html"
+      },
+      {
+        "label": "Projections",
+        "url": "https://docs.kurrent.io/server/latest/features/projections/"
+      }
+    ]
+  },
+  "sources": [
+    "https://docs.kurrent.io/server/v25.0/quick-start/whatsnew",
+    "https://kurrentdb.kurrent.io/kurrentdb",
+    "https://www.businesswire.com/news/home/20260604607217/en/",
+    "https://www.kurrent.io/",
+    "https://capacitor.kurrent.io/how-it-works/",
+    "https://docs.kurrent.io/server",
+    "https://docs.kurrent.io/clients/node/v1.2/appending-events",
+    "https://github.com/kurrent-io/KurrentDB/pull/5498",
+    "https://github.com/kurrent-io/mcp-server",
+    "https://github.com/kurrent-io/coding-agent-skills",
+    "https://www.kurrent.io/docs/kcap/help/moving-from-capacitor-to-kcap"
+  ]
+}
