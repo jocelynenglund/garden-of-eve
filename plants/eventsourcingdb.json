@@ -66,5 +66,17 @@
       "label": "Blog",
       "url": "https://www.eventfoundation.io/resources/blog"
     }
-  ]
+  ],
+  "languages": [
+    "C#",
+    "Elixir",
+    "Go",
+    "Java",
+    "JavaScript",
+    "PHP",
+    "Python",
+    "Rust"
+  ],
+  "storage": [],
+  "is_store": true
 }

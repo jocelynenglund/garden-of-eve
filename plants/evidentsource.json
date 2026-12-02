@@ -33,7 +33,8 @@
     "https://docs.evidentsource.com/getting-started/design-your-first-system/",
     "https://docs.evidentsource.com/deploy/aws-marketplace/",
     "https://docs.evidentsource.com/reference/mcp/",
-    "https://docs.evidentsource.com/concepts/dcb/"
+    "https://docs.evidentsource.com/concepts/dcb/",
+    "https://docs.evidentsource.com/reference/sdks/"
   ],
   "contact": [
     {
@@ -50,5 +51,16 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/evidentsystems"
     }
-  ]
+  ],
+  "languages": [
+    "Rust",
+    "Go",
+    "TypeScript",
+    "C#",
+    "Python"
+  ],
+  "storage": [
+    "S3"
+  ],
+  "is_store": true
 }

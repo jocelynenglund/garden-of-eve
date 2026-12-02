@@ -39,6 +39,10 @@ for file, p in plants:
         'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at == 'tent', 'fm': p['family'],
         'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'], 'q': p['confidence'],
         'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
+        'ln': p['languages'], 'ist': p['is_store'],
+        'db': list(dict.fromkeys(x for s in p['storage'] for x in ([s] if isinstance(s, str) else s.get('db', [])))),
+        'dd': [s for s in p['storage'] if isinstance(s, str)],
+        'vx': [{'v': s['via'], 'db': s.get('db', []), 'nt': s.get('note', '')} for s in p['storage'] if isinstance(s, dict)],
         'file': file,
     })
 PK = [{

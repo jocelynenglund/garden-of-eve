@@ -39,7 +39,8 @@
   },
   "sources": [
     "https://github.com/LuckyPennySoftware/MediatR/discussions/1123",
-    "https://www.componentsource.com/product/mediatr/licensing"
+    "https://www.componentsource.com/product/mediatr/licensing",
+    "https://github.com/LuckyPennySoftware/MediatR"
   ],
   "contact": [
     {
@@ -56,5 +57,10 @@
       "label": "Releases",
       "url": "https://github.com/LuckyPennySoftware/MediatR/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#"
+  ],
+  "storage": [],
+  "is_store": false
 }

@@ -2,7 +2,7 @@
   "name": "event-model.md",
   "short_name": "model.md",
   "format": "Markdown",
-  "what": "model.md: slices as lines of 🟦 commands, 🟧 events and 🟩 views, with Given/When/Then, kept next to your code. Event Book reads and writes it.",
+  "what": "model.md: slices as lines of 🟦 commands, 🟧 events and 🟩 views, with Given/When/Then, kept next to your code. Event Book reads and writes it. It grew up in Advent of Vibes 🎄, where players can model their Christmas EVE party in it before they build.",
   "maintainer": "The map maker's own format",
   "status": "v1.1",
   "licence": {
@@ -21,6 +21,10 @@
     {
       "label": "Format description",
       "url": "https://adventvibes.itsybit.se/event-model.md"
+    },
+    {
+      "label": "Advent of Vibes",
+      "url": "https://adventvibes.itsybit.se/"
     },
     {
       "label": "Event Book",

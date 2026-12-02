@@ -46,7 +46,11 @@
     "https://wolverine.netlify.app/tutorials/vertical-slice-architecture",
     "https://jasperfx-ai-skills.pages.dev/skills/critterstack-arch-vertical-slice-fundamentals",
     "https://jasperfx.net/",
-    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import"
+    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import",
+    "https://wolverinefx.net/guide/durability/",
+    "https://wolverinefx.net/tutorials/vertical-slice-architecture.html",
+    "https://wolverinefx.net/guide/durability/marten/event-sourcing.html",
+    "https://wolverinefx.net/guide/durability/polecat/"
   ],
   "contact": [
     {
@@ -67,5 +71,24 @@
       "label": "Releases",
       "url": "https://github.com/JasperFx/wolverine/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#",
+    "F#"
+  ],
+  "storage": [
+    {
+      "via": "Marten",
+      "db": [
+        "PostgreSQL"
+      ]
+    },
+    {
+      "via": "Polecat",
+      "db": [
+        "SQL Server"
+      ]
+    }
+  ],
+  "is_store": false
 }

@@ -130,7 +130,8 @@
     "https://docs.cratis.studio/check/",
     "https://cratis.no/about/",
     "https://cratis.direct/",
-    "https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md"
+    "https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md",
+    "https://www.cratis.io/chronicle/"
   ],
   "contact": [
     {
@@ -155,5 +156,20 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/cratis-stack"
     }
-  ]
+  ],
+  "languages": [
+    "C#",
+    "TypeScript",
+    "Kotlin",
+    "Java",
+    "Elixir",
+    "Go"
+  ],
+  "storage": [
+    "MongoDB",
+    "PostgreSQL",
+    "SQL Server",
+    "SQLite"
+  ],
+  "is_store": false
 }

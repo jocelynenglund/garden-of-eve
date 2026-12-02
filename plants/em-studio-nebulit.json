@@ -87,5 +87,13 @@
       "label": "Newsletter",
       "url": "https://newsletter.nebulit.de/"
     }
-  ]
+  ],
+  "languages": [
+    "TypeScript",
+    "Java",
+    "C#",
+    "Python"
+  ],
+  "storage": [],
+  "is_store": false
 }

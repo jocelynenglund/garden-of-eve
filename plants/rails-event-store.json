@@ -43,7 +43,9 @@
   },
   "sources": [
     "https://github.com/RailsEventStore/rails_event_store",
-    "https://daily.dev/posts/railseventstore-2-19-starting-gun-for-3-0-u8am6ucpx.md"
+    "https://daily.dev/posts/railseventstore-2-19-starting-gun-for-3-0-u8am6ucpx.md",
+    "https://railseventstore.org/docs/v2/install/",
+    "https://railseventstore.org/docs/v2/repository/"
   ],
   "contact": [
     {
@@ -60,5 +62,14 @@
       "label": "Releases",
       "url": "https://github.com/RailsEventStore/rails_event_store/releases"
     }
-  ]
+  ],
+  "languages": [
+    "Ruby"
+  ],
+  "storage": [
+    "PostgreSQL",
+    "MySQL",
+    "SQLite"
+  ],
+  "is_store": false
 }

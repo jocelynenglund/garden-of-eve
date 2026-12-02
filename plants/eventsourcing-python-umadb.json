@@ -58,7 +58,9 @@
   "sources": [
     "https://eventsourcing.readthedocs.io/en/stable/topics/dcb.html",
     "https://github.com/umadb-io/umadb",
-    "https://dcb.events/resources/libraries/"
+    "https://dcb.events/resources/libraries/",
+    "https://eventsourcing.readthedocs.io/en/stable/topics/persistence.html",
+    "https://umadb.io/"
   ],
   "contact": [
     {
@@ -79,5 +81,17 @@
       "label": "Releases (Python library)",
       "url": "https://github.com/pyeventsourcing/eventsourcing/releases"
     }
-  ]
+  ],
+  "languages": [
+    "Python"
+  ],
+  "storage": [
+    "PostgreSQL",
+    "SQLite",
+    "UmaDB",
+    "KurrentDB",
+    "Axon Server",
+    "DynamoDB"
+  ],
+  "is_store": false
 }

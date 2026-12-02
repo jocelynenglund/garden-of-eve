@@ -50,5 +50,8 @@
       "url": "https://dcb.events/"
     }
   ],
-  "news": []
+  "news": [],
+  "languages": [],
+  "storage": [],
+  "is_store": false
 }

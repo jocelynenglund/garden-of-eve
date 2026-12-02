@@ -74,7 +74,11 @@
     "https://www.axoniq.io/",
     "https://www.axoniq.io/blog/release-of-axon-framework-5-0",
     "https://discuss.axoniq.io/t/axon-and-axoniq-framework-release-5-1-0/6684",
-    "https://dcb.events/"
+    "https://dcb.events/",
+    "https://docs.axoniq.io/axon-framework-reference/5.4/events/event-store-internals/",
+    "https://docs.axoniq.io/axon-framework-reference/5.4/extensions/kotlin/",
+    "https://github.com/AxonFramework/AxonFramework",
+    "https://github.com/AxonIQ/AxonFramework/blob/main/eventsourcing/src/main/java/org/axonframework/eventsourcing/eventstore/jpa/AggregateBasedJpaEventStorageEngine.java"
   ],
   "contact": [
     {
@@ -99,5 +103,18 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/axoniq"
     }
-  ]
+  ],
+  "languages": [
+    "Java",
+    "Kotlin"
+  ],
+  "storage": [
+    "Axon Server",
+    {
+      "via": "JPA",
+      "db": [],
+      "note": "any SQL database JPA can reach"
+    }
+  ],
+  "is_store": false
 }

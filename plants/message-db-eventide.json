@@ -43,7 +43,9 @@
   },
   "sources": [
     "https://www.github.com/message-db/message-db",
-    "https://awesome.ecosyste.ms/projects/github.com%2Fmessage-db%2Fmessage-db"
+    "https://awesome.ecosyste.ms/projects/github.com%2Fmessage-db%2Fmessage-db",
+    "https://github.com/message-db/message-db",
+    "https://eventide-project.org/"
   ],
   "contact": [
     {
@@ -56,5 +58,12 @@
       "label": "Releases",
       "url": "https://github.com/message-db/message-db/releases"
     }
-  ]
+  ],
+  "languages": [
+    "Ruby"
+  ],
+  "storage": [
+    "PostgreSQL"
+  ],
+  "is_store": true
 }

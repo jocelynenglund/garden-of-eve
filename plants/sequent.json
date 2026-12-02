@@ -42,7 +42,8 @@
     ]
   },
   "sources": [
-    "https://github.com/zilverline/sequent"
+    "https://github.com/zilverline/sequent",
+    "https://www.sequent.io/docs/concepts/event_store.html"
   ],
   "contact": [
     {
@@ -59,5 +60,12 @@
       "label": "Changelog",
       "url": "https://github.com/zilverline/sequent/blob/master/CHANGELOG.md"
     }
-  ]
+  ],
+  "languages": [
+    "Ruby"
+  ],
+  "storage": [
+    "PostgreSQL"
+  ],
+  "is_store": false
 }

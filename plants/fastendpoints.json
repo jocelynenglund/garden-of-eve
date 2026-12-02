@@ -55,5 +55,10 @@
       "label": "Releases",
       "url": "https://github.com/FastEndpoints/FastEndpoints/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#"
+  ],
+  "storage": [],
+  "is_store": false
 }

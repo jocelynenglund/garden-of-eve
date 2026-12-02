@@ -42,7 +42,9 @@
     ]
   },
   "sources": [
-    "https://github.com/jet/equinox"
+    "https://github.com/jet/equinox",
+    "https://github.com/jet/equinox/blob/master/DOCUMENTATION.md",
+    "https://github.com/jet/equinox#readme"
   ],
   "contact": [
     {
@@ -63,5 +65,28 @@
       "label": "Changelog",
       "url": "https://github.com/jet/equinox/blob/master/CHANGELOG.md"
     }
-  ]
+  ],
+  "languages": [
+    "F#"
+  ],
+  "storage": [
+    "Cosmos DB",
+    "DynamoDB",
+    "KurrentDB",
+    {
+      "via": "SqlStreamStore",
+      "db": [
+        "SQL Server",
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "via": "Message DB",
+      "db": [
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "is_store": false
 }
