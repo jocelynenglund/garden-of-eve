@@ -142,7 +142,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .wild{columns:2 300px;padding-left:18px;color:var(--soft)}.wild li{margin-bottom:4px;break-inside:avoid}.wild b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
-@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#filters{order:-1}.wheelbox{order:0}#now{order:1}#keyp{order:2}.dir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#filters{order:-1}.wheelbox{order:0}#now{order:1}.dir{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wheel .lb{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
 .wheelbox{position:relative}
 .skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
@@ -153,6 +153,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .tnote{font-size:13.5px;color:var(--soft);margin:2px 0 10px}
 .key h4{grid-column:1/-1;font:600 13.5px Figtree;color:var(--ink);margin:8px 0 0}
 .key h4:first-child{margin-top:0}
+.keycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,48px);align-items:start}
+#keyp{margin-top:clamp(16px,2.6vw,28px)}
 .wheel .k-tent .lb{font-weight:700}
 .wheel .glow{fill:#f3c64f;opacity:0;transition:opacity .3s}
 .wheel .p.sib{opacity:1!important}.wheel .p.sib .glow{opacity:.55}
@@ -204,7 +206,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 <header class="band" style="padding-bottom:0"><div class="wrap">
 <div class="top"><h1>The Garden of EVE</h1><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
 <p class="sub">The landscape of the <span class="hl b1"><b>E</b>vent modeling</span>&nbsp;· <span class="hl b2"><b>V</b>ertical slices</span>&nbsp;· <span class="hl b3"><b>E</b>vent sourcing</span> stack, as a garden seen from above.</p>
-<p class="lede">Every provider is a plant with its sources; the key beside the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
+<p class="lede">Every provider is a plant with its sources; the key under the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
 <main>
 <section class="band" style="padding-top:6px"><div class="wrap stage">
@@ -223,7 +225,9 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
   <div class="count" id="count" aria-live="polite"></div>
  </div>
- <div class="panel" id="keyp"><h3>Reading the garden</h3><div class="key">
+</aside>
+</div>
+<div class="wrap"><div class="panel" id="keyp"><h3>Reading the garden</h3><div class="keycols"><div class="key">
   <h4>Where things grow</h4>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#f0dc9f"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
@@ -231,6 +235,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
   <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent: a personal project camping outside</span>
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><g font-family="Figtree" font-weight="700" font-size="9" fill="currentColor"><text x="1" y="9">A</text><text x="10" y="14">B</text><text x="18" y="19">C</text></g></svg><span>A company's offerings grow together in a grove; otherwise order within a bed is alphabetical</span>
+</div><div class="key">
   <h4>Rings and marks</h4>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/></svg><span>Open source</span>
   <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#a7b36a" stroke-width="3.2"/></svg><span>Free to use</span>
@@ -243,8 +248,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="18" height="18" aria-hidden="true"><use href="#apple"/></svg><span>DCB in the product itself</span>
   <svg width="18" height="18" aria-hidden="true"><use href="#spark"/></svg><span>Has AI features (the card says which)</span>
   <svg width="18" height="18" aria-hidden="true"><use href="#repo"/></svg><span>Event model in repo: the model lives as text files in your own repository</span>
- </div></div>
-</aside>
+ </div></div></div>
 </div></section>
 
 <section class="band" style="padding-top:8px" id="packets"><div class="wrap">
