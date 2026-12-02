@@ -54,7 +54,8 @@
   },
   "sources": [
     "https://event-driven-io.github.io/emmett/",
-    "https://github.com/event-driven-io/emmett"
+    "https://github.com/event-driven-io/emmett",
+    "https://event-driven-io.github.io/emmett/event-stores/index.html"
   ],
   "contact": [
     {
@@ -67,5 +68,16 @@
       "label": "Releases",
       "url": "https://github.com/event-driven-io/emmett/releases"
     }
-  ]
+  ],
+  "languages": [
+    "TypeScript",
+    "JavaScript"
+  ],
+  "storage": [
+    "PostgreSQL",
+    "KurrentDB",
+    "MongoDB",
+    "SQLite"
+  ],
+  "is_store": false
 }

@@ -51,7 +51,8 @@
     "https://www.axoniq.io/blog/axon-server-future-proof-event-store",
     "https://docs.axoniq.io/axon-server-reference/v2026.0/rn-as-major-releases/",
     "https://dcb.events/resources/libraries/",
-    "https://docs.axoniq.io/axon-server-reference/v2025.1/rn-as-major-releases/"
+    "https://docs.axoniq.io/axon-server-reference/v2025.1/rn-as-major-releases/",
+    "https://docs.axoniq.io/axon-server-reference/v2026.1/"
   ],
   "contact": [
     {
@@ -72,5 +73,11 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/axoniq"
     }
-  ]
+  ],
+  "languages": [
+    "Java",
+    "Kotlin"
+  ],
+  "storage": [],
+  "is_store": true
 }

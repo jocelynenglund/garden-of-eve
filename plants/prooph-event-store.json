@@ -30,7 +30,8 @@
   },
   "sources": [
     "https://github.com/prooph/event-store",
-    "https://github.com/prooph/event-sourcing/blob/master/README.md"
+    "https://github.com/prooph/event-sourcing/blob/master/README.md",
+    "https://github.com/prooph/pdo-event-store"
   ],
   "contact": [
     {
@@ -43,5 +44,15 @@
       "label": "Releases",
       "url": "https://github.com/prooph/event-store/releases"
     }
-  ]
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "storage": [
+    "MySQL",
+    "MariaDB",
+    "PostgreSQL",
+    "KurrentDB"
+  ],
+  "is_store": false
 }

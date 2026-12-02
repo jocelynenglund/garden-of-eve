@@ -79,5 +79,12 @@
       "label": "Wiki",
       "url": "https://wiki.prooph-board.com/"
     }
-  ]
+  ],
+  "languages": [
+    "JavaScript",
+    "TypeScript",
+    "PHP"
+  ],
+  "storage": [],
+  "is_store": false
 }

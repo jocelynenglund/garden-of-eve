@@ -43,5 +43,8 @@
       "label": "Releases",
       "url": "https://github.com/emlang-project/emlang/releases"
     }
-  ]
+  ],
+  "languages": [],
+  "storage": [],
+  "is_store": false
 }

@@ -52,7 +52,8 @@
     "https://github.com/kurrent-io/KurrentDB/pull/5498",
     "https://github.com/kurrent-io/mcp-server",
     "https://github.com/kurrent-io/coding-agent-skills",
-    "https://www.kurrent.io/docs/kcap/help/moving-from-capacitor-to-kcap"
+    "https://www.kurrent.io/docs/kcap/help/moving-from-capacitor-to-kcap",
+    "https://docs.kurrent.io/clients/"
   ],
   "contact": [
     {
@@ -77,5 +78,16 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/kurrent-io"
     }
-  ]
+  ],
+  "languages": [
+    "C#",
+    "Java",
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Go",
+    "Rust"
+  ],
+  "storage": [],
+  "is_store": true
 }

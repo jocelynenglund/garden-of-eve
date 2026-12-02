@@ -51,7 +51,9 @@
     "https://martendb.io/events/dcb.html",
     "https://eventmodelers.ai/",
     "https://jasperfx.net/",
-    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import"
+    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import",
+    "https://github.com/JasperFx/marten",
+    "https://martendb.io/"
   ],
   "contact": [
     {
@@ -72,5 +74,12 @@
       "label": "Releases",
       "url": "https://github.com/JasperFx/marten/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#"
+  ],
+  "storage": [
+    "PostgreSQL"
+  ],
+  "is_store": false
 }

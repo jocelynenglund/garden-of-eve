@@ -53,7 +53,8 @@
   },
   "sources": [
     "https://github.com/J-Tech-Japan/Sekiban",
-    "https://dcb.events/resources/libraries/"
+    "https://dcb.events/resources/libraries/",
+    "https://github.com/J-Tech-Japan/Sekiban/blob/main/docs/dcb_llm/11_storage_providers.md"
   ],
   "contact": [
     {
@@ -70,5 +71,14 @@
       "label": "Releases",
       "url": "https://github.com/J-Tech-Japan/Sekiban/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#"
+  ],
+  "storage": [
+    "Cosmos DB",
+    "PostgreSQL",
+    "DynamoDB"
+  ],
+  "is_store": false
 }

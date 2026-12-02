@@ -43,7 +43,8 @@
   },
   "sources": [
     "https://eventmodeling.org/resources/",
-    "https://yowcon.com/sydney-2023/tags/1182"
+    "https://yowcon.com/sydney-2023/tags/1182",
+    "https://eventmodeling.org/"
   ],
   "contact": [
     {
@@ -56,5 +57,8 @@
       "label": "Newsletter",
       "url": "https://newsletter.nebulit.de/"
     }
-  ]
+  ],
+  "languages": [],
+  "storage": [],
+  "is_store": false
 }

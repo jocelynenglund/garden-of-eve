@@ -21,10 +21,11 @@ PLANT = {  # key: (type, required)
     'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False), 'confidence': (str, False),
     'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
     'people': (list, False), 'contact': (list, False), 'news': (list, False),
+    'languages': (list, False), 'storage': (list, False), 'is_store': (bool, False),
 }
 PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
                   'event_modeling_native': '', 'integrations': '', 'confidence': 'high', 'logo': '', 'docs': {},
-                  'people': [], 'contact': [], 'news': []}
+                  'people': [], 'contact': [], 'news': [], 'languages': [], 'storage': [], 'is_store': False}
 PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
     'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
@@ -33,6 +34,12 @@ PACKET = {
 }
 PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
                    'people': [], 'contact': [], 'news': []}
+
+
+LANGUAGES = ('C#', 'F#', 'Java', 'Kotlin', 'Scala', 'TypeScript', 'JavaScript', 'Python', 'PHP', 'Ruby', 'Go', 'Rust',
+             'Elixir', 'Swift', 'Dart')
+STORAGE = ('PostgreSQL', 'SQL Server', 'MySQL', 'MariaDB', 'SQLite', 'Oracle', 'MongoDB', 'Cosmos DB', 'DynamoDB', 'Cassandra',
+           'Redis', 'Kafka', 'KurrentDB', 'EventSourcingDB', 'Axon Server', 'UmaDB', 'S3', 'File system')
 
 
 def is_link(u): return isinstance(u, str) and re.match(r'^https?://\S+$', u) is not None
@@ -106,6 +113,10 @@ def load_and_check(root):
         if p.get('placement') not in PLACEMENTS:
             out.append(f'{where}: "placement" should be one of {", ".join(PLACEMENTS)} (got {p.get("placement")!r})')
         check_licence(where, p.get('licence'), out)
+        for key, words in (('languages', LANGUAGES), ('storage', STORAGE)):
+            for w in p.get(key) or []:
+                if w not in words:
+                    out.append(f'{where}: {key} "{w}" isn\'t one of the garden\'s words ({", ".join(words)}); use one of those, or add the word to tools/validate.py in the same pull request')
         dcb = p.get('dcb')
         if not isinstance(dcb, dict) or not isinstance(dcb.get('mark'), bool) or not isinstance(dcb.get('text', ''), str):
             out.append(f'{where}: "dcb" should be {{"mark": true/false, "text": "what it supports"}}')

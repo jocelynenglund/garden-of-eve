@@ -39,6 +39,7 @@ for file, p in plants:
         'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at == 'tent', 'fm': p['family'],
         'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'], 'q': p['confidence'],
         'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
+        'ln': p['languages'], 'db': p['storage'], 'ist': p['is_store'],
         'file': file,
     })
 PK = [{

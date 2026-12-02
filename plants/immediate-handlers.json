@@ -47,5 +47,10 @@
       "label": "Releases",
       "url": "https://github.com/ImmediatePlatform/Immediate.Handlers/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#"
+  ],
+  "storage": [],
+  "is_store": false
 }

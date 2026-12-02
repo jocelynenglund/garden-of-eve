@@ -59,5 +59,10 @@
       "role": "maker",
       "url": "https://www.linkedin.com/in/jenglund/"
     }
-  ]
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "storage": [],
+  "is_store": false
 }

@@ -42,7 +42,9 @@
     ]
   },
   "sources": [
-    "https://www.qlerify.com/"
+    "https://www.qlerify.com/",
+    "https://www.qlerify.com/event-modeling-tool",
+    "https://www.qlerify.com/docs"
   ],
   "contact": [
     {
@@ -59,5 +61,8 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/qlerify"
     }
-  ]
+  ],
+  "languages": [],
+  "storage": [],
+  "is_store": false
 }

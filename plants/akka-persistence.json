@@ -43,7 +43,10 @@
   },
   "sources": [
     "https://akka.io/blog/why-we-are-changing-the-license-for-akka",
-    "https://doc.akka.io/docs/akka/current/project/licenses.html"
+    "https://doc.akka.io/docs/akka/current/project/licenses.html",
+    "https://doc.akka.io/libraries/akka-core/current/persistence-plugins.html",
+    "https://doc.akka.io/libraries/akka-persistence-jdbc/current/configuration.html",
+    "https://doc.akka.io/libraries/akka-persistence-r2dbc/current/overview.html"
   ],
   "contact": [
     {
@@ -64,5 +67,18 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/company/akka-io"
     }
-  ]
+  ],
+  "languages": [
+    "Scala",
+    "Java"
+  ],
+  "storage": [
+    "PostgreSQL",
+    "MySQL",
+    "Oracle",
+    "SQL Server",
+    "Cassandra",
+    "DynamoDB"
+  ],
+  "is_store": false
 }

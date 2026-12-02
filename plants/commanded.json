@@ -53,7 +53,8 @@
     ]
   },
   "sources": [
-    "https://github.com/commanded/commanded"
+    "https://github.com/commanded/commanded",
+    "https://commanded.hexdocs.pm/choosing-an-event-store.html"
   ],
   "contact": [
     {
@@ -66,5 +67,12 @@
       "label": "Releases",
       "url": "https://github.com/commanded/commanded/releases"
     }
-  ]
+  ],
+  "languages": [
+    "Elixir"
+  ],
+  "storage": [
+    "PostgreSQL"
+  ],
+  "is_store": false
 }

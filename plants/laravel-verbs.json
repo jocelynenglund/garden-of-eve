@@ -54,7 +54,9 @@
   },
   "sources": [
     "https://packagist.org/packages/hirethunk/verbs",
-    "https://laravel-news.com/event-sourcing-verbs"
+    "https://laravel-news.com/event-sourcing-verbs",
+    "https://verbs.thunk.dev/docs/technical/storage",
+    "https://github.com/hirethunk/verbs"
   ],
   "contact": [
     {
@@ -71,5 +73,10 @@
       "label": "Releases",
       "url": "https://github.com/hirethunk/verbs/releases"
     }
-  ]
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "storage": [],
+  "is_store": false
 }

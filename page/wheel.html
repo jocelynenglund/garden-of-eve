@@ -9,7 +9,7 @@
    COLOUR and TYPE: green, blue and orange beds, as on an event model (read models, commands, events), deep hedge green, apple red for DCB, honey gold for focus.
    Young Serif titles, Figtree text.
    LAYOUT: scene-setting header, the wheel as large as the screen allows beside a slim side panel, then directory and notes. */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--rootc:light-dark(#f1dcb4,#c9a878);--rootdb:light-dark(#cfe0f2,#9fbad6);
  --bg:light-dark(#edf1e4,#0d150f);--bg2:light-dark(#f7f8ee,#132018);--ink:light-dark(#16241a,#e6eee0);--soft:light-dark(#4b5d4d,#a5b8a6);
  --leaf:light-dark(#2c6a38,#86c890);--deep:light-dark(#1b4424,#13321a);--card:light-dark(#fcfdf8,#15211a);--line:light-dark(#d3ddca,#283a2c);--gold:light-dark(#a8741c,#e2b357);
  --b1:light-dark(#cde3b2,#2b4729);--b2:light-dark(#cfe0f2,#1f3448);--b3:light-dark(#ecc6a3,#4c3323);--dot:light-dark(#3a2a1018,#ffffff10);
@@ -154,6 +154,24 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .tnote{font-size:13.5px;color:var(--soft);margin:2px 0 10px}
 .key h4{grid-column:1/-1;font:600 13.5px Figtree;color:var(--ink);margin:8px 0 0}
 .key h4:first-child{margin-top:0}
+#roots .ulede{margin:0 0 14px;color:var(--soft);max-width:72ch}
+.soilwrap{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.soil{display:block;width:100%;height:auto}
+.soil .sky{fill:var(--bg2);pointer-events:none}
+.soil .dirt{fill:url(#dirtg)}
+.soil .rt{fill:none;stroke:var(--rootc);stroke-width:1.4;opacity:.42;transition:opacity .2s,stroke-width .2s}
+.soil .rt.db{stroke:var(--rootdb);stroke-dasharray:2 3}
+.soil.hov .rt{opacity:.08}.soil.hov .rt.on{opacity:1;stroke-width:3;stroke:var(--gold);stroke-dasharray:none}
+.soil .sp circle.ring{fill:#fff;stroke:var(--line);stroke-width:2}
+.soil .sp{cursor:pointer}.soil .sp:focus-visible{outline:none}.soil .sp:focus-visible circle.ring{stroke:var(--gold);stroke-width:4}
+.soil.hov .sp:not(.on){opacity:.35}.soil.hov .stn:not(.on){opacity:.35}
+.soil .stn{cursor:pointer}.soil .stn rect{transition:fill .2s}.soil .stn.pick rect{stroke:var(--gold);stroke-width:3}
+.soil .stn:focus-visible{outline:none}.soil .stn:focus-visible rect{stroke:var(--gold);stroke-width:3}
+.soil text{font-family:Figtree,sans-serif}
+.soil .pn{font-size:12px;fill:var(--ink)}
+.soil .layer{font:600 12px Figtree,sans-serif;fill:#f3ead9;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.stones{display:none}
+@media(max-width:760px){.soilwrap{display:none}.stones{display:grid;gap:12px}.stones h3{margin:4px 0 0;font:600 14px Figtree}}
 .keycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px clamp(20px,4vw,48px);align-items:start}
 #keyp{margin-top:clamp(16px,2.6vw,28px)}
 .wheel .k-tent .lb{font-weight:700}
@@ -250,6 +268,13 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="18" height="18" aria-hidden="true"><use href="#spark"/></svg><span>Has AI features (the card says which)</span>
   <svg width="18" height="18" aria-hidden="true"><use href="#repo"/></svg><span>Event model in repo: the model lives as text files in your own repository</span>
  </div></div></div>
+</div></section>
+
+<section class="band" style="padding-top:8px" id="roots"><div class="wrap">
+<h2>Underground: the languages and databases they grow in</h2>
+<p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in. Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
+<div class="soilwrap"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
+<div class="stones" id="stones"></div>
 </div></section>
 
 <section class="band" style="padding-top:8px" id="packets"><div class="wrap">
@@ -601,17 +626,64 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(pre
 const syncT=()=>{tt.textContent=isDark()?'Day garden':'Night garden'};syncT();
 tb.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';syncT()};
 // filters: dimmed plants leave the tab order and the accessibility tree
-const f={d:false,a:false,r:false,open:false,bed:null};const q=document.getElementById('q');
+const f={d:false,a:false,r:false,open:false,bed:null,ln:null,db:null};const q=document.getElementById('q');
 document.getElementById('bedchips').innerHTML=BEDS.map(b=>`<button class="chip" data-bed="${b.k}" aria-pressed="false"><i style="background:${b.dot}"></i>${b.t}</button>`).join('');
 function filt(){const s=q.value.trim().toLowerCase();let n=0;
  els.forEach(el=>{const p=D[+el.dataset.i];const hay=(p.n+' '+p.e+' '+p.m+' '+p.fm+' '+p.w).toLowerCase();
-  const ok=(!s||hay.includes(s))&&(!f.d||p.d)&&(!f.a||p.a)&&(!f.r||p.r)&&(!f.open||p.k==='open'||p.k==='mixed')&&(!f.bed||p.c.includes(f.bed));el.classList.toggle('dim',!ok);
+  const ok=(!s||hay.includes(s))&&(!f.d||p.d)&&(!f.a||p.a)&&(!f.r||p.r)&&(!f.open||p.k==='open'||p.k==='mixed')&&(!f.bed||p.c.includes(f.bed))&&(!f.ln||p.ln.includes(f.ln))&&(!f.db||p.db.includes(f.db));el.classList.toggle('dim',!ok);
   if(ok){el.removeAttribute('aria-hidden');n++}else el.setAttribute('aria-hidden','true');});
  W.querySelectorAll('.bed').forEach(el=>el.classList.toggle('dim',!!f.bed&&el.dataset.bed!==f.bed));setTab();
- document.getElementById('count').textContent=`${n} of ${els.length} showing`;}
+ document.getElementById('count').textContent=`${n} of ${els.length} showing`+(f.ln||f.db?` · growing in ${[f.ln,f.db].filter(Boolean).join(' and ')}`:'');if(window.soilSync)soilSync();}
 document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{f[c.dataset.f]=!f[c.dataset.f];c.setAttribute('aria-pressed',f[c.dataset.f]);filt()});
 document.querySelectorAll('.chip[data-bed]').forEach(c=>c.onclick=()=>{f.bed=f.bed===c.dataset.bed?null:c.dataset.bed;document.querySelectorAll('.chip[data-bed]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bed===f.bed));filt()});
-q.addEventListener('input',filt);filt();
+q.addEventListener('input',filt);
+// underground: plants → languages → databases
+{const SV=document.getElementById('under'),NS='http://www.w3.org/2000/svg';
+ const P=D.map((p,i)=>({p,i})).filter(o=>!o.p.o&&!o.p.wd&&(o.p.ln.length||o.p.db.length));
+ const cnt=k=>{const m={};P.forEach(o=>o.p[k].forEach(x=>m[x]=(m[x]||0)+1));return m};
+ const centre=m=>{const a=Object.keys(m).sort((x,y)=>m[y]-m[x]||x.localeCompare(y)),r=[];a.forEach((x,j)=>j%2?r.push(x):r.unshift(x));return r};
+ const LN=centre(cnt('ln')),W0=1200,pad=50,xs=(n,j)=>n<2?W0/2:pad+j*(W0-2*pad)/(n-1);
+ const lx={};LN.forEach((l,j)=>lx[l]=xs(LN.length,j));
+ const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:W0/2;
+ P.forEach(o=>o.x0=mean(o.p.ln.map(l=>lx[l])));P.sort((a,b)=>a.x0-b.x0||a.p.n.localeCompare(b.p.n));P.forEach((o,j)=>o.x=xs(P.length,j));
+ const dm=cnt('db'),DB=Object.keys(dm).map(d=>({d,x0:mean(P.filter(o=>o.p.db.includes(d)).map(o=>o.x))})).sort((a,b)=>a.x0-b.x0).map(o=>o.d);
+ const dx={};DB.forEach((d,j)=>dx[d]=xs(DB.length,j));
+ const yP=172,yL=330,yD=520,H=640,soilY=204;
+ const sn=n=>n.replace(/\s*\([^)]*\)/g,'').trim();const plantOf=n=>D.findIndex(p=>p.ist&&(p.n===n||sn(p.n)===n));
+ const sw=t=>Math.max(64,t.length*7.6+26)+(plantOf(t)>=0?22:0);
+ const stag=(L,pos)=>{const gap=L.length>1?Math.abs(pos[L[1]]-pos[L[0]]):999,mw=Math.max(...L.map(sw));return gap<mw+10};
+ const sL=stag(LN,lx),sD=stag(DB,dx);const ly=(l,y,st,L)=>y+(st&&L.indexOf(l)%2?44:0);
+ let h=`<defs><linearGradient id="dirtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:light-dark(#8a6646,#3b2a1c)"/><stop offset=".55" style="stop-color:light-dark(#6e4f35,#2d2016)"/><stop offset="1" style="stop-color:light-dark(#4f5560,#1c1f25)"/></linearGradient></defs>`;
+ h+=`<rect class="sky" width="${W0}" height="${soilY}"/><rect class="dirt" y="${soilY}" width="${W0}" height="${H-soilY}"/>`;
+ h+=`<path d="M0 ${soilY}`+Array.from({length:61},(_,k)=>` Q${k*20+10} ${soilY-7-(k%3)*2} ${k*20+20} ${soilY}`).join('')+`V${soilY+8}H0Z" style="fill:var(--hedge2)"/>`;
+ h+=`<text class="layer" x="18" y="${yL-34}">Languages</text><text class="layer" x="18" y="${yD-34}">Databases</text>`;
+ const curve=(x1,y1,x2,y2)=>`M${x1} ${y1}C${x1} ${(y1+y2)/2+20} ${x2} ${(y1+y2)/2-20} ${x2} ${y2}`;
+ P.forEach(o=>{o.p.ln.forEach(l=>h+=`<path class="rt" data-p="${o.i}" data-s="${esc(l)}" d="${curve(o.x,yP+18,lx[l],ly(l,yL,sL,LN)-16)}"/>`);
+  o.p.db.forEach(d=>h+=`<path class="rt db" data-p="${o.i}" data-s="${esc(d)}" d="${curve(o.x,yP+18,dx[d],ly(d,yD,sD,DB)-16)}"/>`)});
+ const stone=(t,x,y,kind)=>{const w=sw(t),j=plantOf(t);
+  return `<g class="stn" tabindex="0" role="button" aria-pressed="false" data-s="${esc(t)}" data-k="${kind}" transform="translate(${x} ${y})"><title>${esc(t)}: pick to show the plants growing in it</title><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="${kind==='ln'?15:6}" style="fill:${kind==='ln'?'light-dark(#efe6d2,#5a4a36)':'light-dark(#dfe7ef,#34404d)'}" stroke="${kind==='ln'?'#b9a27c':'#8ea3b8'}" stroke-width="1.5"/>${j>=0&&D[j].lg?`<image href="${D[j].lg}" x="${-w/2+6}" y="-9" width="18" height="18"/>`:''}<text text-anchor="middle" x="${j>=0&&D[j].lg?11:0}" y="4.5" font-size="13" font-weight="600" style="fill:var(--ink)">${esc(t)}</text></g>`};
+ LN.forEach(l=>h+=stone(l,lx[l],ly(l,yL,sL,LN),'ln'));DB.forEach(d=>h+=stone(d,dx[d],ly(d,yD,sD,DB),'db'));
+ P.forEach(o=>{const p=o.p;h+=`<g class="sp" tabindex="0" role="button" data-p="${o.i}" transform="translate(${o.x} ${yP})"><title>${esc(p.n)}: ${esc([p.ln.join(', '),p.db.join(', ')].filter(Boolean).join(' · '))}</title><line y1="18" y2="${soilY-yP+4}" style="stroke:var(--hedge1)" stroke-width="2"/><circle class="ring" r="15"/>${p.lg?`<image href="${p.lg}" x="-11" y="-11" width="22" height="22"/>`:''}<text class="pn" transform="translate(4 -22) rotate(-50)">${esc(sn(p.n))}</text></g>`});
+ SV.setAttribute('viewBox',`0 0 ${W0} ${H}`);SV.innerHTML=h;
+ const hov=(sel)=>{SV.classList.toggle('hov',!!sel);SV.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel)return;
+  if(sel.p!=null){SV.querySelectorAll(`[data-p="${sel.p}"]`).forEach(e=>e.classList.add('on'));const p=D[sel.p];[...p.ln,...p.db].forEach(s=>SV.querySelectorAll(`.stn[data-s="${CSS.escape(s)}"]`).forEach(e=>e.classList.add('on')))}
+  else{SV.querySelectorAll(`[data-s="${CSS.escape(sel.s)}"]`).forEach(e=>{e.classList.add('on');if(e.dataset.p)SV.querySelector(`.sp[data-p="${e.dataset.p}"]`).classList.add('on')})}};
+ const picked=()=>f.ln||f.db?{s:f.ln||f.db}:null;
+ SV.addEventListener('pointerover',e=>{const g=e.target.closest('.sp,.stn');hov(g?(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s}):picked())});
+ SV.addEventListener('pointerleave',()=>hov(picked()));
+ SV.addEventListener('focusin',e=>{const g=e.target.closest('.sp,.stn');if(g)hov(g.dataset.p!=null?{p:+g.dataset.p}:{s:g.dataset.s})});
+ SV.addEventListener('focusout',()=>hov(picked()));
+ const pick=(k,s)=>{const o=k==='ln'?'db':'ln';f[k]=f[k]===s?null:s;filt();if(f[k])document.getElementById('wheel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+ const act=e=>{const g=e.target.closest('.sp,.stn');if(!g)return;if(g.dataset.p!=null)open(+g.dataset.p);else pick(g.dataset.k,g.dataset.s)};
+ SV.addEventListener('click',act);SV.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+ // phones: the same stones as chips
+ const chips=(t,k,L)=>`<div><h3>${t}</h3><div class="chips">${L.map(s=>`<button class="chip" data-${k}="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}</div></div>`;
+ const ST=document.getElementById('stones');ST.innerHTML=chips('Languages','ln',[...LN].sort())+chips('Databases','db',[...DB].sort());
+ ST.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.ln!=null?'ln':'db';pick(k,b.dataset[k])});
+ window.soilSync=()=>{SV.querySelectorAll('.stn').forEach(g=>{const on=f[g.dataset.k]===g.dataset.s;g.classList.toggle('pick',on);g.setAttribute('aria-pressed',on)});
+  ST.querySelectorAll('button').forEach(b=>{const k=b.dataset.ln!=null?'ln':'db';b.setAttribute('aria-pressed',f[k]===b.dataset[k])});hov(picked())};
+}
+filt();
 // directory + not planted
 document.getElementById('dir').innerHTML=BEDS.map(b=>{const L=D.filter(p=>!p.wd&&p.c.includes(b.k)).sort((x,y)=>x.n.localeCompare(y.n));return `<div class="dcol" style="--bc:${b.c}"><h3>${b.t}<small>${L.length}</small></h3><ul>${L.map(p=>`<li>${lg(p,32)}<div><a href="${/^https?:\/\//.test(p.u)?esc(p.u):'#'}" target="_blank" rel="noopener">${esc(p.n)}</a>${p.c.length===2&&planted(p)?' <span class="tag">tree</span>':''}${p.c.length===3?' <span class="tag">centre</span>':''}${p.o?' <span class="tag" style="background:var(--soft)">over the wall</span>':''}${p.tn?' <span class="tag" style="background:#3f80a9;color:#fff">tent</span>':''}${p.fm?`<span class="dw">by ${esc(p.fm)}</span>`:''}<span class="dw">${esc(p.w.length>140?p.w.slice(0,137)+'…':p.w)}</span></div></li>`).join('')}</ul></div>`}).join('');
 document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');

@@ -50,5 +50,25 @@
       "url": "https://dcb.events/"
     }
   ],
-  "news": []
+  "news": [],
+  "languages": [
+    "C#",
+    "Elixir",
+    "Go",
+    "Java",
+    "JavaScript",
+    "TypeScript",
+    "Kotlin",
+    "PHP",
+    "Python",
+    "Ruby",
+    "Rust",
+    "Scala"
+  ],
+  "storage": [
+    "PostgreSQL",
+    "SQLite",
+    "File system"
+  ],
+  "is_store": false
 }

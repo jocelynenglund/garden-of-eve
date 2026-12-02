@@ -60,7 +60,8 @@
     "https://eventuous.dev/",
     "https://github.com/Eventuous/eventuous",
     "https://github.com/Eventuous/eventuous-plugin",
-    "https://github.com/Eventuous/eventuous-go"
+    "https://github.com/Eventuous/eventuous-go",
+    "https://eventuous.dev/dotnet/persistence/event-store/"
   ],
   "contact": [
     {
@@ -77,5 +78,16 @@
       "label": "Releases",
       "url": "https://github.com/Eventuous/eventuous/releases"
     }
-  ]
+  ],
+  "languages": [
+    "C#",
+    "Go"
+  ],
+  "storage": [
+    "KurrentDB",
+    "PostgreSQL",
+    "SQL Server",
+    "SQLite"
+  ],
+  "is_store": false
 }
