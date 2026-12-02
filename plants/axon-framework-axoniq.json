@@ -1,0 +1,79 @@
+{
+  "name": "Axon Framework (Axoniq)",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Axon Framework (Apache 2.0, 15 years) for CQRS/ES/messaging on the JVM; since 5.1 (Apr 2026) the commercial Axoniq Framework carries Axon Server connector, distributed buses, DLQ, Postgres extension; Axoniq Platform bundles Framework + Axon Server + Clarity/Insights + agents. Modeling: no event modeling board of its own; the Platform's Developer Agent generates features from specifications; Capture/Clarity (private preview) mines legacy systems for business facts.",
+  "url": "https://www.axoniq.io/",
+  "maintainer": "Axoniq B.V. (Netherlands)",
+  "family": "Axoniq",
+  "ecosystem": "Java/Kotlin (Java 21+ for AF5)",
+  "status": "active: AF 5.0 (late 2025), 5.1 (28 Apr 2026; the commercial Axoniq Framework split off here), latest 5.4.2 (16 Nov 2026)",
+  "licence": {
+    "class": "mixed",
+    "text": "Axon Framework Apache 2.0; Axoniq Framework/Server/Platform commercial",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: Axoniq claims to have originated DCB (Sara Pellegrini's 'Killing the Aggregate'); AF5 + Axon Server 2025.1+"
+  },
+  "ai": "Axoniq Platform Developer Agent generates features from specifications",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "EM-Studio build kit (Axon+Java); Martin Dilger's book uses Axon",
+  "confidence": "high",
+  "logo": "logos/axon-framework-axoniq.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Vertical slices guide",
+        "url": "https://docs.axoniq.io/saga-guide/5.4/vertical-slices/"
+      },
+      {
+        "label": "Project structure",
+        "url": "https://docs.axoniq.io/axon-framework-5-getting-started/5.4/project-structure/"
+      },
+      {
+        "label": "Command handlers",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/commands/command-handlers/"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Event-sourced entities",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/commands/entities/event-sourced-entity/"
+      },
+      {
+        "label": "Event store internals",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/events/event-store-internals/"
+      },
+      {
+        "label": "Event processors",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/events/event-processors/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Event store internals",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/events/event-store-internals/"
+      },
+      {
+        "label": "Event tagging",
+        "url": "https://docs.axoniq.io/axon-framework-reference/5.4/migration/paths/aggregates/event-tagging/"
+      },
+      {
+        "label": "Subscribe student example",
+        "url": "https://docs.axoniq.io/axon-framework-5-getting-started/5.4/implement-command-subscribe-student/"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.axoniq.io/",
+    "https://www.axoniq.io/blog/release-of-axon-framework-5-0",
+    "https://discuss.axoniq.io/t/axon-and-axoniq-framework-release-5-1-0/6684",
+    "https://dcb.events/"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Commanded",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "CQRS/ES framework for Elixir: command dispatch, aggregates, event handlers, process managers; companion EventStore library on Postgres.",
+  "url": "https://github.com/commanded/commanded",
+  "maintainer": "Commanded org (Ben Smith, creator)",
+  "family": "",
+  "ecosystem": "Elixir",
+  "status": "active: v1.4.12 (24 Nov 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "EventStore (Postgres), in-memory",
+  "confidence": "medium",
+  "logo": "logos/commanded.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Commands and routing",
+        "url": "https://commanded.hexdocs.pm/commands.html"
+      },
+      {
+        "label": "Aggregates",
+        "url": "https://commanded.hexdocs.pm/aggregates.html"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Choosing an event store",
+        "url": "https://commanded.hexdocs.pm/choosing-an-event-store.html"
+      },
+      {
+        "label": "Event store adapter",
+        "url": "https://commanded.hexdocs.pm/Commanded.EventStore.html"
+      },
+      {
+        "label": "Read model projections",
+        "url": "https://commanded.hexdocs.pm/read-model-projections.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/commanded/commanded"
+  ]
+}

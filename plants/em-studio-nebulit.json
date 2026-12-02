@@ -1,0 +1,75 @@
+{
+  "name": "EM-Studio (Nebulit)",
+  "beds": [
+    "modeling",
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Nebulit's Event Modeling board (eventmodelers.ai): screens, commands, events and read models on a timeline, cut into slices, with completeness checks and an Agent Cockpit. Build kits have coding agents implement each slice on the stack you pick (Axon, Kurrent, Marten, Node, Python, and Cratis Arc + Chronicle through Cratis's kits), so it reaches all three beds without an event store of its own. Also a Miro app, the Accelerate package and training.",
+  "url": "https://eventmodelers.ai/",
+  "maintainer": "Nebulit GmbH (Germany); Martin Dilger",
+  "family": "Nebulit",
+  "ecosystem": "Web; build kits for Node.js, Axon+Java, Kurrent, Marten+.NET, Python; Cratis maintains build kits for Arc + Chronicle (C#, Java, Kotlin)",
+  "status": "active (2026)",
+  "licence": {
+    "class": "mixed",
+    "text": "Commercial SaaS with free start; build kits public under CC BY-NC 4.0 (non-commercial, not open source)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "not stated"
+  },
+  "ai": "agent kit lets your coding agents read and edit the board; build kits implement slices (no built-in AI)",
+  "event_model_in_repo": "Partly: The board is the source of truth, but its CLI fetches each slice (with its specs) into .slices/ JSON files in your repo for the build agent; changes are made on the board.",
+  "event_modeling_native": true,
+  "integrations": "Miro templates; open export formats; build kits target Axon, Kurrent, Marten, and Cratis Arc + Chronicle (Cratis's own kits)",
+  "confidence": "high",
+  "logo": "logos/em-studio-nebulit.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Drawing the model",
+        "url": "https://eventmodelers.ai/docs/basic-modeling-topics/drawing"
+      },
+      {
+        "label": "Slice view",
+        "url": "https://eventmodelers.ai/docs/basic-modeling-topics/slice-view"
+      },
+      {
+        "label": "Code view and export",
+        "url": "https://eventmodelers.ai/docs/basic-modeling-topics/code-view"
+      }
+    ],
+    "slices": [
+      {
+        "label": "Eventmodelers build kits",
+        "url": "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+      },
+      {
+        "label": "Code generator guide",
+        "url": "https://eventmodelers.ai/docs/code-generator"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Event sourcing FAQ",
+        "url": "https://eventmodelers.ai/docs/eventsourcing-faq"
+      },
+      {
+        "label": "Build kit event store",
+        "url": "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventmodelers.ai/",
+    "https://nebulit.de/",
+    "https://www.pkgstats.com/pkg:@eventmodelers/agent-modeling-kit",
+    "https://sessionize.com/dilger",
+    "https://miro.com/marketplace/eventmodeling/",
+    "https://eventmodeling.org/resources/",
+    "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+  ]
+}

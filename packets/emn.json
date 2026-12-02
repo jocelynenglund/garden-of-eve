@@ -1,0 +1,38 @@
+{
+  "name": "EMN",
+  "short_name": "",
+  "format": "XML",
+  "what": "Event Modeling Notation, an XML format in the spirit of BPMN. emn-kotlin parses it and generates Kotlin for Axon Framework 5 (early).",
+  "maintainer": "Holisticon",
+  "status": "incubating; spec snapshot Sep 2025",
+  "licence": {
+    "class": "open",
+    "text": "Apache-2.0",
+    "unconfirmed": false
+  },
+  "turns_into_code": true,
+  "ai": "",
+  "grows_in": [
+    "Axon Framework (Axoniq)"
+  ],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Spec site (snapshot)",
+      "url": "http://www.holixon.io/emn/snapshot/"
+    },
+    {
+      "label": "Language specification",
+      "url": "http://www.holixon.io/emn/snapshot/reference-guide/language-specification.html"
+    },
+    {
+      "label": "Usage and tools",
+      "url": "http://www.holixon.io/emn/snapshot/introduction/usage-and-tools.html"
+    },
+    {
+      "label": "Axoniq Conference 2025 talk",
+      "url": "https://www.axoniq.io/events/axoniq-conference-2025/videos/axoniq-conference-2025-day-1-emn-specification-from-event-models-to-axon-framework-5-code"
+    }
+  ]
+}

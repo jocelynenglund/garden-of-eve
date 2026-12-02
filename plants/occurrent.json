@@ -1,0 +1,58 @@
+{
+  "name": "Occurrent",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Unintrusive JVM event sourcing library storing CloudEvents; supports both streams and DCB deciders.",
+  "url": "https://occurrent.org/",
+  "maintainer": "Johan Haleby",
+  "family": "",
+  "ecosystem": "Java/Kotlin; MongoDB, in-memory",
+  "status": "active (0.34.0)",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes (DCB decider + Kotlin query DSL)"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Spring, Kafka, RabbitMQ",
+  "confidence": "medium",
+  "logo": "logos/occurrent.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Event store",
+        "url": "https://occurrent.org/docs/layer-0/eventstore/"
+      },
+      {
+        "label": "Write conditions",
+        "url": "https://occurrent.org/docs/layer-0/write-conditions/"
+      },
+      {
+        "label": "Projections",
+        "url": "https://occurrent.org/docs/layer-1/projections/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "DCB event store",
+        "url": "https://occurrent.org/docs/layer-0/dcb-event-store/"
+      },
+      {
+        "label": "DCB with domain events",
+        "url": "https://occurrent.org/docs/layer-1/dcb-with-domain-events/"
+      }
+    ]
+  },
+  "sources": [
+    "https://occurrent.org/",
+    "https://dcb.events/resources/libraries/"
+  ]
+}

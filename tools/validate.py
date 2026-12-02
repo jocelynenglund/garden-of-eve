@@ -1,0 +1,145 @@
+"""Checks the garden's data and explains what to fix, in plain words.
+
+    python3 -I tools/validate.py
+
+page/build.py runs the same checks before it builds, and so does the check on
+every pull request. Files whose name starts with "_" (like plants/_template.json)
+are skipped.
+"""
+import json, os, re, sys
+
+BEDS = ('modeling', 'slices', 'sourcing')
+PLACEMENTS = ('garden', 'over-the-wall', 'not-planted', 'tent')
+LICENCE_CLASSES = ('open', 'free', 'source', 'mixed', 'paid', 'none')
+DOC_PARTS = BEDS + ('dcb',)
+LOGO_TYPES = ('.png', '.jpg', '.jpeg', '.gif', '.webp')
+
+PLANT = {  # key: (type, required)
+    'name': (str, True), 'beds': (list, True), 'placement': (str, True), 'what': (str, True), 'url': (str, True),
+    'maintainer': (str, True), 'family': (str, False), 'ecosystem': (str, False), 'status': (str, True),
+    'licence': (dict, True), 'dcb': (dict, False), 'ai': (str, False), 'event_model_in_repo': (str, False),
+    'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False), 'confidence': (str, False),
+    'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
+}
+PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
+                  'event_modeling_native': '', 'integrations': '', 'confidence': 'high', 'logo': '', 'docs': {}}
+PACKET = {
+    'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
+    'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
+    'grows_in': (list, False), 'by_the_tent': (bool, False), 'in_the_garden': (bool, False), 'docs': (list, True),
+}
+PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False}
+
+
+def is_link(u): return isinstance(u, str) and re.match(r'^https?://\S+$', u) is not None
+
+
+def check_fields(where, obj, spec, defaults, out):
+    if not isinstance(obj, dict):
+        out.append(f'{where}: should hold one JSON object {{...}}'); return None
+    for k in obj:
+        if k not in spec: out.append(f'{where}: unknown field "{k}" (known fields: {", ".join(spec)})')
+    for k, (typ, required) in spec.items():
+        if k not in obj:
+            if required: out.append(f'{where}: "{k}" is missing')
+            continue
+        if not isinstance(obj[k], typ):
+            names = ' or '.join(t.__name__ for t in (typ if isinstance(typ, tuple) else (typ,)))
+            out.append(f'{where}: "{k}" should be {names.replace("str", "text").replace("list", "a list").replace("dict", "an object").replace("bool", "true/false")}')
+    return {**defaults, **obj}
+
+
+def check_licence(where, lic, out):
+    if not isinstance(lic, dict): return
+    if lic.get('class') not in LICENCE_CLASSES:
+        out.append(f'{where}: licence "class" should be one of {", ".join(LICENCE_CLASSES)} (got {lic.get("class")!r})')
+    if not isinstance(lic.get('text'), str) or not lic.get('text'):
+        out.append(f'{where}: licence "text" should say what the licence is, in words')
+    lic.setdefault('unconfirmed', False)
+    if not isinstance(lic['unconfirmed'], bool): out.append(f'{where}: licence "unconfirmed" should be true or false')
+
+
+def load(root, folder, spec, defaults, out):
+    items = []
+    d = os.path.join(root, folder)
+    for f in sorted(os.listdir(d)):
+        if f.startswith('_') or not f.endswith('.json'): continue
+        where = f'{folder}/{f}'
+        if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*\.json$', f):
+            out.append(f'{where}: name the file in lowercase words joined by hyphens, like "my-tool.json"')
+        try:
+            obj = json.load(open(os.path.join(d, f)))
+        except json.JSONDecodeError as e:
+            out.append(f'{where}: not valid JSON ({e.msg} at line {e.lineno}, column {e.colno})'); continue
+        obj = check_fields(where, obj, spec, defaults, out)
+        if obj is not None: items.append((where, obj))
+    return items
+
+
+def load_and_check(root):
+    out = []
+    plants = load(root, 'plants', PLANT, PLANT_DEFAULTS, out)
+    packets = load(root, 'packets', PACKET, PACKET_DEFAULTS, out)
+    try:
+        families = json.load(open(os.path.join(root, 'families.json')))
+    except json.JSONDecodeError as e:
+        out.append(f'families.json: not valid JSON ({e.msg} at line {e.lineno})'); families = []
+    names = {}
+    for where, p in plants:
+        if p.get('name') in names: out.append(f'{where}: "{p["name"]}" is already planted in {names[p["name"]]}')
+        names[p.get('name')] = where
+        beds = p.get('beds') or []
+        if not beds or any(b not in BEDS for b in beds) or len(set(beds)) != len(beds):
+            out.append(f'{where}: "beds" should list one to three of {", ".join(BEDS)} (got {beds})')
+        if p.get('placement') not in PLACEMENTS:
+            out.append(f'{where}: "placement" should be one of {", ".join(PLACEMENTS)} (got {p.get("placement")!r})')
+        check_licence(where, p.get('licence'), out)
+        dcb = p.get('dcb')
+        if not isinstance(dcb, dict) or not isinstance(dcb.get('mark'), bool) or not isinstance(dcb.get('text', ''), str):
+            out.append(f'{where}: "dcb" should be {{"mark": true/false, "text": "what it supports"}}')
+        if not is_link(p.get('url')): out.append(f'{where}: "url" should be the tool\'s own web address (https://...)')
+        src = p.get('sources') or []
+        if not src: out.append(f'{where}: "sources" needs at least one link, from the provider\'s own site, docs or repo')
+        for u in src:
+            if not is_link(u): out.append(f'{where}: source {u!r} is not a web address')
+        lg = p.get('logo')
+        if lg:
+            if not lg.startswith('logos/') or not lg.lower().endswith(LOGO_TYPES):
+                out.append(f'{where}: "logo" should be a file in logos/ ending in {", ".join(LOGO_TYPES)} (got {lg!r})')
+            elif not os.path.exists(os.path.join(root, lg)):
+                out.append(f'{where}: the logo file {lg} isn\'t there')
+        for part, links in (p.get('docs') or {}).items():
+            if part not in DOC_PARTS:
+                out.append(f'{where}: docs part "{part}" should be one of {", ".join(DOC_PARTS)}')
+            for l in links if isinstance(links, list) else []:
+                if not isinstance(l, dict) or not l.get('label') or not str(l.get('url', '')).startswith('https://'):
+                    out.append(f'{where}: each docs link needs a "label" and an https "url"')
+    fam_names = {f.get('name') for f in families}
+    # a plant's "family" is shown as "by ..."; it only grows a grove when families.json lists that company
+    for f in families:
+        for o in f.get('offerings', []):
+            if o.get('planted') and o['planted'] not in names:
+                out.append(f'families.json: {f.get("name")} offering "{o.get("n")}" says it is planted as "{o["planted"]}", but no plant has that name')
+            if any(x not in BEDS for x in o.get('parts', [])):
+                out.append(f'families.json: {f.get("name")} offering "{o.get("n")}" has parts outside {", ".join(BEDS)}')
+    pk_names = set()
+    for where, q in packets:
+        if q.get('name') in pk_names: out.append(f'{where}: there is already a packet named "{q["name"]}"')
+        pk_names.add(q.get('name'))
+        check_licence(where, q.get('licence'), out)
+        for g in q.get('grows_in', []):
+            if g not in names: out.append(f'{where}: grows_in "{g}" should be the exact name of a plant')
+        for l in q.get('docs', []):
+            if not isinstance(l, dict) or not l.get('label') or not is_link(l.get('url')):
+                out.append(f'{where}: each docs link needs a "label" and a "url"')
+    if sum(1 for _, q in packets if q.get('by_the_tent')) > 1: out.append('packets: only one packet can sit by the tent')
+    packets.sort(key=lambda x: (not x[1].get('by_the_tent'), x[0]))
+    return plants, packets, families, out
+
+
+if __name__ == '__main__':
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    plants, packets, families, problems = load_and_check(root)
+    if problems:
+        print(f'{len(problems)} thing(s) to fix:\n'); [print('  -', p) for p in problems]; sys.exit(1)
+    print(f'All good: {len(plants)} plants, {len(packets)} seed packets, {len(families)} families.')

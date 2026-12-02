@@ -1,0 +1,34 @@
+{
+  "name": "event-model.md",
+  "short_name": "model.md",
+  "format": "Markdown",
+  "what": "model.md: slices as lines of 🟦 commands, 🟧 events and 🟩 views, with Given/When/Then, kept next to your code. Event Book reads and writes it.",
+  "maintainer": "The map maker's own format",
+  "status": "v1.1",
+  "licence": {
+    "class": "none",
+    "text": "No licence stated for the format; the Event Book MCP server is MIT",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "Event Book MCP reads and writes it",
+  "grows_in": [
+    "Event Book"
+  ],
+  "by_the_tent": true,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Format description",
+      "url": "https://adventvibes.itsybit.se/event-model.md"
+    },
+    {
+      "label": "Event Book",
+      "url": "https://eventbook.itsybit.se/"
+    },
+    {
+      "label": "Event Book MCP server",
+      "url": "https://github.com/jocelynenglund/event-book-mcp"
+    }
+  ]
+}

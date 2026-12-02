@@ -1,4 +1,4 @@
-<!-- Thanks for tending the garden! -->
+<!-- Thanks for tending the garden! Maintainers: updating your own plant is very welcome. The gardener works on this in their free time, so reviews may take a while. -->
 
 **What changes on the map:**
 

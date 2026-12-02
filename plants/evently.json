@@ -1,0 +1,32 @@
+{
+  "name": "Evently",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "not-planted",
+  "what": "Hosted event ledger (atomic appends, event registry, hypermedia REST API); only a Netlify preview page found.",
+  "url": "https://deploy-preview-49--evently-preview.netlify.app",
+  "maintainer": "unknown",
+  "family": "",
+  "ecosystem": "Cloud/REST",
+  "status": "gone: the preview page found earlier now returns 404",
+  "licence": {
+    "class": "none",
+    "text": "unknown",
+    "unconfirmed": true
+  },
+  "dcb": {
+    "mark": false,
+    "text": "unknown"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "unknown",
+  "confidence": "low",
+  "logo": "",
+  "docs": {},
+  "sources": [
+    "https://deploy-preview-49--evently-preview.netlify.app"
+  ]
+}

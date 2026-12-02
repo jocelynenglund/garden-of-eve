@@ -1,0 +1,36 @@
+{
+  "name": "Event Modeling HCL",
+  "short_name": "EM HCL",
+  "format": "HCL",
+  "what": "Event models in .em.hcl. emhcl validates, formats, diffs and renders them (model, compact, storming, slides, context-map views), and imports and exports Event Modeling JSON.",
+  "maintainer": "The event-modeling-hcl project (independent)",
+  "status": "experimental: spec v0.8.0, CLI v0.18.0",
+  "licence": {
+    "class": "open",
+    "text": "Apache-2.0",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "Plugin teaches Claude, Codex and ChatGPT the method and the language; proposes changes as merge requests",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": true,
+  "docs": [
+    {
+      "label": "GitHub (event-modeling-hcl)",
+      "url": "https://github.com/event-modeling-hcl"
+    },
+    {
+      "label": "CLI repo (emhcl)",
+      "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl"
+    },
+    {
+      "label": "Get started",
+      "url": "https://event-modeling-hcl.github.io/start.html"
+    },
+    {
+      "label": "AI plugin",
+      "url": "https://event-modeling-hcl.github.io/plugin.html"
+    }
+  ]
+}

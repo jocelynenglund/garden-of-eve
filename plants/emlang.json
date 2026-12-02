@@ -1,0 +1,35 @@
+{
+  "name": "Emlang",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "garden",
+  "what": "Event Modeling in YAML, with its own toolchain: you write slices, steps and Given/When/Then tests as text, the emlang CLI lints, formats and parses them and draws an HTML diagram, and a browser editor does the same live. It doesn't generate code or run the tests. An independent project; its notation is also on the seed-packet shelf.",
+  "url": "https://emlang-project.github.io/",
+  "maintainer": "The Emlang Project (independent)",
+  "family": "",
+  "ecosystem": "CLI in Go (go install or prebuilt binaries); browser editor and playground",
+  "status": "active: toolchain v1.6.0 (1 Dec 2026), spec 1.2",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "Yes: Models are YAML files in your repo (slices, steps, Given/When/Then); the emlang CLI lints, formats and draws them.",
+  "event_modeling_native": true,
+  "integrations": "Text files in your repo; HTML diagrams",
+  "confidence": "high",
+  "logo": "logos/emlang.png",
+  "docs": {},
+  "sources": [
+    "https://emlang-project.github.io/",
+    "https://emlang-project.github.io/cli.html",
+    "https://emlang-project.github.io/repl.html",
+    "https://github.com/emlang-project/emlang"
+  ]
+}

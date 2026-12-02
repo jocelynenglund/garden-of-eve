@@ -1,0 +1,43 @@
+{
+  "name": "NServiceBus",
+  "beds": [
+    "slices"
+  ],
+  "placement": "over-the-wall",
+  "what": "Commercial messaging framework (handlers, sagas); slice-friendly but a service bus, not a slice framework. Judged peripheral.",
+  "url": "https://particular.net/nservicebus",
+  "maintainer": "Particular Software",
+  "family": "",
+  "ecosystem": ".NET",
+  "status": "active (not re-verified)",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "many transports",
+  "confidence": "low",
+  "logo": "logos/nservicebus.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Message handlers",
+        "url": "https://docs.particular.net/nservicebus/handlers/"
+      },
+      {
+        "label": "Messages, events and commands",
+        "url": "https://docs.particular.net/nservicebus/messaging/messages-events-commands"
+      }
+    ]
+  },
+  "sources": [
+    "https://particular.net/nservicebus"
+  ]
+}

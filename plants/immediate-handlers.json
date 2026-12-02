@@ -1,0 +1,39 @@
+{
+  "name": "Immediate.Handlers",
+  "beds": [
+    "slices"
+  ],
+  "placement": "garden",
+  "what": "Source-generated mediator for .NET (compile-time pipelines); popular MIT alternative to MediatR for slice handlers.",
+  "url": "https://github.com/ImmediatePlatform/Immediate.Handlers",
+  "maintainer": "ImmediatePlatform org",
+  "family": "",
+  "ecosystem": ".NET",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Immediate.Apis",
+  "confidence": "high",
+  "logo": "logos/immediate-handlers.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Immediate.Handlers README",
+        "url": "https://github.com/ImmediatePlatform/Immediate.Handlers"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/ImmediatePlatform/Immediate.Handlers"
+  ]
+}

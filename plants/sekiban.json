@@ -1,0 +1,58 @@
+{
+  "name": "Sekiban",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Event sourcing + CQRS framework on Orleans; Sekiban.Dcb (tag-based) is the recommended model for new projects.",
+  "url": "https://github.com/J-Tech-Japan/Sekiban",
+  "maintainer": "J-Tech Japan",
+  "family": "",
+  "ecosystem": ".NET; Cosmos DB, PostgreSQL, DynamoDB",
+  "status": "active (Pure/Core in maintenance mode)",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0 (LICENSE file)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes (Sekiban.Dcb)"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Orleans",
+  "confidence": "high",
+  "logo": "logos/sekiban.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Storage providers",
+        "url": "https://github.com/J-Tech-Japan/Sekiban/blob/main/docs/dcb_llm/11_storage_providers.md"
+      },
+      {
+        "label": "Multi-projectors",
+        "url": "https://github.com/J-Tech-Japan/Sekiban/blob/main/docs/dcb_llm/04_multiple_aggregate_projector.md"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "DCB core concepts",
+        "url": "https://github.com/J-Tech-Japan/Sekiban/blob/main/docs/dcb_llm/01_core_concepts.md"
+      },
+      {
+        "label": "Commands, events and tags",
+        "url": "https://github.com/J-Tech-Japan/Sekiban/blob/main/docs/dcb_llm/03_aggregate_command_events.md"
+      },
+      {
+        "label": "Sekiban README",
+        "url": "https://github.com/J-Tech-Japan/Sekiban"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/J-Tech-Japan/Sekiban",
+    "https://dcb.events/resources/libraries/"
+  ]
+}

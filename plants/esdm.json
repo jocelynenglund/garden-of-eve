@@ -1,0 +1,50 @@
+{
+  "name": "ESDM (Event-Sourced Domain Modeling)",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "over-the-wall",
+  "what": "YAML language + CLI (linter, viewer) describing bounded contexts, aggregates, events, commands, read models next to the code; explicitly not a code generator.",
+  "url": "https://heise.de/-11283335",
+  "maintainer": "the native web GmbH (Golo Roden)",
+  "family": "the native web",
+  "ecosystem": "Language-neutral CLI",
+  "status": "active: v0.15.0 (17 Sep 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "Yes: Models are YAML files next to your code, checked by a linter and reviewed in pull requests; an extension adds Given/When/Then scenarios.",
+  "event_modeling_native": false,
+  "integrations": "EventSourcingDB family",
+  "confidence": "medium",
+  "logo": "logos/esdm.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "What is ESDM",
+        "url": "https://www.esdm.io/introduction/what-is-esdm/"
+      },
+      {
+        "label": "Your first model",
+        "url": "https://www.esdm.io/getting-started/your-first-model/"
+      },
+      {
+        "label": "Given-When-Then extension",
+        "url": "https://www.esdm.io/extensions/given-when-then/introduction/"
+      }
+    ]
+  },
+  "sources": [
+    "https://heise.de/-11283335",
+    "https://www.eventfoundation.io/products/eventsourcingdb",
+    "https://github.com/thenativeweb/esdm",
+    "https://www.esdm.io/"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "evml",
+  "short_name": "",
+  "format": "Own DSL",
+  "what": "The grammar behind Mermaid's eventmodeling diagram, with a CLI (SVG, draw.io), a VS Code extension and an Obsidian plugin.",
+  "maintainer": "Ladislav Gazo",
+  "status": "v1.0.0 (Jul 2026)",
+  "licence": {
+    "class": "open",
+    "text": "Apache-2.0",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Repo / README",
+      "url": "https://github.com/lgazo/event-modeling-tools"
+    }
+  ]
+}

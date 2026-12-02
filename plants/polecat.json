@@ -1,0 +1,55 @@
+{
+  "name": "Polecat",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Marten's sibling for SQL Server: document storage + event sourcing in the Critter Stack. Part of the Critter Stack (JasperFx): paid AI Skills import an eventmodelers.ai board export into specs and scaffold slices; CritterWatch (paid, read-only mode free) monitors and draws the running system as an event model, with MCP tools and LLM alert triage.",
+  "url": "https://jasperfx-polecat.pages.dev/",
+  "maintainer": "JasperFx Software",
+  "family": "JasperFx (Critter Stack)",
+  "ecosystem": ".NET / SQL Server",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes (tags, tag queries, DcbConcurrencyException)"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Wolverine",
+  "confidence": "medium",
+  "logo": "logos/polecat.jpg",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Appending events",
+        "url": "https://jasperfx-polecat.pages.dev/events/appending.html"
+      },
+      {
+        "label": "Projections overview",
+        "url": "https://jasperfx-polecat.pages.dev/events/projections/"
+      },
+      {
+        "label": "Polecat as event store",
+        "url": "https://jasperfx-polecat.pages.dev/events/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Dynamic consistency boundary",
+        "url": "https://jasperfx-polecat.pages.dev/events/dcb.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://jasperfx-polecat.pages.dev/events/dcb",
+    "https://jasperfx.net/",
+    "https://jasperfx-ai-skills.pages.dev/skills/critterstack-sdd-event-model-import"
+  ]
+}

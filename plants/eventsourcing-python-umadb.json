@@ -1,0 +1,63 @@
+{
+  "name": "eventsourcing (Python) + UmaDB",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "The Python eventsourcing library (with DCB support) and UmaDB, a Rust DCB-native event store over gRPC with Python bindings.",
+  "url": "https://umadb.io/",
+  "maintainer": "John Bywater",
+  "family": "John Bywater",
+  "ecosystem": "Python; Rust",
+  "status": "active",
+  "licence": {
+    "class": "open",
+    "text": "BSD-3-Clause (eventsourcing); Apache 2.0 (UmaDB)",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes (UmaDB is DCB-native; library has dcb module)"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "eventsourcing-umadb",
+  "confidence": "high",
+  "logo": "logos/eventsourcing-python-umadb.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Persistence",
+        "url": "https://eventsourcing.readthedocs.io/en/stable/topics/persistence.html"
+      },
+      {
+        "label": "Applications",
+        "url": "https://eventsourcing.readthedocs.io/en/stable/topics/application.html"
+      },
+      {
+        "label": "Projections",
+        "url": "https://eventsourcing.readthedocs.io/en/stable/topics/projection.html"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Dynamic consistency boundaries",
+        "url": "https://eventsourcing.readthedocs.io/en/stable/topics/dcb.html"
+      },
+      {
+        "label": "UmaDB core concepts",
+        "url": "https://umadb.io/core-concepts.html"
+      },
+      {
+        "label": "UmaDB Python client",
+        "url": "https://umadb.io/clients/python.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventsourcing.readthedocs.io/en/stable/topics/dcb.html",
+    "https://github.com/umadb-io/umadb",
+    "https://dcb.events/resources/libraries/"
+  ]
+}

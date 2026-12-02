@@ -204,7 +204,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 <header class="band" style="padding-bottom:0"><div class="wrap">
 <div class="top"><h1>The Garden of EVE</h1><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
 <p class="sub">The landscape of the <span class="hl b1"><b>E</b>vent modeling</span>&nbsp;· <span class="hl b2"><b>V</b>ertical slices</span>&nbsp;· <span class="hl b3"><b>E</b>vent sourcing</span> stack, as a garden seen from above.</p>
-<p class="lede">Every provider is a plant with its sources; the key beside the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a></p>
+<p class="lede">Every provider is a plant with its sources; the key beside the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
 <main>
 <section class="band" style="padding-top:6px"><div class="wrap stage">
@@ -284,9 +284,9 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 <ul class="wild" id="wild"></ul>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a></div></footer>
+<footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a> The gardener tends this in their free time, so updates may be slow.</div></footer>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix"><a id="dfix" target="_blank" rel="noopener">Something wrong or missing here? Suggest a fix ↗</a></p></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="appleg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ef5a4a"/><stop offset="1" stop-color="#a8231d"/></radialGradient>
@@ -501,7 +501,7 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?
  const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'?.5:0);
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
  svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
-// seed packets drawn in the garden: the map maker's format by the tent, independent notations (packets.json "wheel") on free soil in the modeling bed
+// seed packets drawn in the garden: the map maker's format by the tent, independent notations (packets/*.json "in_the_garden") on free soil in the modeling bed
 {const pkt=(p,x,y,rot)=>`<g class="wpk" data-pk="${PK.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g class="pg" transform="rotate(${rot})"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">${esc(p.wn||p.n)}</text></g>`;
  const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp)svg+=pkt(tp,t.x+94,t.y-4,8);
  const b=BEDS[0],taken=items.map(o=>[o.x,o.y+14]),pw=PK.filter(p=>p.wheel);
@@ -542,9 +542,9 @@ const famTree=p=>{const f=famOf(p);if(!f)return '';
 document.getElementById('dfam').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});
 // dialog: two sentences up top, the full text under Notes
 const dlg=document.getElementById('dlg');
-const fixLink=n=>{document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
+const fixLink=(n,file)=>{document.getElementById('dedit').href='https://github.com/jocelynenglund/garden-of-eve/edit/main/'+file;document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
-function open(i){const p=D[i];vine(i);fixLink(p.n);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
+function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
  document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=lg(p,52);
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
  const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
@@ -572,7 +572,7 @@ W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setT
 // seed packets in the garden: the same preview and card as a plant
 const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="true"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
 const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l">${icon('spark')}AI</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
-function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)');document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
+function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
  document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=`<span class="nl" style="--rc:${RING[p.lc]||RING.none};width:52px;height:52px">${pkIcon}</span>`;
  const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');

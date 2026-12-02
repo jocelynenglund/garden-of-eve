@@ -1,0 +1,35 @@
+{
+  "name": "prooph event-store",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "PHP event store (v7 on PDO: MySQL/Postgres).",
+  "url": "https://github.com/prooph/event-store",
+  "maintainer": "prooph",
+  "family": "",
+  "ecosystem": "PHP",
+  "status": "maintenance: 7.12.3 (21 Apr 2025) latest, not archived; prooph event-sourcing lib deprecated since 2019",
+  "licence": {
+    "class": "open",
+    "text": "BSD-3-Clause",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "no"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "prooph board (same people, separate product)",
+  "confidence": "medium",
+  "logo": "logos/prooph-event-store.png",
+  "docs": {
+    "sourcing": []
+  },
+  "sources": [
+    "https://github.com/prooph/event-store",
+    "https://github.com/prooph/event-sourcing/blob/master/README.md"
+  ]
+}

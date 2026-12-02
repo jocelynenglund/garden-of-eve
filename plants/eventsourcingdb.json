@@ -1,0 +1,58 @@
+{
+  "name": "EventSourcingDB",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Purpose-built event store with EventQL, event schemas, SDKs in 8 languages; MCP server and Claude Code plugin.",
+  "url": "https://www.eventfoundation.io/products/eventsourcingdb",
+  "maintainer": "the native web GmbH (Golo Roden), via 'event foundation' initiative",
+  "family": "the native web",
+  "ecosystem": "Server; SDKs .NET, Elixir, Go, Java, JS, PHP, Python, Rust",
+  "status": "active",
+  "licence": {
+    "class": "paid",
+    "text": "Proprietary; free up to 25,000 events; EUR 2,500/instance/year commercial",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: listed as DCB compliant event store on dcb.events"
+  },
+  "ai": "MCP server, natural-language queries, Claude Code plugin",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "ESDM, ArchitectureKit (Go/Rust)",
+  "confidence": "high",
+  "logo": "logos/eventsourcingdb.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Writing events",
+        "url": "https://www.eventfoundation.io/docs/eventsourcingdb/api/write-events"
+      },
+      {
+        "label": "Subjects",
+        "url": "https://www.eventfoundation.io/docs/eventsourcingdb/subjects"
+      },
+      {
+        "label": "Preconditions",
+        "url": "https://www.eventfoundation.io/docs/eventsourcingdb/preconditions"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Dynamic consistency boundaries",
+        "url": "https://www.eventfoundation.io/concepts/dynamic-consistency-boundaries"
+      },
+      {
+        "label": "Preconditions (EventQL)",
+        "url": "https://www.eventfoundation.io/docs/eventsourcingdb/preconditions"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.eventfoundation.io/products/eventsourcingdb",
+    "https://dcb.events/resources/libraries/"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Ambar",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "not-planted",
+  "what": "Was an event-streaming/outbox service for event-sourced projections; ambar.cloud now presents AI-assisted custom software development (only 'Streaming docs/portal' links remain).",
+  "url": "https://ambar.cloud/",
+  "maintainer": "Ambar",
+  "family": "",
+  "ecosystem": "Cloud",
+  "status": "pivoted (2026); streaming product status unclear",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "n/a",
+  "confidence": "low",
+  "logo": "logos/ambar.png",
+  "docs": {},
+  "sources": [
+    "https://ambar.cloud/"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "EvidentSource (formerly Evident Design)",
+  "beds": [
+    "modeling",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Evident Systems' bi-temporal event-sourcing platform, with EvidentSource Designer, a free browser Event Modeling workspace: draw commands, events and state views, then generate a Rust project with the decide and evolve functions. The platform deploys to your own AWS account through AWS Marketplace; a hosted sandbox is free. Successor to oNote.",
+  "url": "https://evidentsource.com/",
+  "maintainer": "Evident Systems LLC",
+  "family": "",
+  "ecosystem": "Web (Designer); AWS Marketplace deployment; Rust (generated decide/evolve)",
+  "status": "active (2026)",
+  "licence": {
+    "class": "paid",
+    "text": "Commercial: AWS Marketplace with metered usage; Designer and a hosted sandbox are free; no public licence for the platform",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: append conditions over selectors (stream, subject, event type), per its docs"
+  },
+  "ai": "MCP server; positions itself as the API platform for AI agents",
+  "event_model_in_repo": "",
+  "event_modeling_native": "yes: EvidentSource Designer",
+  "integrations": "not found",
+  "confidence": "medium",
+  "logo": "logos/evidentsource.png",
+  "docs": {},
+  "sources": [
+    "https://evidentsource.com/",
+    "https://docs.evidentsource.com/introduction/",
+    "https://docs.evidentsource.com/getting-started/design-your-first-system/",
+    "https://docs.evidentsource.com/deploy/aws-marketplace/",
+    "https://docs.evidentsource.com/reference/mcp/",
+    "https://docs.evidentsource.com/concepts/dcb/"
+  ]
+}

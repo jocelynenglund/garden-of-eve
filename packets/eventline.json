@@ -1,0 +1,28 @@
+{
+  "name": "eventline",
+  "short_name": "",
+  "format": "Own DSL",
+  "what": "An Event Modeling language with DCB in it. Its CLI checks models and draws boards as SVG.",
+  "maintainer": "bytesbybrandon",
+  "status": "new; last change Nov 2026",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "Site and demos",
+      "url": "https://bytesbybrandon.github.io/eventline/"
+    },
+    {
+      "label": "Repo",
+      "url": "https://github.com/bytesbybrandon/eventline"
+    }
+  ]
+}

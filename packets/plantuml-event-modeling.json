@@ -1,0 +1,32 @@
+{
+  "name": "PlantUML Event Modeling",
+  "short_name": "",
+  "format": "PlantUML",
+  "what": "Macro libraries that draw event models with any PlantUML renderer.",
+  "maintainer": "chilit-nl, milehimikey, falkoschumann",
+  "status": "chilit-nl 2024 (most used); milehimikey v1.0.0 (Apr 2026)",
+  "licence": {
+    "class": "mixed",
+    "text": "milehimikey MIT; the others state none",
+    "unconfirmed": false
+  },
+  "turns_into_code": false,
+  "ai": "",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {
+      "label": "chilit-nl library",
+      "url": "https://github.com/chilit-nl/plantuml-event-modeling"
+    },
+    {
+      "label": "milehimikey event-model-plantuml",
+      "url": "https://github.com/milehimikey/event-model-plantuml"
+    },
+    {
+      "label": "falkoschumann Event-Modeling-PlantUML",
+      "url": "https://github.com/falkoschumann/Event-Modeling-PlantUML"
+    }
+  ]
+}

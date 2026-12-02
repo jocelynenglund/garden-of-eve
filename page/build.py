@@ -1,32 +1,58 @@
-import json, base64, os, subprocess
-# Reads the hand-set fields written by ../fixes.py; no keyword rules here.
-d = json.load(open('../providers-fixed.json'))
-def logo(key):
-    f = f'../logos/{key}.img'
-    if not key or not os.path.exists(f): return ''
-    m = subprocess.run(['file', '-b', '--mime-type', f], capture_output=True, text=True).stdout.strip()
-    if m not in ('image/png', 'image/jpeg', 'image/gif', 'image/webp'): return ''
-    return f'data:{m};base64,' + base64.b64encode(open(f, 'rb').read()).decode()
-out = []
-for p in d:
-    af = str(p.get('ai_feature') or '')
-    out.append({
-      'n': p['name'], 'c': p['columns'], 'w': p.get('what', ''), 'e': p.get('ecosystem', ''),
-      'l': p.get('licence', ''), 'k': p.get('lc', 'paid'), 'lu': bool(p.get('lu')), 'm': p.get('maintainer', ''), 's': p.get('status', ''),
-      'dcb': str(p.get('dcb', '')), 'd': bool(p.get('dcb_flag')), 'af': af, 'a': bool(af),
-      'rp': p.get('repo_model', ''), 'r': bool(p.get('repo_model')),
-      'em': str(p.get('event_modeling_native', '')), 'i': p.get('integrations', ''),
-      'o': bool(p.get('out')), 'wd': bool(p.get('wild')), 'tn': bool(p.get('tent')), 'fm': p.get('family', '') or '',
-      'lg': logo(str(p.get('logo', ''))), 'u': p.get('url', ''), 'src': p.get('sources', []), 'dx': p.get('docs', {}), 'q': p.get('confidence', 'high'),
+"""Builds page/index.html from the garden's data.
+
+Reads one file per plant (plants/*.json), one per seed packet (packets/*.json)
+and the company groves (families.json), checks them with tools/validate.py,
+and injects them into page/wheel.html. Run from anywhere:
+
+    python3 -I page/build.py
+"""
+import base64, json, mimetypes, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import validate  # noqa: E402
+
+plants, packets, families, problems = validate.load_and_check(ROOT)
+if problems:
+    print('The garden has problems to fix first:\n')
+    for p in problems: print('  -', p)
+    sys.exit(1)
+
+
+def logo(path):
+    if not path: return ''
+    mime = mimetypes.guess_type(path)[0]
+    return f'data:{mime};base64,' + base64.b64encode(open(os.path.join(ROOT, path), 'rb').read()).decode()
+
+
+# the page's short keys (page/wheel.html reads these)
+D = []
+for file, p in plants:
+    at = p['placement']
+    D.append({
+        'n': p['name'], 'c': p['beds'], 'w': p['what'], 'e': p['ecosystem'],
+        'l': p['licence']['text'], 'k': p['licence']['class'], 'lu': p['licence']['unconfirmed'],
+        'm': p['maintainer'], 's': p['status'],
+        'dcb': p['dcb']['text'], 'd': p['dcb']['mark'], 'af': p['ai'], 'a': bool(p['ai']),
+        'rp': p['event_model_in_repo'], 'r': bool(p['event_model_in_repo']),
+        'em': str(p['event_modeling_native']), 'i': p['integrations'],
+        'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at == 'tent', 'fm': p['family'],
+        'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'], 'q': p['confidence'],
+        'file': file,
     })
-data = json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
-fam = json.load(open('../families.json'))
-names = {p['name'] for p in d}
-for f in fam:
-    for o in f['offerings']:
-        if o.get('planted') and o['planted'] not in names: print('WARN planted name not found:', o['planted'])
-famdata = json.dumps(fam, ensure_ascii=False).replace('</', '<\\/')
-html = open('wheel.html').read().replace('/*DATA*/[]', data).replace('/*FAM*/[]', famdata).replace('/*PACK*/[]', json.dumps(json.load(open('../packets.json')), ensure_ascii=False).replace('</', '<\\/'))
-open('index.html', 'w').write(html)
-print(len(out), 'entries;', sum(1 for o in out if len(o['c']) == 2 and not (o['o'] or o['wd'] or o['tn'])), 'trees;',
-      sum(o['o'] for o in out), 'over the wall;', sum(o['wd'] for o in out), 'not planted;', sum(1 for o in out if not o['lg']), 'without logo')
+PK = [{
+    'n': q['name'], 'wn': q['short_name'], 'f': q['format'], 'w': q['what'], 'm': q['maintainer'], 'st': q['status'],
+    'lc': q['licence']['class'], 'lic': q['licence']['text'], 'lu': q['licence']['unconfirmed'],
+    'code': q['turns_into_code'], 'ai': q['ai'], 'g': q['grows_in'], 'tent': q['by_the_tent'], 'wheel': q['in_the_garden'],
+    'docs': q['docs'], 'file': file,
+} for file, q in packets]
+
+js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
+html = open(os.path.join(ROOT, 'page', 'wheel.html')).read()
+html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK))
+open(os.path.join(ROOT, 'page', 'index.html'), 'w').write(html)
+
+planted = [p for p in D if not (p['o'] or p['wd'] or p['tn'])]
+print(f"{len(D)} plants: {sum(len(p['c']) == 2 for p in planted)} trees, {sum(len(p['c']) == 3 for p in planted)} in the centre, "
+      f"{sum(p['o'] for p in D)} over the wall, {sum(p['wd'] for p in D)} not planted; {len(PK)} seed packets; "
+      f"{sum(1 for p in D if not p['lg'])} without a logo")

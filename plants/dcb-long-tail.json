@@ -1,0 +1,43 @@
+{
+  "name": "Other DCB-native stores/libs (long tail)",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "dcb.events lists: TamarackDB (Go), Tephra (Rust), Opossum (C#), Fact (Elixir), factos (Gleam), collie/fairway/go-crablet (Go), sliceworkz eventstore (Java), @dcb-es/event-store (Kraken Tech), boundless (TS), FactStore (Kotlin), wwwision/dcb-eventstore, gember, backslash (PHP), kroniko (Ruby), Disintegrate, Happenstance, skilj (Rust), dcb-store-scala.",
+  "url": "https://dcb.events/resources/libraries/",
+  "maintainer": "various",
+  "family": "",
+  "ecosystem": "many",
+  "status": "mostly young (2024-2026)",
+  "licence": {
+    "class": "open",
+    "text": "mostly open source",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "n/a",
+  "confidence": "high (as listed)",
+  "logo": "logos/dcb-long-tail.png",
+  "docs": {
+    "dcb": [
+      {
+        "label": "DCB specification",
+        "url": "https://dcb.events/specification/"
+      },
+      {
+        "label": "Libraries and tools",
+        "url": "https://dcb.events/resources/libraries/"
+      }
+    ]
+  },
+  "sources": [
+    "https://dcb.events/resources/libraries/"
+  ]
+}

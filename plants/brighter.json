@@ -1,0 +1,47 @@
+{
+  "name": "Brighter",
+  "beds": [
+    "slices"
+  ],
+  "placement": "garden",
+  "what": "Command dispatcher/processor and task queue with handler pipelines, outbox/inbox and transports.",
+  "url": "https://github.com/BrighterCommand/Brighter",
+  "maintainer": "Brighter / Paramore community (Ian Cooper)",
+  "family": "",
+  "ecosystem": ".NET",
+  "status": "active (v10.x)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "RabbitMQ, Azure Service Bus, SQL outbox",
+  "confidence": "medium",
+  "logo": "logos/brighter.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Implementing a request handler",
+        "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/commands-handlers-and-pipelines/implementingahandler"
+      },
+      {
+        "label": "Implementing a query handler",
+        "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/darker/implementaqueryhandler"
+      },
+      {
+        "label": "Command dispatcher and processor",
+        "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/understanding-brighter/commandscommanddispatcherandprocessor"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.nuget.org/packages/Paramore.Brighter"
+  ]
+}

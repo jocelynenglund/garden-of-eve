@@ -1,0 +1,48 @@
+{
+  "name": "Context Mapper",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "over-the-wall",
+  "what": "DSL (CML) for strategic DDD: context maps, bounded contexts, service decomposition; generators for diagrams, MDSL, BPMN sketches, Freemarker code.",
+  "url": "https://contextmapper.org/",
+  "maintainer": "Context Mapper project (Stefan Kapferer, Olaf Zimmermann)",
+  "family": "",
+  "ecosystem": "Java/Eclipse/VS Code",
+  "status": "slow releases: v6.12.0 (Aug 2024) is still the latest; commits continue (Nov 2026)",
+  "licence": {
+    "class": "open",
+    "text": "Apache 2.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "Partly: Models are .cml text files in your repo (bounded contexts, aggregates, domain events, commands, flows); it is strategic DDD, with no slices or Given/When/Then.",
+  "event_modeling_native": false,
+  "integrations": "PlantUML, MDSL, JHipster",
+  "confidence": "medium",
+  "logo": "logos/context-mapper.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "Context maps",
+        "url": "https://contextmapper.org/docs/context-map/"
+      },
+      {
+        "label": "CML language reference",
+        "url": "https://contextmapper.org/docs/language-reference/"
+      },
+      {
+        "label": "Event sourcing and CQRS modeling",
+        "url": "https://contextmapper.org/docs/event-sourcing-and-cqrs-modeling/"
+      }
+    ]
+  },
+  "sources": [
+    "https://contextmapper.org/",
+    "https://contextmapper.org/docs/language-reference/"
+  ]
+}

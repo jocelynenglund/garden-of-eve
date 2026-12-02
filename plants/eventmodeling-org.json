@@ -1,0 +1,48 @@
+{
+  "name": "Event Modeling (eventmodeling.org) + Miro template",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "garden",
+  "what": "The method's home: Adam Dymitruk's Event Modeling, a Miro board template, implementation gist, Discord, podcast; Adaptech Group runs workshops. No own software tool found.",
+  "url": "https://eventmodeling.org/",
+  "maintainer": "Adam Dymitruk (Adaptech Group, creator of Event Modeling)",
+  "family": "",
+  "ecosystem": "Method / Miro",
+  "status": "active",
+  "licence": {
+    "class": "free",
+    "text": "free resources",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": true,
+  "integrations": "Miro, Nebulit, oNote listed",
+  "confidence": "high",
+  "logo": "logos/eventmodeling-org.png",
+  "docs": {
+    "modeling": [
+      {
+        "label": "What is Event Modeling",
+        "url": "https://eventmodeling.org/posts/what-is-event-modeling/"
+      },
+      {
+        "label": "Event Modeling cheat sheet",
+        "url": "https://eventmodeling.org/posts/event-modeling-cheatsheet/"
+      },
+      {
+        "label": "Event Modeling Miro app",
+        "url": "https://miro.com/marketplace/eventmodeling/"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventmodeling.org/resources/",
+    "https://yowcon.com/sydney-2023/tags/1182"
+  ]
+}
