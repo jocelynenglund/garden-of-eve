@@ -5,7 +5,7 @@
     "slices",
     "sourcing"
   ],
-  "placement": "sleeping-bag",
+  "placement": "hammock",
   "what": "A GitHub template for vibe coding responsibly: plan your app with your AI in an Event Book you can comment on, tick each slice Refined, then the AI builds it slice by slice, tests first, while you watch each Given/When/Then turn green. The app is plain JavaScript and keeps its events in the browser. The map maker's own, camping by the tent.",
   "url": "https://jocelynenglund.github.io/itsybit-eve-template/",
   "maintainer": "The maker of this map",

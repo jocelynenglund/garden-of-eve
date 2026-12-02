@@ -9,7 +9,7 @@ are skipped.
 import json, os, re, sys
 
 BEDS = ('modeling', 'slices', 'sourcing')
-PLACEMENTS = ('garden', 'over-the-wall', 'not-planted', 'tent', 'sleeping-bag')
+PLACEMENTS = ('garden', 'over-the-wall', 'not-planted', 'tent', 'hammock')
 LICENCE_CLASSES = ('open', 'free', 'source', 'mixed', 'paid', 'none')
 DOC_PARTS = BEDS + ('dcb',)
 LOGO_TYPES = ('.png', '.jpg', '.jpeg', '.gif', '.webp')
@@ -167,7 +167,7 @@ def load_and_check(root):
         for l in q.get('docs', []):
             if not isinstance(l, dict) or not l.get('label') or not is_link(l.get('url')):
                 out.append(f'{where}: each docs link needs a "label" and a "url"')
-    for pl in ('tent', 'sleeping-bag'):
+    for pl in ('tent', 'hammock'):
         if sum(1 for _, p in plants if p.get('placement') == pl) > 1: out.append(f'plants: only one plant can have placement "{pl}"')
     if sum(1 for _, q in packets if q.get('by_the_tent')) > 1: out.append('packets: only one packet can sit by the tent')
     packets.sort(key=lambda x: (not x[1].get('by_the_tent'), x[0]))

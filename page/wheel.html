@@ -265,7 +265,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="#4d9a56"/><circle cx="-4" cy="-4" r="3" fill="#fdf3f5"/><circle cx="5" cy="3" r="3" fill="#fdf3f5"/><circle cx="-4" cy="-4" r="1.2" fill="#f2c94c"/><circle cx="5" cy="3" r="1.2" fill="#f2c94c"/></svg><span>Centre: a modeling tool of its own that also builds slices and event-sourced code</span>
   <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
-  <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent and sleeping bag: the gardener's own projects, camping outside</span>
+  <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent and hammock: the gardener's own projects, camping outside</span>
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><g font-family="Figtree" font-weight="700" font-size="9" fill="currentColor"><text x="1" y="9">A</text><text x="10" y="14">B</text><text x="18" y="19">C</text></g></svg><span>A company's offerings grow together in a grove; otherwise order within a bed is alphabetical</span>
 </div><div class="key">
   <h4>Rings and marks</h4>
@@ -360,9 +360,9 @@ const LK={open:'Open source',free:'Free to use',source:'Source-available',mixed:
 const LKs={open:'open source',free:'free to use',source:'source-available',mixed:'open core or dual licence',paid:'commercial',none:'no licence yet'};
 const bedT=k=>BEDS.find(b=>b.k===k).t;
 const bedsOf=p=>p.c.map(bedT).join(' · ');
-const where=p=>p.sb?'Camping outside, in a sleeping bag by the tent':p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the wall, beside ${bedT(p.c[0])}`:bedsOf(p);
+const where=p=>p.sb?'Camping outside, in a hammock by the tent':p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the wall, beside ${bedT(p.c[0])}`:bedsOf(p);
 const lic=p=>p.tn&&!p.sb?'personal project':LKs[p.k]+(p.lu?', licence unconfirmed':'');
-const aname=p=>[p.n,p.sb?'a personal project in a sleeping bag by the tent':p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
+const aname=p=>[p.n,p.sb?'a personal project in a hammock by the tent':p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
 // E·V·E fruits: ripe where an offering covers the part, pale and unripe where it doesn't (never red: red is DCB)
 const FR=[['modeling','E','#5f9f50'],['slices','V','#3f7fbf'],['sourcing','E','#c4743f']];
 const famOf=p=>FAM.find(f=>f.name===p.fm);
@@ -436,7 +436,7 @@ P.filter(o=>o.p.o).forEach(o=>{const k=o.p.c[0],s=SLOTS[k][used[k]++ % SLOTS[k].
 const tents=P.filter(o=>o.p.tn&&!o.p.sb),bags=P.filter(o=>o.p.sb);
 {const b0=BEDS[0],mid=(b0.a0+b0.a1)/2,ph=((b0.t.length*8.6+44)+34)/506*180/Math.PI;
  tents.forEach((o,j)=>{const [x,y]=pt(528,mid-ph-7-j*12);items.push({...o,x,y,kind:'tent'})});
- const t0=items.find(o=>o.kind==='tent');bags.forEach(o=>items.push({...o,x:(t0?t0.x:120)-96,y:(t0?t0.y:120)+8,kind:'bag'}));}
+ const t0=items.find(o=>o.kind==='tent');bags.forEach(o=>items.push({...o,x:(t0?t0.x:120)-118,y:(t0?t0.y:120)+26,kind:'bag'}));}
 const hearts=P.filter(o=>planted(o.p)&&o.p.c.length===3);
 const HP=hearts.length>2?[[0,-60],[-58,22],[58,22]]:hearts.length>1?[[-52,-16],[52,-16]]:[[0,-6]];
 hearts.forEach((o,j)=>items.push({...o,x:C+HP[j][0],y:C+HP[j][1],kind:'heart'}));
@@ -537,24 +537,22 @@ const tent=o=>{const p=o.p,R=19;let s=`<ellipse cx="4" cy="26" rx="54" ry="9" fi
  if(p.a)s+=`<use href="#spark" x="${f1(-R*.62-17)}" y="${f1(-R*1.12)}" width="16" height="16"/>`;
  if(p.r)s+=`<use href="#repo" x="${f1(R*.6)}" y="${f1(R*.32)}" width="15" height="15"/>`;
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;return `<g transform="scale(1.18)">${s}</g>`;};
-// the sleeping bag: rolled out beside the tent, its pillow is the plant's disc
-const bag=o=>{const p=o.p,R=14;let s=`<ellipse cx="2" cy="52" rx="24" ry="6" fill="#10301a" opacity=".22"/><g transform="rotate(-90)">`;
- // one centre line (y=0): pillow behind, the head (the plant's disc) on it, the bag pulled up to the chin
- s+=`<rect x="12" y="-17" width="42" height="34" rx="13" fill="#f6efe0" stroke="#d9ccb0" stroke-width="1.2"/>`;
- s+=`<g transform="translate(33 0) rotate(90)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
+// the hammock: slung between two posts outside the tent, with the plant's disc resting in it
+const bag=o=>{const p=o.p,R=13;let s=`<ellipse cx="0" cy="26" rx="58" ry="6" fill="#10301a" opacity=".2"/>`;
+ s+=`<path d="M-52 24V-20M52 24V-20" stroke="#7a5634" stroke-width="5" stroke-linecap="round"/><path d="M-52-20l-4 3M52-20l4 3" stroke="#5f4126" stroke-width="2" stroke-linecap="round"/>`;
+ s+=`<path d="M-52-15L-36-4M52-15L36-4" stroke="#b9a27c" stroke-width="1.6"/>`;
+ s+=`<path d="M-36-4Q0 30 36-4Q0 16-36-4Z" fill="#e7b24a"/><path d="M-30 1Q0 23 30 1M-22 6Q0 20 22 6" stroke="#c8623d" stroke-width="2.2" fill="none" opacity=".85"/>`;
+ s+=`<g transform="translate(0 -2)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
  const im=R*1.4;s+=p.lg?`<image href="${esc(p.lg)}" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid meet"/>`:'';
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;
- s+=`<path d="M20-16H-38a16 16 0 0 0 0 32H20z" fill="#c8623d"/><path d="M20-16H-38a16 16 0 0 0 -16 16H20z" fill="#dd7c55"/>`;
- s+=`<path d="M-30-16v32M-12-16v32M4-16v32" stroke="#a84e2f" stroke-width="1.4" opacity=".7"/><path d="M-50 4h64" stroke="#f3d9b0" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>`;
- s+=`<rect x="13" y="-17" width="10" height="34" rx="5" fill="#e98f68" stroke="#b9573a" stroke-width="1"/>`;
- if(p.r)s+=`<use href="#repo" x="-50" y="16" width="13" height="13" transform="rotate(90 -43.5 22.5)"/>`;
- return s+`</g>`};
+ if(p.r)s+=`<use href="#repo" x="9" y="-1" width="13" height="13"/>`;
+ return s};
 svg+=`<g class="vines" id="vines" aria-hidden="true"></g>`;
 const angOf=o=>(Math.atan2(o.x-C,-(o.y-C))*180/Math.PI+360)%360;
 items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'||o.kind==='bag'?[short(o.p)]:words(short(o.p));
  const bedc=o.kind==='out'||o.kind==='tent'||o.kind==='bag'?'var(--bg)':o.kind==='plant'?o.bed.c:(o.kind==='tree'?'var(--gravel)':'#4c9a57');
  const dist=o.kind==='out'||o.kind==='tent'||o.kind==='bag'?560:Math.hypot(o.x-C,o.y-C);
- const ly=o.kind==='tent'?56:o.kind==='bag'?76:R+21;const lab=nm.map((w,k)=>`<tspan x="0" dy="${k?19:0}">${esc(w)}</tspan>`).join('');
+ const ly=o.kind==='tent'?56:o.kind==='bag'?44:R+21;const lab=nm.map((w,k)=>`<tspan x="0" dy="${k?19:0}">${esc(w)}</tspan>`).join('');
  const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'||o.kind==='bag'?.5:0);
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
  svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):o.kind==='bag'?bag(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
@@ -590,7 +588,7 @@ const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(
 const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${+m[3]} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]} ${m[1]}`:''};
 const ptag=(p,short)=>p.mc?`<span class="grown" title="Checked by its maintainer">Grower's label ✓${short?'':` <small>checked by its maintainer, ${esc(p.mc.who)}, ${fmtD(p.mc.date)}</small>`}</span>`:`<span title="Researched by the gardener from its own site and docs">Gardener's label${short?'':` <small>gathered from its own site and docs, ${fmtD(p.rs)}</small>`}</span>`;
 const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div><p class="ptag">${ptag(p,true)}</p></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
- :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the sleeping bag aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
+ :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the hammock aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
 // the company tree: one fruit per offering, planted siblings open their own card
 const famTree=p=>{const f=famOf(p);if(!f)return '';
  const items=f.offerings.map(o=>{const j=o.planted?D.findIndex(q=>q.n===o.planted):-1,here=o.planted===p.n,onMap=j>=0;

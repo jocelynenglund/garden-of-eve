@@ -32,7 +32,7 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 |---|---|
 | `name` | The tool's name as people know it |
 | `beds` | One to three of `modeling`, `slices`, `sourcing` |
-| `placement` | `garden` (usually), `over-the-wall` or `not-planted`; `tent` and `sleeping-bag` are the gardener's own projects, camping outside |
+| `placement` | `garden` (usually), `over-the-wall` or `not-planted`; `tent` and `hammock` are the gardener's own projects, camping outside |
 | `what` | One or two plain sentences |
 | `url` | The tool's own web address |
 | `maintainer`, `family` | Who makes it; `family` shows as "by …" and grows a grove when `families.json` lists that company |

@@ -36,7 +36,7 @@ for file, p in plants:
         'dcb': p['dcb']['text'], 'd': p['dcb']['mark'], 'af': p['ai'], 'a': bool(p['ai']),
         'rp': p['event_model_in_repo'], 'r': bool(p['event_model_in_repo']),
         'em': str(p['event_modeling_native']), 'i': p['integrations'],
-        'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at in ('tent', 'sleeping-bag'), 'sb': at == 'sleeping-bag', 'fm': p['family'],
+        'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at in ('tent', 'hammock'), 'sb': at == 'hammock', 'fm': p['family'],
         'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'],
         'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
         'ln': p['languages'], 'ist': p['is_store'],
