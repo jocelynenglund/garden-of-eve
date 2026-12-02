@@ -6,14 +6,14 @@
 /* VOICE: playful but exact: a landscape map drawn as a garden plan, every plant sourced.
    IDEA: a round walled garden seen from above in morning light (moonlight in dark mode): three wedge beds,
    a clipped hedge, raked gravel paths, an apple tree in the middle, plants sprouting outward on load.
-   COLOUR and TYPE: meadow, wheat and clay beds, deep hedge green, apple red for DCB, honey gold for focus.
+   COLOUR and TYPE: green, blue and orange beds, as on an event model (read models, commands, events), deep hedge green, apple red for DCB, honey gold for focus.
    Young Serif titles, Figtree text.
    LAYOUT: scene-setting header, the wheel as large as the screen allows beside a slim side panel, then directory and notes. */
 :root{color-scheme:light dark;
  --bg:light-dark(#edf1e4,#0d150f);--bg2:light-dark(#f7f8ee,#132018);--ink:light-dark(#16241a,#e6eee0);--soft:light-dark(#4b5d4d,#a5b8a6);
  --leaf:light-dark(#2c6a38,#86c890);--deep:light-dark(#1b4424,#13321a);--card:light-dark(#fcfdf8,#15211a);--line:light-dark(#d3ddca,#283a2c);--gold:light-dark(#a8741c,#e2b357);
- --b1:light-dark(#cde3b2,#2b4729);--b2:light-dark(#f0dc9f,#4a4120);--b3:light-dark(#ecc6a3,#4c3323);--dot:light-dark(#3a2a1018,#ffffff10);
- --b1hi:light-dark(#e3f0cf,#38593a);--b2hi:light-dark(#f8ebc2,#5c5230);--b3hi:light-dark(#f5dac0,#5e4231);
+ --b1:light-dark(#cde3b2,#2b4729);--b2:light-dark(#cfe0f2,#1f3448);--b3:light-dark(#ecc6a3,#4c3323);--dot:light-dark(#3a2a1018,#ffffff10);
+ --b1hi:light-dark(#e3f0cf,#38593a);--b2hi:light-dark(#e3eef9,#2b4560);--b3hi:light-dark(#f5dac0,#5e4231);
  --gravel:light-dark(#f4eedf,#33352c);--gravel2:light-dark(#d9cfb8,#464838);--pebble:light-dark(#b9ad93,#5c5e4c);
  --hedge0:light-dark(#1f4f28,#0f2a15);--hedge1:light-dark(#2f6d38,#1c4423);--hedge2:light-dark(#45894d,#2a5c31);--hedgehi:light-dark(#6aa862,#3f7444);
  --canopy0:light-dark(#2d6b35,#1b4422);--canopy1:light-dark(#4d9a56,#2f6a37);--canopy2:light-dark(#86c27a,#4f8b52);
@@ -230,7 +230,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 </div>
 <div class="wrap"><div class="panel" id="keyp"><h3>Reading the garden</h3><div class="keycols"><div class="key">
   <h4>Where things grow</h4>
-  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#f0dc9f"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#cfe0f2"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="#4d9a56"/><circle cx="-4" cy="-4" r="3" fill="#fdf3f5"/><circle cx="5" cy="3" r="3" fill="#fdf3f5"/><circle cx="-4" cy="-4" r="1.2" fill="#f2c94c"/><circle cx="5" cy="3" r="1.2" fill="#f2c94c"/></svg><span>Centre: a modeling tool of its own that also builds slices and event-sourced code</span>
   <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
@@ -309,7 +309,7 @@ const D=/*DATA*/[];
 const FAM=/*FAM*/[];
 const PK=/*PACK*/[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#d9b23a'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
+const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#4d86c4'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
 const SHORT={'Event Modeling (eventmodeling.org) + Miro template':'eventmodeling.org','Mermaid Event Modeling diagram':'Mermaid','eventsourcing (Python) + UmaDB':'eventsourcing + UmaDB','Other DCB-native stores/libs (long tail)':'DCB long tail','Apache Kafka (as event store)':'Kafka','Akka Persistence':'Akka','Message DB + Eventide':'Message DB','Equinox (+ Propulsion)':'Equinox'};
 const short=p=>SHORT[p.n]||p.n.replace(/ \(.*\)$/,'');
 const planted=p=>!p.o&&!p.wd&&!p.tn;
@@ -325,7 +325,7 @@ const where=p=>p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the w
 const lic=p=>p.tn?'personal project':LKs[p.k]+(p.lu?', licence unconfirmed':'');
 const aname=p=>[p.n,p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
 // E·V·E fruits: ripe where an offering covers the part, pale and unripe where it doesn't (never red: red is DCB)
-const FR=[['modeling','E','#5f9f50'],['slices','V','#c99a1e'],['sourcing','E','#c4743f']];
+const FR=[['modeling','E','#5f9f50'],['slices','V','#3f7fbf'],['sourcing','E','#c4743f']];
 const famOf=p=>FAM.find(f=>f.name===p.fm);
 const offerOf=p=>{for(const f of FAM)for(const o of f.offerings)if(o.planted===p.n)return o;return null};
 const partsOf=p=>p.o?(offerOf(p)?.parts||[]):p.c;
