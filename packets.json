@@ -39,7 +39,9 @@
     "code": false,
     "ai": "",
     "w": "Steps, slices, timelines and given/when/then tests in YAML. Its own CLI lints, formats and draws an HTML diagram, and the same toolchain runs in a browser playground. An independent project: eventmodelers.ai has an export it calls Emlang, but it doesn't follow the spec (its x: means processor, the spec's means exception).",
-    "g": [],
+    "g": [
+      "Emlang"
+    ],
     "docs": [
       {
         "label": "Website",
@@ -62,7 +64,6 @@
         "url": "https://emlang-project.github.io/repl.html"
       }
     ],
-    "wheel": true,
     "wn": "Emlang"
   },
   {
