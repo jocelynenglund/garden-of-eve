@@ -5,7 +5,7 @@ The garden is a community map. Anyone can suggest a change, and maintainers of t
 > The gardener tends this in their free time, so replies to issues and pull requests may be slow. Thanks for your patience.
 
 ## Three ways to help
-1. **Open an issue:** [Plant a seed](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=plant-a-seed.yml) for something missing, or **Fix a plant** for something wrong. Every card on the page has a *Suggest a fix* link with the name filled in.
+1. **Open an issue:** [Plant a seed](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=plant-a-seed.yml) for a missing tool, [Add a seed packet](https://github.com/jocelynenglund/garden-of-eve/issues/new?template=add-a-seed-packet.yml) for a missing notation, or **Fix a plant** for something wrong. Every card on the page has a *Suggest a fix* link with the name filled in.
 2. **Edit a plant on GitHub:** every card also has *Edit this plant on GitHub*, which opens its file in GitHub's editor. Change it, then *Propose changes*: GitHub makes the pull request for you.
 3. **Send a pull request** from your own clone (see "Build and check" below).
 
@@ -50,6 +50,24 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 | `people` | People to follow for this tool, **opt-in only**: `{"name", "role", "url"}`, where `url` is a public profile (LinkedIn, GitHub, a homepage). Add yourself, or someone who has agreed to be listed; the gardener never adds people on their own |
 | `contact` | How to reach them for more info: `{"label", "url"}`, such as a contact page, Discord, Slack, GitHub Discussions or a `mailto:` the provider publishes |
 | `news` | Where to follow the latest news and updates: `{"label", "url"}`, such as a blog, changelog, releases, newsletter or LinkedIn page |
+
+## A seed packet's fields
+Start from `packets/_template.json`. A packet is a text notation for an event model; it stands on the seed rack and, with `in_the_garden`, also in the garden. Maintainers of a notation are welcome to keep their packet current, the same way as a plant.
+
+| Field | What to put there |
+|---|---|
+| `name`, `short_name` | The notation's name; `short_name` is what fits on the packet (optional) |
+| `format` | Markdown, YAML, JSON, XML, HCL, or Own DSL |
+| `what` | One or two plain sentences: what you write in it, and what reads or draws it |
+| `maintainer`, `status` | Who makes it; its version and date, or how active it is |
+| `licence` | As for a plant: `class`, `text`, `unconfirmed` |
+| `turns_into_code` | `true` when something generates code from it |
+| `dcb` | `{"mark": true, "text": "how"}` only when the notation itself can write down DCB (tags, consistency boundaries) |
+| `ai` | Empty, or what its AI features are |
+| `grows_in` | The exact names of plants that read or write it |
+| `by_the_tent`, `in_the_garden` | The gardener's own packet stands by the tent; `in_the_garden: true` also places it in the Event modeling bed |
+| `docs` | Links (`label`, `url`): spec, site, repo, playground |
+| `people`, `contact`, `news` | As for a plant; people are opt-in only |
 
 ## Build and check
 ```sh

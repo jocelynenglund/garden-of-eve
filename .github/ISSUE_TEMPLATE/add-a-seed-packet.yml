@@ -1,0 +1,33 @@
+name: Add a seed packet
+description: A text notation for writing an event model (a file format or language) that the seed rack is missing
+title: "Packet: "
+labels: [packet]
+body:
+  - type: markdown
+    attributes:
+      value: "A seed packet is a text notation you write an event model in, kept next to your code (Markdown, YAML, a DSL…). A tool you draw or build in is a plant: use **Plant a seed** for that."
+  - type: input
+    id: name
+    attributes: {label: Name, description: "The notation's name"}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: Where it's described, description: "Its spec, site or repo"}
+    validations: {required: true}
+  - type: input
+    id: format
+    attributes: {label: Format, description: "Markdown, YAML, JSON, XML, HCL, its own DSL…"}
+  - type: input
+    id: grows_in
+    attributes: {label: Tools that read or write it, description: "Plants on the map (or elsewhere) that use it"}
+  - type: checkboxes
+    id: facts
+    attributes:
+      label: What it does
+      options:
+        - label: Something turns it into code
+        - label: It can write down DCB itself (tags, consistency boundaries)
+        - label: It has AI features (an MCP server, an agent that reads or writes it)
+  - type: textarea
+    id: notes
+    attributes: {label: Anything else, description: "Licence, who maintains it, how active it is"}

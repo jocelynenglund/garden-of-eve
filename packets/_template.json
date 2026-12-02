@@ -1,0 +1,21 @@
+{
+  "name": "The notation's name",
+  "short_name": "A short name for the packet, or leave empty",
+  "format": "Markdown, YAML, JSON, XML, HCL or Own DSL",
+  "what": "One or two plain sentences: what you write in it, and what reads or draws it.",
+  "maintainer": "Who makes it",
+  "status": "Version and date, or how active it is",
+  "licence": {"class": "open", "text": "MIT", "unconfirmed": false},
+  "turns_into_code": false,
+  "dcb": {"mark": false, "text": ""},
+  "ai": "",
+  "grows_in": [],
+  "by_the_tent": false,
+  "in_the_garden": false,
+  "docs": [
+    {"label": "Specification", "url": "https://example.org/spec"}
+  ],
+  "people": [],
+  "contact": [],
+  "news": []
+}
