@@ -259,7 +259,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="#4d9a56"/><circle cx="-4" cy="-4" r="3" fill="#fdf3f5"/><circle cx="5" cy="3" r="3" fill="#fdf3f5"/><circle cx="-4" cy="-4" r="1.2" fill="#f2c94c"/><circle cx="5" cy="3" r="1.2" fill="#f2c94c"/></svg><span>Centre: a modeling tool of its own that also builds slices and event-sourced code</span>
   <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
-  <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent: a personal project camping outside</span>
+  <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent and sleeping bag: the gardener's own projects, camping outside</span>
   <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><g font-family="Figtree" font-weight="700" font-size="9" fill="currentColor"><text x="1" y="9">A</text><text x="10" y="14">B</text><text x="18" y="19">C</text></g></svg><span>A company's offerings grow together in a grove; otherwise order within a bed is alphabetical</span>
 </div><div class="key">
   <h4>Rings and marks</h4>
@@ -354,9 +354,9 @@ const LK={open:'Open source',free:'Free to use',source:'Source-available',mixed:
 const LKs={open:'open source',free:'free to use',source:'source-available',mixed:'open core or dual licence',paid:'commercial',none:'no licence yet'};
 const bedT=k=>BEDS.find(b=>b.k===k).t;
 const bedsOf=p=>p.c.map(bedT).join(' · ');
-const where=p=>p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the wall, beside ${bedT(p.c[0])}`:bedsOf(p);
-const lic=p=>p.tn?'personal project':LKs[p.k]+(p.lu?', licence unconfirmed':'');
-const aname=p=>[p.n,p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
+const where=p=>p.sb?'Camping outside, in a sleeping bag by the tent':p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the wall, beside ${bedT(p.c[0])}`:bedsOf(p);
+const lic=p=>p.tn&&!p.sb?'personal project':LKs[p.k]+(p.lu?', licence unconfirmed':'');
+const aname=p=>[p.n,p.sb?'a personal project in a sleeping bag by the tent':p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
 // E·V·E fruits: ripe where an offering covers the part, pale and unripe where it doesn't (never red: red is DCB)
 const FR=[['modeling','E','#5f9f50'],['slices','V','#3f7fbf'],['sourcing','E','#c4743f']];
 const famOf=p=>FAM.find(f=>f.name===p.fm);
@@ -427,9 +427,10 @@ const words=s=>{if(s.length<=13)return [s];const cut=[...s.matchAll(/[ .]/g)].ma
 const SLOTS={modeling:[[75,-62],[-30,48],[830,-48],[960,22]],slices:[[1010,870],[870,1030],[1040,700]],sourcing:[[30,990],[-40,820],[180,1075]]};
 const used={modeling:0,slices:0,sourcing:0};
 P.filter(o=>o.p.o).forEach(o=>{const k=o.p.c[0],s=SLOTS[k][used[k]++ % SLOTS[k].length];items.push({...o,x:s[0],y:s[1],kind:'out'})});
-const tents=P.filter(o=>o.p.tn);
+const tents=P.filter(o=>o.p.tn&&!o.p.sb),bags=P.filter(o=>o.p.sb);
 {const b0=BEDS[0],mid=(b0.a0+b0.a1)/2,ph=((b0.t.length*8.6+44)+34)/506*180/Math.PI;
- tents.forEach((o,j)=>{const [x,y]=pt(528,mid-ph-7-j*12);items.push({...o,x,y,kind:'tent'})});}
+ tents.forEach((o,j)=>{const [x,y]=pt(528,mid-ph-7-j*12);items.push({...o,x,y,kind:'tent'})});
+ const t0=items.find(o=>o.kind==='tent');bags.forEach(o=>items.push({...o,x:(t0?t0.x:120)-128,y:(t0?t0.y:120)+44,kind:'bag'}));}
 const hearts=P.filter(o=>planted(o.p)&&o.p.c.length===3);
 const HP=hearts.length>2?[[0,-60],[-58,22],[58,22]]:hearts.length>1?[[-52,-16],[52,-16]]:[[0,-6]];
 hearts.forEach((o,j)=>items.push({...o,x:C+HP[j][0],y:C+HP[j][1],kind:'heart'}));
@@ -500,8 +501,8 @@ const FF=[[-90,330],[-75,620],[1090,640],[1080,330],[330,1095],[640,1100],[520,-
 svg+=`<g class="night" aria-hidden="true">${FF.map(([x,y],k)=>{const dot=`<circle class="ff" style="--k:${k}" r="8" fill="#f6e7a0" filter="url(#soft3)"/><circle class="ff" style="--k:${k}" r="2.6" fill="#fffbe0"/>`;
  return `<g transform="translate(${x} ${y})">${still?dot:fly(dot,loop(0,0,26+k%3*8,t=>10*Math.sin(2*t+k)+6*Math.sin(5*t+k*2),24,k%2?1:-1),11+k%4*2,-k*1.7)}</g>`}).join('')}</g>`;
 // soft shadows under every plant, in their own layer so labels stay crisp
-const Rof=o=>o.kind==='heart'?RH:o.kind==='tree'?25:o.kind==='tent'?18:23;
-svg+=`<g filter="url(#soft3)" fill="#10301a" opacity=".32" pointer-events="none">${items.filter(o=>o.kind!=='tent').map(o=>{const R=o.kind==='tree'?38:Rof(o);return `<ellipse cx="${f1(o.x+3)}" cy="${f1(o.y+6)}" rx="${R}" ry="${f1(R*.92)}"/>`}).join('')}</g>`;
+const Rof=o=>o.kind==='heart'?RH:o.kind==='tree'?25:o.kind==='tent'?18:o.kind==='bag'?15:23;
+svg+=`<g filter="url(#soft3)" fill="#10301a" opacity=".32" pointer-events="none">${items.filter(o=>o.kind!=='tent'&&o.kind!=='bag').map(o=>{const R=o.kind==='tree'?38:Rof(o);return `<ellipse cx="${f1(o.x+3)}" cy="${f1(o.y+6)}" rx="${R}" ry="${f1(R*.92)}"/>`}).join('')}</g>`;
 // the tree in the middle, in blossom (red stays the DCB apple)
 {let s=`<ellipse cx="${C+10}" cy="${C+16}" rx="128" ry="122" fill="#0c2a12" opacity=".35" filter="url(#soft6)"/>`;
  let lob='';for(let d=0;d<360;d+=24){const rr=84+(rnd()-.5)*10,[x,y]=pt(rr,d);lob+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(34+rnd()*8)}"/>`}
@@ -530,15 +531,28 @@ const tent=o=>{const p=o.p,R=19;let s=`<ellipse cx="4" cy="26" rx="54" ry="9" fi
  if(p.a)s+=`<use href="#spark" x="${f1(-R*.62-17)}" y="${f1(-R*1.12)}" width="16" height="16"/>`;
  if(p.r)s+=`<use href="#repo" x="${f1(R*.6)}" y="${f1(R*.32)}" width="15" height="15"/>`;
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;return `<g transform="scale(1.18)">${s}</g>`;};
+// the sleeping bag: rolled out beside the tent, its pillow is the plant's disc
+const bag=o=>{const p=o.p,R=15;let s=`<ellipse cx="0" cy="17" rx="54" ry="7" fill="#10301a" opacity=".2"/><g transform="rotate(-6)">`;
+ // pillow, then the head (the plant's disc) resting on it
+ s+=`<rect x="16" y="-17" width="38" height="31" rx="12" fill="#f6efe0" stroke="#d9ccb0" stroke-width="1.2"/>`;
+ s+=`<g transform="translate(33 -2) rotate(8)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
+ const im=R*1.4;s+=p.lg?`<image href="${esc(p.lg)}" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid meet"/>`:'';
+ s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;
+ // the bag, tucked up to the chin, with its folded top edge over the head's shoulders
+ s+=`<path d="M22-12H-36a12 12 0 0 0 -12 12v2a12 12 0 0 0 12 12H22z" fill="#c8623d"/><path d="M22-12H-36a12 12 0 0 0 -12 12H22z" fill="#dd7c55"/>`;
+ s+=`<path d="M-28-12v26M-10-12v26M6-12v26" stroke="#a84e2f" stroke-width="1.4" opacity=".7"/><path d="M-46 3h60" stroke="#f3d9b0" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>`;
+ s+=`<rect x="14" y="-14" width="12" height="30" rx="5" fill="#e98f68" stroke="#b9573a" stroke-width="1"/>`;
+ if(p.r)s+=`<use href="#repo" x="40" y="5" width="13" height="13"/>`;
+ return s+`</g>`};
 svg+=`<g class="vines" id="vines" aria-hidden="true"></g>`;
 const angOf=o=>(Math.atan2(o.x-C,-(o.y-C))*180/Math.PI+360)%360;
-items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?[short(o.p)]:words(short(o.p));
- const bedc=o.kind==='out'||o.kind==='tent'?'var(--bg)':o.kind==='plant'?o.bed.c:(o.kind==='tree'?'var(--gravel)':'#4c9a57');
- const dist=o.kind==='out'||o.kind==='tent'?560:Math.hypot(o.x-C,o.y-C);
- const ly=o.kind==='tent'?56:R+21;const lab=nm.map((w,k)=>`<tspan x="0" dy="${k?19:0}">${esc(w)}</tspan>`).join('');
- const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'?.5:0);
+items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'||o.kind==='bag'?[short(o.p)]:words(short(o.p));
+ const bedc=o.kind==='out'||o.kind==='tent'||o.kind==='bag'?'var(--bg)':o.kind==='plant'?o.bed.c:(o.kind==='tree'?'var(--gravel)':'#4c9a57');
+ const dist=o.kind==='out'||o.kind==='tent'||o.kind==='bag'?560:Math.hypot(o.x-C,o.y-C);
+ const ly=o.kind==='tent'?56:o.kind==='bag'?38:R+21;const lab=nm.map((w,k)=>`<tspan x="0" dy="${k?19:0}">${esc(w)}</tspan>`).join('');
+ const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'||o.kind==='bag'?.5:0);
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
- svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
+ svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):o.kind==='bag'?bag(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
 // seed packets drawn in the garden: the map maker's format by the tent, independent notations (packets/*.json "in_the_garden") on free soil in the modeling bed
 {const pkt=(p,x,y,rot)=>`<g class="wpk" data-pk="${PK.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g class="pg" transform="rotate(${rot})"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">${esc(p.wn||p.n)}</text></g>`;
  const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp)svg+=pkt(tp,t.x+94,t.y-4,8);
@@ -569,7 +583,7 @@ const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</
 const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
 const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(...counts);
 const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}${p.r?`<span class="pill l">${icon('repo')}Model in repo</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
- :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent isn't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
+ :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent and the sleeping bag aren't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
 // the company tree: one fruit per offering, planted siblings open their own card
 const famTree=p=>{const f=famOf(p);if(!f)return '';
  const items=f.offerings.map(o=>{const j=o.planted?D.findIndex(q=>q.n===o.planted):-1,here=o.planted===p.n,onMap=j>=0;
@@ -591,7 +605,7 @@ function open(i){const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementByI
  const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
  const dv=document.getElementById('dv');if(/^https?:\/\//.test(p.u)){dv.href=p.u;dv.textContent='Visit '+p.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
  const em=p.em==='True'?'Yes, a modeling tool of its own':p.em;
- const rows=[['Where',where(p)],['Family',p.fm],['Ecosystem',p.e],['Licence',p.tn?p.l:`${LK[p.k]}${p.lu?' (unconfirmed)':''}: ${p.l}`],['Maintainer',p.m],['Status',p.s],['DCB',p.dcb],['AI',p.af],['Event model in repo',p.rp],['From event models',em],['Works with',Array.isArray(p.i)?p.i.join(', '):p.i],['Confidence',p.q],['Notes',cut?p.w:'']].filter(r=>r[1]&&r[1]!=='n/a'&&r[1]!=='False');
+ const rows=[['Where',where(p)],['Family',p.fm],['Ecosystem',p.e],['Licence',p.tn&&!p.sb?p.l:`${LK[p.k]}${p.lu?' (unconfirmed)':''}: ${p.l}`],['Maintainer',p.m],['Status',p.s],['DCB',p.dcb],['AI',p.af],['Event model in repo',p.rp],['From event models',em],['Works with',Array.isArray(p.i)?p.i.join(', '):p.i],['Confidence',p.q],['Notes',cut?p.w:'']].filter(r=>r[1]&&r[1]!=='n/a'&&r[1]!=='False');
  const DXL={modeling:'Event modeling',slices:'Vertical slices',sourcing:'Event sourcing',dcb:'DCB'};
  const dx=p.dx?Object.keys(DXL).filter(k=>p.dx[k]?.length).map(k=>`<div class="dxr"><span>${DXL[k]}</span><span>${p.dx[k].filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div>`).join(''):'';
  document.getElementById('dd').innerHTML=(dx?`<dt>How it's built</dt><dd class="dx">${dx}</dd>`:'')+reachRows(p)+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(p.src?.length?`<dt>Sources</dt><dd>${p.src.map(link).join('<br>')}</dd>`:'');if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}

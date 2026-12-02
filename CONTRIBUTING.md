@@ -30,7 +30,7 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 |---|---|
 | `name` | The tool's name as people know it |
 | `beds` | One to three of `modeling`, `slices`, `sourcing` |
-| `placement` | `garden` (usually), `over-the-wall`, `not-planted` or `tent` |
+| `placement` | `garden` (usually), `over-the-wall` or `not-planted`; `tent` and `sleeping-bag` are the gardener's own projects, camping outside |
 | `what` | One or two plain sentences |
 | `url` | The tool's own web address |
 | `maintainer`, `family` | Who makes it; `family` shows as "by …" and grows a grove when `families.json` lists that company |
@@ -42,6 +42,7 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 | `docs` | Links per part: `modeling`, `slices`, `sourcing`, `dcb` (https only) |
 | `sources` | Links that back up the facts, from the provider's own site, docs or repo |
 | `logo` | `logos/<file>.png` (or .jpg, .gif, .webp), or empty |
+| `languages`, `storage` | What it grows in underground: the languages you write your app in, and the databases it keeps events in, from the word lists in `tools/validate.py`. A database reached through an adapter is `{"via": "JPA", "db": ["PostgreSQL"]}`. Event stores set `"is_store": true` |
 | `people` | People to follow for this tool, **opt-in only**: `{"name", "role", "url"}`, where `url` is a public profile (LinkedIn, GitHub, a homepage). Add yourself, or someone who has agreed to be listed; the gardener never adds people on their own |
 | `contact` | How to reach them for more info: `{"label", "url"}`, such as a contact page, Discord, Slack, GitHub Discussions or a `mailto:` the provider publishes |
 | `news` | Where to follow the latest news and updates: `{"label", "url"}`, such as a blog, changelog, releases, newsletter or LinkedIn page |
