@@ -46,7 +46,18 @@
     {
       "label": "GitHub Issues",
       "url": "https://github.com/jocelynenglund/event-book-mcp/issues"
+    },
+    {
+      "label": "itsybit.se",
+      "url": "https://itsybit.se/"
     }
   ],
-  "news": []
+  "news": [],
+  "people": [
+    {
+      "name": "The maker of this map",
+      "role": "maker",
+      "url": "https://www.linkedin.com/in/jenglund/"
+    }
+  ]
 }
