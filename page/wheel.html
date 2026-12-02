@@ -26,7 +26,12 @@
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;
  background:radial-gradient(1200px 700px at 12% -8%,light-dark(#fbfbef,#1b2b1f) 0%,transparent 70%),var(--bg)}
-.band{padding:clamp(22px,4vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(22px,4vw,52px) max(4vw,16px)}
+.tabs{display:flex;gap:6px;padding:14px max(4vw,16px) 0;border-bottom:1px solid var(--line);box-sizing:content-box}
+.tabs button{font:600 15px Figtree,sans-serif;color:var(--soft);background:none;border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;padding:10px 16px;min-height:44px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--line)}.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+body.fs .tabs{display:none}
+@media(max-width:600px){.tabs button{font-size:14px;padding:10px 12px}}.wrap{max-width:1240px;margin:0 auto}
 h1{font:400 clamp(38px,6vw,68px)/1 'Young Serif',Georgia,serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px;text-wrap:balance}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -130,7 +135,28 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .db dt{color:var(--soft);font-size:14px}.db dd{margin:0}.db a{color:var(--leaf);overflow-wrap:anywhere}
 .x{float:right;font:600 15px Figtree;background:#ffffff14;border:1px solid #ffffff55;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
 .x:hover{background:#ffffff2a}
-.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dir{display:block}
+.pc{max-width:920px;margin:6px auto 0}
+.crt{background:linear-gradient(#e6dfca,#d6cdb3);border-radius:26px 26px 18px 18px;padding:26px 26px 10px;box-shadow:inset 0 -6px 0 #0001,inset 0 2px 0 #fff8,0 14px 30px -16px #0007;border:1px solid #b9ae8e}
+.scr{position:relative;background:radial-gradient(120% 100% at 50% 40%,#10281a,#06110a);border-radius:18px/22px;padding:18px 20px 16px;color:#8dfba6;font:14px/1.55 ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;text-shadow:0 0 5px #39ff7a88;box-shadow:inset 0 0 40px #000c,inset 0 0 0 3px #0a0f0b;max-height:min(70vh,620px);overflow:auto;scrollbar-color:#2f6b3f #06110a}
+.scl{position:sticky;top:0;height:0;pointer-events:none}.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,#0000 0 2px,#0003 2px 3px);border-radius:inherit}
+.scr .sh{margin:0 0 6px;color:#5fcf7d}.scr .prompt{display:flex;gap:8px;align-items:center;margin:0 0 10px;white-space:nowrap}
+.scr input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed #2f6b3f;color:#d6ffe0;font:inherit;text-shadow:inherit;padding:4px 2px;min-height:32px;caret-color:#8dfba6}.scr input::placeholder{color:#3f8a55}.scr input:focus{outline:none;border-bottom-color:#8dfba6}
+.dlist{list-style:none;margin:0;padding:0}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 64px 110px 120px 52px;gap:10px;align-items:center;padding:1px 0}
+.drow.dhd{color:#5fcf7d;border-bottom:1px solid #1f4a2b;margin-bottom:4px;padding-bottom:3px}
+.drow button{all:unset;cursor:pointer;color:#c9ffd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:28px;line-height:28px}.drow button:hover,.drow button:focus-visible{background:#8dfba6;color:#06110a;text-shadow:none}
+.drow a{color:#8dfba6;text-decoration:none;font-size:12.5px}.drow a:hover,.drow a:focus-visible{background:#8dfba6;color:#06110a;outline:none}
+.eve3{display:flex;gap:6px}.eve3 .ev{color:#2f5a3a}.eve3 .ev.on{color:#d6ffe0;text-shadow:0 0 6px var(--ec),0 0 2px #fff}
+.dw2,.dw3{color:#6fdc8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.bez{display:flex;justify-content:space-between;align-items:center;padding:10px 6px 4px;font:700 11px Figtree,sans-serif;letter-spacing:.2em;color:#8a7f62}
+.led{width:9px;height:9px;border-radius:50%;background:#5fe07a;box-shadow:0 0 6px #5fe07a}
+.stand{width:30%;height:16px;margin:0 auto;background:linear-gradient(#cfc6aa,#b9ae8e);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.kbd{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:78%;margin:8px auto 0;padding:10px;background:#d6cdb3;border-radius:8px 8px 12px 12px;box-shadow:inset 0 -4px 0 #0001,0 8px 16px -10px #0006;transform:perspective(500px) rotateX(28deg)}
+.kbd i{height:12px;border-radius:3px;background:#efe9d6;box-shadow:inset 0 -2px 0 #0002}
+@media(max-width:700px){.drow{grid-template-columns:minmax(0,1fr) 58px 44px}.drow .dw2,.drow .dw3{display:none}.crt{padding:14px 12px 6px;border-radius:18px}.scr{font-size:13px;padding:12px}.kbd{display:none}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}}
 .dcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px 8px;box-shadow:var(--shadow2);overflow:hidden}
 .dcol h3{font:400 21px/1.2 'Young Serif',serif;margin:0 -16px 6px;padding:14px 16px;background:var(--bc)}
 .dcol h3 small{font:600 14px Figtree;color:var(--soft);margin-left:6px}
@@ -141,6 +167,21 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .dcol a:hover{text-decoration-thickness:2px}
 .dw{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:2px}
 .tag{font-size:12px;font-weight:600;background:var(--leaf);color:light-dark(#fff,#0d150f);border-radius:999px;padding:1px 8px;vertical-align:1px}
+.book{position:relative;margin-top:44px}
+.btabs{position:absolute;top:-40px;left:84px;display:flex;gap:4px;z-index:1}
+.btabs button{font:600 14.5px Figtree,sans-serif;color:#3a3226;background:var(--tc);border:1px solid #0002;border-bottom:0;border-radius:10px 10px 0 0;padding:9px 16px 12px;min-height:44px;cursor:pointer;transform:translateY(5px);transition:transform .15s}
+.btabs button:hover{transform:translateY(1px)}.btabs button[aria-selected=true]{background:light-dark(#fbf8ef,#2a2b24);color:var(--ink);transform:none;box-shadow:0 -2px 6px #0001}
+.btabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.leaf{position:relative;min-height:420px;border-radius:6px 14px 14px 6px;padding:30px clamp(18px,4vw,44px) 36px clamp(70px,8vw,96px);color:var(--ink);
+ background:linear-gradient(90deg,#0000 0 calc(clamp(70px,8vw,96px) - 16px),light-dark(#e3a6a6,#7a4545) calc(clamp(70px,8vw,96px) - 16px) calc(clamp(70px,8vw,96px) - 14px),#0000 0),
+  repeating-linear-gradient(180deg,#0000 0 31px,light-dark(#d7e2ea,#3a4148) 31px 32px),light-dark(#fbf8ef,#2a2b24);
+ box-shadow:0 1px 0 #0001,6px 6px 0 -1px light-dark(#efe9d8,#232420),7px 7px 0 -1px #0001,12px 12px 0 -2px light-dark(#e8e1cc,#1f201c),0 22px 40px -24px #0006}
+.leaf::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:26px;background:radial-gradient(circle at 13px 13px,light-dark(#eceae2,#1b1c18) 0 6px,#8b8f93 6px 8px,#0000 8.5px) 0 0/26px 46px repeat-y}
+.bpage h2{margin-top:0}.bpage .bsub{color:var(--soft);margin:0 0 18px;max-width:70ch}.bpage .bsub a{color:var(--leaf)}
+.leaf .notes{display:block;columns:2 360px;column-gap:44px}.leaf .note{background:none;border:0;box-shadow:none;border-radius:0;padding:0 0 22px;break-inside:avoid}.leaf .note p{margin:0 0 10px}
+.notes .note .ed{display:inline-block;margin-top:2px;font:600 12.5px Figtree,sans-serif;color:var(--leaf);text-decoration:none}.notes .note .ed:hover{text-decoration:underline}
+.notes .note a{color:var(--leaf)}
+@media(max-width:600px){.btabs{left:8px;right:8px;overflow-x:auto}.btabs button{padding:8px 11px 11px;font-size:13.5px}.leaf{padding-left:54px}.leaf::before{left:8px}}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow2)}
 .note h3{font:600 17px/1.3 Figtree;margin:0 0 6px;display:flex;gap:9px;align-items:baseline}
@@ -314,7 +355,8 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <p class="lede">Every provider is a plant with its sources; the key under the garden says how it is planted. Missing a tool, or one planted wrong? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed on GitHub ↗</a> Maintainers of the tools here are welcome to <a href="https://github.com/jocelynenglund/garden-of-eve/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">tend their own plant ↗</a>. The gardener works on this in their free time, so updates may be slow.</p>
 </div></header>
 <main>
-<section class="band" style="padding-top:6px" id="garden"><div class="wrap fwrap" id="fwrap">
+<nav class="tabs wrap" role="tablist" aria-label="Pages"><button type="button" role="tab" id="tab-garden" aria-controls="garden" aria-selected="true">🌱 The garden</button><button type="button" role="tab" id="tab-notes" aria-selected="false" tabindex="-1">📖 The gardener's notebook</button></nav>
+<section class="band tabp" data-tab="garden" style="padding-top:6px" id="garden"><div class="wrap fwrap" id="fwrap">
  <div class="panel fbar" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3 class="sr">Find and filter</h3>
   <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   <input type="search" id="q" placeholder="Search plants" title="Search by name, language or maker" aria-label="Search by name, language or maker"></div>
@@ -357,52 +399,34 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
  </div></div></details>
 </div></section>
 
-<section class="band" style="padding-top:8px" id="roots"><div class="wrap">
+<section class="band tabp" data-tab="garden" style="padding-top:8px" id="roots"><div class="wrap">
 <h2>Underground: the languages and databases they grow in</h2>
 <p class="ulede">Roots run from each plant down to the languages you write your app in, and on into the databases it can keep its events in, sometimes through an adapter (dashed knots). Hover a plant to trace its roots; pick a stone to find every plant growing in it. Modeling tools that don't generate code have no roots.</p>
 <div class="fsrow"><button class="fsb" id="fsbu" type="button" style="position:static;margin:0 0 12px">⛶ Full screen</button></div><div class="soilwrap"><svg class="soil" id="under" role="group" aria-label="Plants and the languages and databases they support"></svg></div>
 <div class="stones" id="stones"></div>
 </div></section>
-
-
-<section class="band" style="padding-top:8px"><div class="wrap">
-<h2>Directory</h2>
-<p style="margin:0 0 16px;color:var(--soft)">Every provider in or around the garden, with a link to its website, by bed. Trees and the centre are listed under each bed they cover, and count in each.</p>
-<div class="dir" id="dir"></div>
-</div></section>
-
-<section class="band" style="padding-top:8px"><div class="wrap">
-<h2>Notes from the gardener</h2>
-<div class="cratis"><h3>Three trees in the middle</h3>
-<p>The rule for the event modeling bed: a tool of your own where you draw or edit the event model. Reading someone else's board, or drawing the code you already have, doesn't count.</p>
-<p><b>EM-Studio (Nebulit)</b> builds onto any stack: the board holds the model, and its build kits have coding agents implement each slice on the stack you pick (Axon, Kurrent, Marten, Node, Python), without an event store of its own.</p>
-<p><b>prooph board</b> generates its own: Cody Engine (open source, MIT) turns the board into a TypeScript/React app with an event store (Postgres or in-memory), and the Cody SDK lets you write a generator for any other stack.</p>
-<p><b>Cratis</b> builds mostly into its own: Screenplay and Studio for modeling, Arc for slices and Chronicle (MIT) for sourcing, and Stage.Axon (experimental) also renders Screenplay into Java/Spring Boot/Axon. It maintains the eventmodelers.ai build kits that turn EM-Studio boards into Arc + Chronicle. Its DCB is partial: conditional appends guarded by concurrency scopes, without tag-based queries.</p>
-<p><b>Just outside the middle: the Critter Stack</b> (now folded into Marten, Wolverine and Polecat) reads models but has no modeling tool of its own: its paid AI Skills import an eventmodelers.ai board export into specs and scaffold the slices, and CritterWatch draws your running system as an event model.</p>
-</div>
-<div class="notes">
- <div class="note"><h3>One plant per product</h3><p>Companies are folded into their products: Nebulit and its Miro app into EM-Studio, the Critter Stack into Marten, Wolverine and Polecat, Kurrent into KurrentDB, and Axoniq into Axon Framework and Axon Server. A card says "by …" for the family it belongs to.</p></div>
- <div class="note"><h3>The modeling boards now serve AI agents</h3><p>EM-Studio has no AI of its own: your agents edit the board through its agent kit, and build kits implement slices for Axon, Kurrent, Marten, Node and Python. prooph board has an MCP API for Claude Code, Codex and Copilot, and Vibe Cody (beta) builds models from prompts.</p></div>
- <div class="note"><h3>Over the wall: neighbours, not the EVE stack</h3><p>EventCatalog (documents events and services), Context Mapper (DDD context maps), Egon.io (domain storytelling) and ESDM (a YAML domain-model language) help you model but don't support Event Modeling itself. NServiceBus (a service bus) and Spring Modulith (modular monoliths) sit beside the slices bed, and Kafka beside the sourcing bed: it's a log, not an event store. Qlerify stays inside: Event Modeling is one of its notations.</p></div>
- <div class="note"><h3>Axon Framework stays on the path</h3><p>Axoniq has no modeling tool of its own, and no shipped product that takes an event model. Its Developer Agent generates features from specifications; the 2025 event-model-to-code demo used EMN, a format from the partner Holisticon; Capture/Clarity (private preview) mines legacy systems for business facts.</p></div>
- <div class="note"><h3>DCB is common now, even partly in KurrentDB</h3><p>Axon Server and Framework 5, EventSourcingDB, Sekiban, Occurrent and UmaDB have it, as do about 25 other libraries and tools on dcb.events. Marten (since v8), Polecat and Fisher support it per their own docs, Wolverine builds DCB models on them, and EvidentSource uses append conditions. KurrentDB 26.1 added cross-stream consistency checks: stream-based, without tag queries.</p></div>
- <div class="note"><h3>Kurrent leads with AI now</h3><p>kurrent.io opens with kcap (formerly Capacitor, renamed October 2026), shared memory for coding agents built on KurrentDB. KurrentDB is under the Kurrent License v1, which is source-available, not OSI open source.</p></div>
- <div class="note"><h3>Licences moved under the slice libraries</h3><p>MediatR went dual-licence and commercial in July 2025, which favours Wolverine and Immediate.Handlers (both MIT). Axon 5.1 moved its server connector and distributed buses into a commercial Axoniq Framework. Emmett has no licence yet: one is still marked pending.</p></div>
- <div class="note"><h3>New seedlings, and some fading</h3><p>Mermaid has an Event Modeling diagram type since v11.15 (now on the seed-packet shelf). The native web launched ESDM, a YAML domain-model language kept in the repo. oNote, Evident Design and Modellution look quiet, and Ambar now sells AI-assisted development, so they aren't planted.</p></div>
- <div class="note"><h3>Who says "EVE stack"?</h3><p>No public use of "EVE stack" or #evestack turned up, and no one who coined it (LinkedIn isn't searchable from here). The nearest phrasings are Cratis's "Cratis stack" and Martin Dilger's Event Modeling + Event Sourcing book.</p></div>
-</div>
-<h2 style="margin-top:32px">Not planted: quiet or couldn't confirm</h2>
-<ul class="wild" id="wild"></ul>
-</div></section>
-</main>
-<div class="panel float" id="float" hidden aria-hidden="true"></div>
-<div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
-<section class="band" style="padding-top:8px" id="packets"><div class="wrap">
+<section class="band tabp" data-tab="garden" style="padding-top:8px" id="packets"><div class="wrap">
 <h2>Seed packets: languages for writing an event model</h2>
 <p style="margin:0 0 16px;color:var(--soft)">Text notations you write an event model in, kept next to your code. A packet isn't a plant: it grows in whichever tools read it. Hover a packet to pull it out and read the back; click or tap it for the full card. Missing a notation? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new?template=add-a-seed-packet.yml" target="_blank" rel="noopener">Add a seed packet ↗</a></p>
 <div class="rack"><div class="sign" aria-hidden="true"><b>The EVE Seed Co.</b><span>Notations for event models</span></div><div class="shelves" id="pks"></div></div>
 <p class="shed">Left in the shed: Fairway spec (CUE, no licence, quiet since March 2026) and eml (Rust, quiet since 2022). ESDM's YAML stays over the wall: it models domains (aggregates, contexts), not Event Modeling's screens and slices.</p>
 </div></section>
+
+
+<section class="band tabp" style="padding-top:18px" data-tab="notes" id="notebook" hidden><div class="wrap">
+<div class="book">
+ <div class="btabs" role="tablist" aria-label="Notebook chapters"><button type="button" role="tab" data-ch="dir" aria-selected="true" style="--tc:#cfe6c4">Directory</button><button type="button" role="tab" data-ch="notes" aria-selected="false" tabindex="-1" style="--tc:#cddcef">Gardener's notes</button><button type="button" role="tab" data-ch="wild" aria-selected="false" tabindex="-1" style="--tc:#efdcb8">Not planted</button></div>
+ <div class="leaf">
+  <div class="bpage" data-ch="dir"><h2>Directory</h2><p class="bsub">Every plant in or around the garden, A to Z, on the gardener's little computer. Type to filter; pick a name for its card, or www for its website.</p><div class="dir" id="dir"></div></div>
+  <div class="bpage" data-ch="notes" hidden><h2>Gardener's notes</h2><p class="bsub">What the gardener noticed while planting. Each note is a Markdown file in <code>notebook/</code>: <a href="https://github.com/jocelynenglund/garden-of-eve/tree/main/notebook" target="_blank" rel="noopener">add or edit one on GitHub ↗</a></p><div class="notes" id="notes"></div></div>
+  <div class="bpage" data-ch="wild" hidden><h2>Not planted: quiet or couldn't confirm</h2><p class="bsub">Tools the gardener looked at but didn't plant. Each is a plant file with <code>"placement": "not-planted"</code>.</p><ul class="wild" id="wild"></ul></div>
+ </div>
+</div>
+</div></section>
+</main>
+<div class="panel float" id="float" hidden aria-hidden="true"></div>
+<div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
+
 
 <footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a> The gardener tends this in their free time, so updates may be slow.</div></footer>
 
@@ -423,6 +447,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 const D=/*DATA*/[];
 const FAM=/*FAM*/[];
 const PK=/*PACK*/[];
+const NOTES=/*NOTES*/[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#4d86c4'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
 const SHORT={'Event Modeling (eventmodeling.org) + Miro template':'eventmodeling.org','Mermaid Event Modeling diagram':'Mermaid','eventsourcing (Python) + UmaDB':'eventsourcing + UmaDB','Other DCB-native stores/libs (long tail)':'DCB long tail','Apache Kafka (as event store)':'Kafka','Akka Persistence':'Akka','Message DB + Eventide':'Message DB','Equinox (+ Propulsion)':'Equinox'};
@@ -754,6 +779,16 @@ function filt(){const s=q.value.trim().toLowerCase();let n=0;
 document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{f[c.dataset.f]=!f[c.dataset.f];c.setAttribute('aria-pressed',f[c.dataset.f]);filt()});
 document.querySelectorAll('.chip[data-bed]').forEach(c=>c.onclick=()=>{f.bed=f.bed===c.dataset.bed?null:c.dataset.bed;document.querySelectorAll('.chip[data-bed]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bed===f.bed));filt()});
 q.addEventListener('input',filt);
+// the gardener's notebook: notes from notebook/*.md, chapters behind index tabs
+document.getElementById('notes').innerHTML=NOTES.map(n=>`<div class="note"><h3>${esc(n.t)}</h3>${n.h}<a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/${esc(n.file)}" target="_blank" rel="noopener">✎ Edit this note on GitHub ↗</a></div>`).join('');
+{const B=[...document.querySelectorAll('.btabs [role=tab]')],ch=c=>{B.forEach(b=>{const on=b.dataset.ch===c;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});document.querySelectorAll('.bpage').forEach(p=>p.hidden=p.dataset.ch!==c)};
+ B.forEach((b,k)=>{b.onclick=()=>ch(b.dataset.ch);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=B[(k+(e.key==='ArrowRight'?1:B.length-1))%B.length];n.focus();n.click()}}});}
+// two pages: the garden (with its soil and seed rack) and the directory with the gardener's notes
+{const T=[...document.querySelectorAll('.tabs [role=tab]')],go=(name,push)=>{T.forEach(b=>{const on=b.id==='tab-'+name;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  document.querySelectorAll('.tabp').forEach(sec=>sec.hidden=sec.dataset.tab!==name);if(push)history.replaceState(null,'',name==='garden'?location.pathname+location.search:'#notes')};
+ T.forEach((b,k)=>{b.onclick=()=>go(b.id.slice(4),true);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=T[(k+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();n.click()}}});
+ const fromHash=()=>{const h=location.hash.slice(1);if(h==='notes')go('notes');else if(h){const el=document.getElementById(h);const sec=el&&el.closest('.tabp');if(sec)go(sec.dataset.tab)}else go('garden')};
+ fromHash();addEventListener('hashchange',fromHash);}
 // the filter bar stays at the top; the pinned preview sits just under it
 {const fw=document.getElementById('fwrap'),set=()=>document.documentElement.style.setProperty('--fbh',fw.offsetHeight+'px');
  set();new ResizeObserver(set).observe(fw);}
@@ -828,7 +863,19 @@ q.addEventListener('input',filt);
 }
 filt();
 // directory + not planted
-document.getElementById('dir').innerHTML=BEDS.map(b=>{const L=D.filter(p=>!p.wd&&p.c.includes(b.k)).sort((x,y)=>x.n.localeCompare(y.n));return `<div class="dcol" style="--bc:${b.c}"><h3>${b.t}<small>${L.length}</small></h3><ul>${L.map(p=>`<li>${lg(p,32)}<div><a href="${/^https?:\/\//.test(p.u)?esc(p.u):'#'}" target="_blank" rel="noopener">${esc(p.n)}</a>${p.c.length===2&&planted(p)?' <span class="tag">tree</span>':''}${p.c.length===3?' <span class="tag">centre</span>':''}${p.o?' <span class="tag" style="background:var(--soft)">over the wall</span>':''}${p.tn?' <span class="tag" style="background:#3f80a9;color:#fff">tent</span>':''}${p.fm?`<span class="dw">by ${esc(p.fm)}</span>`:''}<span class="dw">${esc(p.w.length>140?p.w.slice(0,137)+'…':p.w)}</span></div></li>`).join('')}</ul></div>`}).join('');
+{const where=p=>p.sb?'hammock':p.tn?'tent':p.o?'over the wall':p.wd?'not planted':p.c.length===3?'centre':p.c.length===2?'tree':'bed';
+ const rows=D.map((p,i)=>({p,i})).sort((a,b)=>a.p.n.localeCompare(b.p.n,'en',{sensitivity:'base'}));
+ const eveL=p=>FR.map(([k,l,c])=>`<span class="ev${partsOf(p).includes(k)?' on':''}" style="--ec:${c}">${l}</span>`).join('');
+ document.getElementById('dir').innerHTML=`<div class="pc"><div class="crt"><div class="scr" id="scr"><div class="scl" aria-hidden="true"></div>
+  <p class="sh">EVE-DOS 1.0 · the garden's directory · ${D.length} plants</p>
+  <label class="prompt">C:\\GARDEN&gt; dir <input id="dirq" type="search" spellcheck="false" autocomplete="off" aria-label="Filter the directory by name, maker or bed" placeholder="type to filter"></label>
+  <div class="drow dhd" aria-hidden="true"><span>NAME</span><span>E V E</span><span class="dw2">WHERE</span><span class="dw3">LICENCE</span><span></span></div>
+  <ul class="dlist">${rows.map(({p,i})=>`<li class="drow" data-hay="${esc((p.n+' '+p.m+' '+p.fm+' '+where(p)+' '+p.c.map(bedT).join(' ')).toLowerCase())}"><button type="button" data-open="${i}">${esc(p.n)}</button><span class="eve3" aria-label="${esc(covers(partsOf(p)))}">${eveL(p)}</span><span class="dw2">${where(p)}</span><span class="dw3">${esc(p.tn&&!p.sb?'personal':(LK[p.k]||'').toLowerCase())}</span>${/^https?:\/\//.test(p.u)?`<a href="${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.n)} website">www↗</a>`:'<span></span>'}</li>`).join('')}</ul>
+  <p class="sh" id="dircount" aria-live="polite">${D.length} file(s)</p><span class="cur" aria-hidden="true">█</span></div>
+  <div class="bez"><span>EVE·DOS</span><i class="led" aria-hidden="true"></i></div></div><div class="stand" aria-hidden="true"></div><div class="kbd" aria-hidden="true">${'<i></i>'.repeat(36)}</div></div>`;
+ const Q=document.getElementById('dirq'),L=[...document.querySelectorAll('.dlist .drow')];
+ Q.addEventListener('input',()=>{const v=Q.value.trim().toLowerCase();let n=0;L.forEach(li=>{const ok=!v||li.dataset.hay.includes(v);li.hidden=!ok;if(ok)n++});document.getElementById('dircount').textContent=`${n} file(s)`});
+ document.getElementById('dir').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});}
 document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');
 
 {const byName=n=>D.findIndex(p=>p.n===n);

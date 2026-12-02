@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import validate  # noqa: E402
 
-plants, packets, families, problems = validate.load_and_check(ROOT)
+plants, packets, families, notes, problems = validate.load_and_check(ROOT)
 if problems:
     print('The garden has problems to fix first:\n')
     for p in problems: print('  -', p)
@@ -53,9 +53,20 @@ PK = [{
     'docs': q['docs'], 'dcb': q['dcb']['mark'], 'dcbt': q['dcb']['text'], 'pp': q['people'], 'ct': q['contact'], 'nw': q['news'], 'file': file,
 } for file, q in packets]
 
+import html as _h, re as _re
+def md(text):
+    out = []
+    for para in _re.split(r'\n\s*\n', text.strip()):
+        x = _h.escape(' '.join(para.split()), quote=False)
+        x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
+        x = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{_h.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)} ↗</a>', x)
+        out.append(f'<p>{x}</p>')
+    return ''.join(out)
+NOTES = [{'t': n['title'], 'h': md(n['body']), 'file': f} for f, n in notes]
+
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
 html = open(os.path.join(ROOT, 'page', 'wheel.html')).read()
-html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK))
+html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES))
 open(os.path.join(ROOT, 'page', 'index.html'), 'w').write(html)
 
 planted = [p for p in D if not (p['o'] or p['wd'] or p['tn'])]

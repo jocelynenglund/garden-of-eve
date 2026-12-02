@@ -174,12 +174,34 @@ def load_and_check(root):
         if sum(1 for _, p in plants if p.get('placement') == pl) > 1: out.append(f'plants: only one plant can have placement "{pl}"')
     if sum(1 for _, q in packets if q.get('by_the_tent')) > 1: out.append('packets: only one packet can sit by the tent')
     packets.sort(key=lambda x: (not x[1].get('by_the_tent'), x[0]))
-    return plants, packets, families, out
+    notes = load_notes(root, out)
+    return plants, packets, families, notes, out
+
+
+def load_notes(root, out):
+    """The gardener's notebook: notebook/NN-name.md, a '# Title' line, then paragraphs (**bold** and [links](https://...))."""
+    notes, d = [], os.path.join(root, 'notebook')
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.startswith('_') or not f.endswith('.md'): continue
+        where = f'notebook/{f}'
+        if not re.match(r'^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$', f):
+            out.append(f'{where}: name it with two digits for its place and lowercase words, like "11-my-note.md"')
+        text = open(os.path.join(d, f), encoding='utf-8').read().strip()
+        lines = text.split('\n')
+        if not lines or not lines[0].startswith('# '):
+            out.append(f'{where}: start with a title line, like "# What I noticed"'); continue
+        body = '\n'.join(lines[1:]).strip()
+        if not body: out.append(f'{where}: the note has a title but no text')
+        if '<' in body: out.append(f'{where}: write plain Markdown, no HTML tags')
+        for u in re.findall(r'\]\(([^)]*)\)', body):
+            if not is_link(u): out.append(f'{where}: link {u!r} should be a web address (https://...)')
+        notes.append((where, {'title': lines[0][2:].strip(), 'body': body}))
+    return notes
 
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    plants, packets, families, problems = load_and_check(root)
+    plants, packets, families, notes, problems = load_and_check(root)
     if problems:
         print(f'{len(problems)} thing(s) to fix:\n'); [print('  -', p) for p in problems]; sys.exit(1)
-    print(f'All good: {len(plants)} plants, {len(packets)} seed packets, {len(families)} families.')
+    print(f'All good: {len(plants)} plants, {len(packets)} seed packets, {len(families)} families, {len(notes)} notebook pages.')
