@@ -22,10 +22,12 @@ PLANT = {  # key: (type, required)
     'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
     'people': (list, False), 'contact': (list, False), 'news': (list, False),
     'languages': (list, False), 'storage': (list, False), 'is_store': (bool, False),
+    'researched': (str, False), 'maintainer_checked': (dict, False),
 }
 PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
                   'event_modeling_native': '', 'integrations': '', 'logo': '', 'docs': {},
-                  'people': [], 'contact': [], 'news': [], 'languages': [], 'storage': [], 'is_store': False}
+                  'people': [], 'contact': [], 'news': [], 'languages': [], 'storage': [], 'is_store': False,
+                  'researched': '', 'maintainer_checked': None}
 PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
     'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
@@ -121,6 +123,12 @@ def load_and_check(root):
                     continue
                 if w not in words:
                     out.append(f'{where}: {key} "{w}" isn\'t one of the garden\'s words ({", ".join(words)}); use one of those, or add the word to tools/validate.py in the same pull request')
+        date = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+        if p.get('researched') and not date.match(p['researched']):
+            out.append(f'{where}: "researched" is a date like 2026-12-02')
+        mc = p.get('maintainer_checked')
+        if mc is not None and (not isinstance(mc, dict) or not mc.get('who') or not date.match(str(mc.get('date', '')))):
+            out.append(f'{where}: "maintainer_checked" is {{"who": "your name or GitHub handle", "date": "2026-12-31"}}, set by the tool\'s maintainer')
         dcb = p.get('dcb')
         if not isinstance(dcb, dict) or not isinstance(dcb.get('mark'), bool) or not isinstance(dcb.get('text', ''), str):
             out.append(f'{where}: "dcb" should be {{"mark": true/false, "text": "what it supports"}}')

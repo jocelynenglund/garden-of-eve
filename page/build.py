@@ -40,6 +40,7 @@ for file, p in plants:
         'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'],
         'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
         'ln': p['languages'], 'ist': p['is_store'],
+        'rs': p['researched'], 'mc': p['maintainer_checked'],
         'db': list(dict.fromkeys(x for s in p['storage'] for x in ([s] if isinstance(s, str) else s.get('db', [])))),
         'dd': [s for s in p['storage'] if isinstance(s, str)],
         'vx': [{'v': s['via'], 'db': s.get('db', []), 'nt': s.get('note', '')} for s in p['storage'] if isinstance(s, dict)],

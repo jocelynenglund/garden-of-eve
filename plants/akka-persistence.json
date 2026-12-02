@@ -47,6 +47,7 @@
     "https://doc.akka.io/libraries/akka-persistence-jdbc/current/configuration.html",
     "https://doc.akka.io/libraries/akka-persistence-r2dbc/current/overview.html"
   ],
+  "researched": "2026-12-02",
   "contact": [
     {
       "label": "Contact",

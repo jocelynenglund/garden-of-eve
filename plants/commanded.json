@@ -55,6 +55,7 @@
     "https://github.com/commanded/commanded",
     "https://commanded.hexdocs.pm/choosing-an-event-store.html"
   ],
+  "researched": "2026-12-02",
   "contact": [
     {
       "label": "GitHub Discussions",
