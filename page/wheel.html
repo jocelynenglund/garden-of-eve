@@ -116,6 +116,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .vbtn:hover{transform:translateY(-1px)}
 .vbtn[hidden]{display:none}
 .db{padding:18px 22px 24px}.db dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0}
+.dx a small.role{margin:0 5px 0 6px;font-weight:500;opacity:.8}.dx a small.role::before{content:"· "}
 .dfix{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.dfix a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
 .db dt{color:var(--soft);font-size:14px}.db dd{margin:0}.db a{color:var(--leaf);overflow-wrap:anywhere}
 .x{float:right;font:600 15px Figtree;background:#ffffff14;border:1px solid #ffffff55;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
@@ -547,7 +548,7 @@ document.getElementById('dfam').addEventListener('click',e=>{const b=e.target.cl
 // dialog: two sentences up top, the full text under Notes
 const dlg=document.getElementById('dlg');
 const okUrl=u=>/^(https?:\/\/|mailto:)/.test(u||'');
-const linkRow=(title,links)=>{const L=(links||[]).filter(l=>okUrl(l.url));return L.length?`<dt>${title}</dt><dd class="dx"><div class="dxr"><span></span><span>${L.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.name)}${l.role?` <small>(${esc(l.role)})</small>`:''} ↗</a>`).join('')}</span></div></dd>`:''};
+const linkRow=(title,links)=>{const L=(links||[]).filter(l=>okUrl(l.url));return L.length?`<dt>${title}</dt><dd class="dx"><div class="dxr"><span></span><span>${L.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||l.name)}${l.role?`<small class="role">${esc(l.role)}</small>`:''} ↗</a>`).join('')}</span></div></dd>`:''};
 const reachRows=p=>linkRow('People',p.pp)+linkRow('Contact',p.ct)+linkRow('News and updates',p.nw);
 const fixLink=(n,file)=>{document.getElementById('dedit').href='https://github.com/jocelynenglund/garden-of-eve/edit/main/'+file;document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
