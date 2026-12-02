@@ -80,10 +80,10 @@ out=[p for p in out if not p['name'].startswith('Mermaid')]
 for p in out:
   if p['name']=='Cratis':
     p.update({
-     'what':"Platform with an open-source (MIT) core: Chronicle (event store with projections and reactors), Arc (CQRS commands and queries with TypeScript proxies), Screenplay (a .play event-model language) and Stage, which runs a model as an app and drafts C# Arc + Chronicle apps (Stage.Axon, experimental, renders Java/Spring Boot/Axon apps). Paid per seat: Studio, a collaborative modeling workspace (event brainstorming, screens, Given/When/Then specs beside slices, Play to click through the model as a working app), and Direct, a control plane for coding agents (coming soon). Chronicle also covers PII protection with key erasure, event redaction, namespaces and multi-tenancy, migrations and webhooks. Over 15 million NuGet downloads.",
+     'what':"Platform with an open-source (MIT) core: Chronicle (event store with projections and reactors), Arc (CQRS commands and queries with TypeScript proxies), Screenplay (a .play event-model language) and Stage, which runs a model as an app and drafts C# Arc + Chronicle apps (Stage.Axon, experimental, renders Java/Spring Boot/Axon apps). Paid per seat: Studio, a collaborative modeling workspace (event brainstorming, screens, Given/When/Then specs beside slices, Play to click through the model as a working app), and Direct, a control plane for coding agents (coming soon). Chronicle also covers PII protection with key erasure, event redaction, namespaces and multi-tenancy, migrations and webhooks. Prologue (MIT, experimental) captures an existing system's behaviour into an event model (SQL Server CDC, Postgres logical replication, an HTTP proxy, OTLP); AuthProxy and Identity (MIT) cover sign-in at the edge and OAuth 2.1. Over 2.5 million downloads across NuGet, npm, Docker Hub and Hex (Cratis's own count, October 2026).",
      'ecosystem':".NET first. Chronicle clients for .NET, TypeScript/Node, Kotlin/Java (Spring Boot starter), Elixir, Go (limited) and Python (pre-alpha); Arc on .NET, Spring Boot, Node.js, Go and Elixir/Phoenix. Storage: MongoDB (default), PostgreSQL, SQL Server, SQLite. CLI, Workbench, Narrator (VS Code), Lens (browser), templates, Aspire, Kubernetes, OpenTelemetry, Specifications (BDD).",
      'licence':"Open-source repos MIT (Chronicle, Arc, Screenplay, Stage, CLI, Cratis AI…); Studio and Direct paid per seat (Studio: 14-day trial)",
-     'status':"active; Studio open for sign-up (no beta label); Screenplay v7.1.0 (27 Nov 2026); Cratis AI in preview; Direct coming soon",
+     'status':"active (2 Dec 2026): Chronicle v19.198, Arc v25.7, CLI v3.165, Chronicle MCP v3.2, Prologue v3.3 (experimental), Cratis AI v8.3 (preview), Screenplay v7.1.0 (27 Nov 2026); Studio open for sign-up (no beta label); Direct coming soon",
      'dcb':"partial: DCB-style decisions through fresh reads and conditional appends guarded by concurrency scopes, using event source and stream metadata rather than tags (no tag-based query model)",
      'ai':"Cratis AI (MIT, preview): `cratis ai install`, a plugin for Claude Code, Codex, Copilot and Cursor, or @cratis/pi; its new-vertical-slice prompt scaffolds a whole slice. Chronicle MCP server inspects and operates a live store and turns plain-language requests into projections and read models. Studio has its own MCP server; Direct has a Claude plugin; Prompter answers docs questions on Discord.",
      'ai_feature':"Cratis AI (MIT, preview) for Claude Code, Codex, Copilot and Cursor; Chronicle and Studio MCP servers",
@@ -95,6 +95,59 @@ for p in out:
     p['ecosystem']=p['ecosystem']+"; Cratis maintains build kits for Arc + Chronicle (C#, Java, Kotlin)"
     p['integrations']="Miro templates; open export formats; build kits target Axon, Kurrent, Marten, and Cratis Arc + Chronicle (Cratis's own kits)"
     p['what']=p['what'].replace("(Axon, Kurrent, Marten, Node, Python)","(Axon, Kurrent, Marten, Node, Python, and Cratis Arc + Chronicle through Cratis's kits)")
+# Fact-check round (2026-12-02): licences and versions from a reader's fact-check, each re-checked on the project's own GitHub, site or registry
+FC_LIC = {'Polecat':'MIT','Brighter':'MIT','Laravel Verbs':'MIT','Context Mapper':'Apache 2.0','Occurrent':'Apache 2.0',
+ 'eventsourcing (Python)':'BSD-3-Clause (eventsourcing); Apache 2.0 (UmaDB)','Sekiban':'Apache 2.0 (LICENSE file)','Egon':'GPLv3 per its README (the repo has no LICENSE file)'}
+FC_STATUS = {'Axon Framework':'active: AF 5.0 (late 2025), 5.1 (28 Apr 2026; the commercial Axoniq Framework split off here), latest 5.4.2 (16 Nov 2026)',
+ 'Axon Server':'active (2026.1)','KurrentDB':'active; rename announced Dec 2024, first KurrentDB release 25.0 (2025); latest v26.2.3 (19 Oct 2026)',
+ 'Rails Event Store':'active: v3.3.0 (1 Dec 2026)','Laravel Verbs':'active (v0.9.0, 26 Jul 2026)','Spring Modulith':'active (2.2.0)',
+ 'prooph event-store':'maintenance: 7.12.3 (21 Apr 2025) latest, not archived; prooph event-sourcing lib deprecated since 2019',
+ 'Commanded':'active: v1.4.12 (24 Nov 2026)','Equinox':'active: Equinox 4.1.4 (22 Sep 2026), Propulsion 3.0.2 (Jun 2026)',
+ 'Sequent':'active: 8.2.0 (Apr 2025) is still the latest tag; commits continue (Dec 2026)','Context Mapper':'slow releases: v6.12.0 (Aug 2024) is still the latest; commits continue (Nov 2026)',
+ 'MediatR':'active, commercial since July 2025; v15.0.0 (12 Nov 2026)'}
+for p in out:
+  n=p['name']
+  k=match(n, FC_LIC)
+  if k: p['licence']=FC_LIC[k]; p['lu']=False
+  k=match(n, FC_STATUS)
+  if k: p['status']=FC_STATUS[k]
+  if n=='MediatR': p['licence']='Dual: RPL-1.5 + commercial since 2 July 2025 (free Community edition under USD 5M revenue, for companies that never took more than USD 10M in outside capital)'
+# Fact-check round, part 2 (2026-12-02): placement, flags and wording, each re-checked on the vendor's own site, docs or repo
+for p in out:
+  n=p['name']
+  if n.startswith('KurrentDB'):
+    p['what']=p['what'].replace(' Kurrent (the company) now leads with Capacitor, shared memory for coding agents built on KurrentDB (separate product).',' Kurrent (the company) now leads with kcap (formerly Capacitor, renamed Oct 2026), shared memory for coding agents built on KurrentDB (separate product).')
+    p['dcb']='partial: since 26.1, appendRecords checks the state of other streams at write time ("enables Dynamic Consistency Boundary patterns"); stream-based, no tag queries'
+    p['dcb_flag']=True
+    p['ai_feature']='KurrentDB MCP server (MIT); coding-agent skills for Claude Code and Codex; kurrent-agents (Apache 2.0, early)'
+    p['sources']+=['https://docs.kurrent.io/clients/node/v1.2/appending-events','https://github.com/kurrent-io/KurrentDB/pull/5498','https://github.com/kurrent-io/mcp-server','https://github.com/kurrent-io/coding-agent-skills','https://www.kurrent.io/docs/kcap/help/moving-from-capacitor-to-kcap']
+  if n=='Evident Design':
+    p.update({'name':'EvidentSource (formerly Evident Design)','columns':['modeling','sourcing'],'wild':False,'lc':'paid','lu':False,
+     'what':"Evident Systems' bi-temporal event-sourcing platform, with EvidentSource Designer, a free browser Event Modeling workspace: draw commands, events and state views, then generate a Rust project with the decide and evolve functions. The platform deploys to your own AWS account through AWS Marketplace; a hosted sandbox is free. Successor to oNote.",
+     'ecosystem':'Web (Designer); AWS Marketplace deployment; Rust (generated decide/evolve)','licence':'Commercial: AWS Marketplace with metered usage; Designer and a hosted sandbox are free; no public licence for the platform',
+     'maintainer':'Evident Systems LLC','status':'active (2026)','dcb':'yes: append conditions over selectors (stream, subject, event type), per its docs','dcb_flag':True,
+     'ai_feature':'MCP server; positions itself as the API platform for AI agents','event_modeling_native':'yes: EvidentSource Designer','url':'https://evidentsource.com/','confidence':'medium','logo':'evidentsource',
+     'sources':['https://evidentsource.com/','https://docs.evidentsource.com/introduction/','https://docs.evidentsource.com/getting-started/design-your-first-system/','https://docs.evidentsource.com/deploy/aws-marketplace/','https://docs.evidentsource.com/reference/mcp/','https://docs.evidentsource.com/concepts/dcb/']})
+  if n=='oNote':
+    p['status']='retired: onote.com says "oNote has been retired" and points to EvidentSource Designer'
+  if n=='Evently':
+    p['status']='gone: the preview page found earlier now returns 404'
+  if n.startswith('Akka'):
+    p['ai_feature']='Akka SDK agent components; akka.io calls Akka "the Agentic AI Platform for Enterprises"'
+  if n=='Eventuous':
+    p['ai_feature']='Claude Code plugin (skills and an expert agent, .NET and Go)'
+    p['sources']+=['https://github.com/Eventuous/eventuous-plugin','https://github.com/Eventuous/eventuous-go']
+  if n=='Wolverine':
+    p['dcb']='yes, via Marten or Polecat: a [DcbModel] handler parameter is built from the events matching a tag query, in the aggregate handler workflow'
+    p['dcb_flag']=True
+  if n in ('Marten','Wolverine','Polecat'):
+    p['what']=p['what'].replace('CritterWatch (paid, read-only mode free) monitors and draws the running system as an event model.','CritterWatch (paid, read-only mode free) monitors and draws the running system as an event model, with MCP tools and LLM alert triage.')
+  if n.startswith('EM-Studio'):
+    p['licence']='Commercial SaaS with free start; build kits public under CC BY-NC 4.0 (non-commercial, not open source)'
+    p['sources']+=['https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits']
+  if n.startswith('ESDM'):
+    p['lc']='open'; p['lu']=False; p['licence']='MIT'; p['status']='active: v0.15.0 (17 Sep 2026)'
+    p['sources']+=['https://github.com/thenativeweb/esdm']
 import os
 DOCS = {}
 for f in ('docs-a.json','docs-b.json'):
