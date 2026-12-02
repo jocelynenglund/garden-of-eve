@@ -1,5 +1,5 @@
 name: Plant a seed
-description: A tool, library or service for Event Modeling, vertical slices or event sourcing that the garden is missing
+description: A tool, library or service for Event Modeling, vertical slices or event sourcing that the garden is missing (for a text notation, use Add a seed packet)
 title: "Seed: "
 labels: [seed]
 body:
