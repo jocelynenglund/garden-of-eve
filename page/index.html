@@ -496,7 +496,7 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
  svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
 // seed packets drawn in the garden: the map maker's format by the tent, independent notations (packets.json "wheel") on free soil in the modeling bed
-{const pkt=(p,x,y,rot)=>`<a class="wpk" href="#pk-${PK.indexOf(p)}" aria-label="${esc(p.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g class="pg" transform="rotate(${rot})"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">${esc(p.wn||p.n)}</text></a>`;
+{const pkt=(p,x,y,rot)=>`<g class="wpk" data-pk="${PK.indexOf(p)}" tabindex="0" role="button" aria-label="${esc(p.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g class="pg" transform="rotate(${rot})"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">${esc(p.wn||p.n)}</text></g>`;
  const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp)svg+=pkt(tp,t.x+94,t.y-4,8);
  const b=BEDS[0],taken=items.map(o=>[o.x,o.y+14]),pw=PK.filter(p=>p.wheel);
  pw.forEach((p,j)=>{let best=null,bs=-1;
@@ -562,6 +562,23 @@ W.addEventListener('pointerover',e=>{const t=e.target.closest('.p');if(t){show(D
 W.addEventListener('pointerout',e=>{const t=e.target.closest('.p');if(t&&!t.contains(e.relatedTarget))unvine()});
 W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))unvine()});
 W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setTab();show(D[+t.dataset.i]);vine(+t.dataset.i)}});
+// seed packets in the garden: the same preview and card as a plant
+const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="true"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
+const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l">${icon('spark')}AI</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
+function openPk(i){const p=PK[i];document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
+ document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=`<span class="nl" style="--rc:${RING[p.lc]||RING.none};width:52px;height:52px">${pkIcon}</span>`;
+ const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
+ const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
+ const d0=p.docs[0],dv=document.getElementById('dv');if(d0&&/^https?:\/\//.test(d0.url)){dv.href=d0.url;dv.textContent='Visit '+d0.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
+ const gi=p.g.filter(n=>D.some(q=>q.n===n)).join(', ');
+ const rows=[['Format',p.f],['Licence',`${LK[p.lc]||''}${p.lu?' (unconfirmed)':''}${LK[p.lc]?': ':''}${p.lic}`],['Maintainer',p.m],['Status',p.st],['Turns into code',p.code?'Yes':'No, it draws the model'],['AI',p.ai],['Grows in',gi],['Notes',cut?p.w:'']].filter(r=>r[1]);
+ document.getElementById('dd').innerHTML=`<dt>Links</dt><dd class="dx"><div class="dxr"><span></span><span>${p.docs.filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div></dd>`+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
+const pkOf=e=>e.target.closest('.wpk');
+W.addEventListener('pointerover',e=>{const t=pkOf(e);if(t)showPk(PK[+t.dataset.pk])});
+W.addEventListener('focusin',e=>{const t=pkOf(e);if(t)showPk(PK[+t.dataset.pk])});
+W.addEventListener('click',e=>{const t=pkOf(e);if(t)openPk(+t.dataset.pk)});
+W.addEventListener('keydown',e=>{const t=pkOf(e);if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPk(+t.dataset.pk)}});
 document.getElementById('dx').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{vineFor=undefined;unvine()});document.getElementById('keyfruit').innerHTML=eve(['modeling','sourcing'],22);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // day / night garden
 const root=document.documentElement,tb=document.getElementById('theme'),tt=document.getElementById('themet');
