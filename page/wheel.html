@@ -203,7 +203,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 #keyp>summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .wheel .k-tent .lb{font-weight:700}
 .wheel .glow{fill:#f3c64f;opacity:0;transition:opacity .3s}
-.wheel .p.sib{opacity:1!important}.wheel .p.sib .glow{opacity:.55}
+.wheel.grove .p:not(.sib),.wheel.grove .wpk{opacity:.28;filter:saturate(.4);transition:opacity .3s,filter .3s}.wheel .p.sib{opacity:1!important}.wheel .p.sib .glow{opacity:.55}
 .wheel .vines{pointer-events:none;opacity:0;transition:opacity .35s}.wheel .vines.on{opacity:1}
 .wheel .vine{fill:none;stroke:var(--vine);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 10}
 .wheel .vine2{fill:none;stroke:var(--vine);stroke-width:1.6;opacity:.55}
@@ -624,7 +624,7 @@ const POS={};items.forEach(o=>POS[o.i]=o);
 const VN=document.getElementById('vines');let vineFor=null;
 const sibsOf=p=>p.fm?D.map((q,i)=>i).filter(i=>D[i].fm===p.fm&&POS[i]):[];
 function vine(i){if(i===vineFor)return;vineFor=i;W.querySelectorAll('.p.sib').forEach(e=>e.classList.remove('sib'));
- const S=i==null?[]:sibsOf(D[i]);if(S.length<2){VN.classList.remove('on');return}
+ const S=i==null?[]:sibsOf(D[i]);W.classList.toggle('grove',S.length>1);if(S.length<2){VN.classList.remove('on');return}
  S.forEach(j=>W.querySelector(`.p[data-i="${j}"]`)?.classList.add('sib'));
  const pts=S.map(j=>POS[j]).sort((a,b)=>angOf(a)-angOf(b)||Math.hypot(a.x-C,a.y-C)-Math.hypot(b.x-C,b.y-C));let d='',lv='';
  for(let k=0;k<pts.length-1;k++){const A=pts[k],B=pts[k+1],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,bend=Math.min(60,L*.28)*(k%2?-1:1);
@@ -632,7 +632,7 @@ function vine(i){if(i===vineFor)return;vineFor=i;W.querySelectorAll('.p.sib').fo
   [.3,.7].forEach((t,m)=>{const x=(1-t)*(1-t)*A.x+2*(1-t)*t*cx+t*t*B.x,y=(1-t)*(1-t)*A.y+2*(1-t)*t*cy+t*t*B.y,tx=2*(1-t)*(cx-A.x)+2*t*(B.x-cx),ty=2*(1-t)*(cy-A.y)+2*t*(B.y-cy);
    lv+=`<ellipse class="vleaf" cx="${f1(x)}" cy="${f1(y)}" rx="7" ry="3.4" transform="rotate(${f1(Math.atan2(ty,tx)*180/Math.PI+(m?40:-40))} ${f1(x)} ${f1(y)})"/>`});}
  VN.innerHTML=`<path class="vine2" d="${d}"/><path class="vine" d="${d}"/>${lv}`;requestAnimationFrame(()=>VN.classList.add('on'));}
-const unvine=()=>{if(dlg.open)return;vineFor=undefined;VN.classList.remove('on');W.querySelectorAll('.p.sib').forEach(e=>e.classList.remove('sib'))};
+const unvine=()=>{if(dlg.open)return;vineFor=undefined;W.classList.remove('grove');VN.classList.remove('on');W.querySelectorAll('.p.sib').forEach(e=>e.classList.remove('sib'))};
 // side panel (no live region: hover would chatter)
 const touch=matchMedia('(hover: none)').matches;
 const now=document.getElementById('now');
