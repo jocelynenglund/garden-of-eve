@@ -148,6 +148,21 @@ for p in out:
   if n.startswith('ESDM'):
     p['lc']='open'; p['lu']=False; p['licence']='MIT'; p['status']='active: v0.15.0 (17 Sep 2026)'
     p['sources']+=['https://github.com/thenativeweb/esdm']
+# Event model in repo (2026-12-02): the model can live as text files in your own repository; each checked on the tool's own docs or repo
+REPO = {
+ "EM-Studio (Nebulit)": "Partly: The board is the source of truth, but its CLI fetches each slice (with its specs) into .slices/ JSON files in your repo for the build agent; changes are made on the board.",
+ "EventCatalog": "Partly: Domains, services, events, commands, queries and flows are Markdown files in your repo that EventCatalog renders; it is a documentation catalog, with no slices or Given/When/Then.",
+ "Context Mapper": "Partly: Models are .cml text files in your repo (bounded contexts, aggregates, domain events, commands, flows); it is strategic DDD, with no slices or Given/When/Then.",
+ "ESDM (Event-Sourced Domain Modeling)": "Yes: Models are YAML files next to your code, checked by a linter and reviewed in pull requests; an extension adds Given/When/Then scenarios.",
+ "Cratis": "Yes: The model is a text .play file (Screenplay: commands, events, views, specifications) kept in your repo; VS Code, Studio and Stage read it.",
+ "Event Book": "Partly: Reads and writes a plain-text model.md (events, commands, views, Given/When/Then) at a path you choose, and generates spec stubs into your repo; the live book itself is kept in the browser or the MCP store, not in the repo.",
+ "Emlang": "Yes: Models are YAML files in your repo (slices, steps, Given/When/Then); the emlang CLI lints, formats and draws them."
+}
+REPO_SRC = {"EM-Studio (Nebulit)": ["https://eventmodelers.ai/", "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"], "EventCatalog": ["https://www.eventcatalog.dev/docs/development/getting-started/introduction", "https://www.eventcatalog.dev/docs/development/guides/domains/introduction"], "Context Mapper": ["https://contextmapper.org/", "https://contextmapper.org/docs/language-reference/"], "ESDM (Event-Sourced Domain Modeling)": ["https://www.esdm.io/", "https://github.com/thenativeweb/esdm"], "Cratis": ["https://raw.githubusercontent.com/Cratis/Screenplay/main/README.md", "https://www.cratis.io/"], "Event Book": ["https://adventvibes.itsybit.se/event-model.md", "https://github.com/jocelynenglund/event-book-mcp"], "Emlang": ["https://emlang-project.github.io/", "https://emlang-project.github.io/cli.html"]}
+for p in out:
+  if p['name'] in REPO:
+    p['repo_model']=REPO[p['name']]
+    p['sources']=p.get('sources',[])+[u for u in REPO_SRC[p['name']] if u not in p.get('sources',[])]
 import os
 DOCS = {}
 for f in ('docs-a.json','docs-b.json'):
