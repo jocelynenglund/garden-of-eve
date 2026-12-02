@@ -50,7 +50,7 @@ PK = [{
     'n': q['name'], 'wn': q['short_name'], 'f': q['format'], 'w': q['what'], 'm': q['maintainer'], 'st': q['status'],
     'lc': q['licence']['class'], 'lic': q['licence']['text'], 'lu': q['licence']['unconfirmed'],
     'code': q['turns_into_code'], 'ai': q['ai'], 'g': q['grows_in'], 'tent': q['by_the_tent'], 'wheel': q['in_the_garden'],
-    'docs': q['docs'], 'pp': q['people'], 'ct': q['contact'], 'nw': q['news'], 'file': file,
+    'docs': q['docs'], 'dcb': q['dcb']['mark'], 'dcbt': q['dcb']['text'], 'pp': q['people'], 'ct': q['contact'], 'nw': q['news'], 'file': file,
 } for file, q in packets]
 
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')

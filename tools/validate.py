@@ -32,9 +32,9 @@ PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
     'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
     'grows_in': (list, False), 'by_the_tent': (bool, False), 'in_the_garden': (bool, False), 'docs': (list, True),
-    'people': (list, False), 'contact': (list, False), 'news': (list, False),
+    'people': (list, False), 'contact': (list, False), 'news': (list, False), 'dcb': (dict, False),
 }
-PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
+PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'dcb': {'mark': False, 'text': ''}, 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
                    'people': [], 'contact': [], 'news': []}
 
 
@@ -162,6 +162,9 @@ def load_and_check(root):
         if q.get('name') in pk_names: out.append(f'{where}: there is already a packet named "{q["name"]}"')
         pk_names.add(q.get('name'))
         check_licence(where, q.get('licence'), out)
+        qd = q.get('dcb')
+        if not isinstance(qd, dict) or not isinstance(qd.get('mark'), bool) or not isinstance(qd.get('text', ''), str):
+            out.append(f'{where}: "dcb" should be {{"mark": true/false, "text": "how the notation writes DCB"}}; mark it only when the notation itself can express it')
         for g in q.get('grows_in', []):
             if g not in names: out.append(f'{where}: grows_in "{g}" should be the exact name of a plant')
         for l in q.get('docs', []):
