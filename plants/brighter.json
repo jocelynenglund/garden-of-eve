@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "RabbitMQ, Azure Service Bus, SQL outbox",
-  "confidence": "medium",
   "logo": "logos/brighter.png",
   "docs": {
     "slices": [

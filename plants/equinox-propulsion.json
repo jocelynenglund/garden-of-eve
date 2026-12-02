@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "KurrentDB, Message DB, DynamoDB, Cosmos",
-  "confidence": "medium",
   "logo": "logos/equinox-propulsion.png",
   "docs": {
     "sourcing": [

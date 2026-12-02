@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Wolverine, CritterWatch; EM-Studio build kit",
-  "confidence": "high",
   "logo": "logos/marten.png",
   "docs": {
     "sourcing": [

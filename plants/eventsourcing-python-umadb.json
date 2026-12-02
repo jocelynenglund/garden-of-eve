@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "eventsourcing-umadb",
-  "confidence": "high",
   "logo": "logos/eventsourcing-python-umadb.png",
   "docs": {
     "sourcing": [

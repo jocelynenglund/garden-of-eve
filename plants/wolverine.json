@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Marten, Polecat, CritterWatch",
-  "confidence": "high",
   "logo": "logos/wolverine.png",
   "docs": {
     "slices": [

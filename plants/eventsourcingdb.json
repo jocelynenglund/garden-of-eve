@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "ESDM, ArchitectureKit (Go/Rust)",
-  "confidence": "high",
   "logo": "logos/eventsourcingdb.png",
   "docs": {
     "sourcing": [

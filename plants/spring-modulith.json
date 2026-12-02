@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Spring Boot",
-  "confidence": "high",
   "logo": "logos/spring-modulith.png",
   "docs": {
     "slices": [

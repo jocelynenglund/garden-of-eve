@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "none",
-  "confidence": "high",
   "logo": "logos/egon-io.png",
   "docs": {
     "modeling": [

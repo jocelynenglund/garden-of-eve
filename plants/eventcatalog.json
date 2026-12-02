@@ -23,7 +23,6 @@
   "event_model_in_repo": "Partly: Domains, services, events, commands, queries and flows are Markdown files in your repo that EventCatalog renders; it is a documentation catalog, with no slices or Given/When/Then.",
   "event_modeling_native": false,
   "integrations": "AsyncAPI, OpenAPI, Confluence, Miro, Slack",
-  "confidence": "medium",
   "logo": "logos/eventcatalog.png",
   "docs": {
     "modeling": [

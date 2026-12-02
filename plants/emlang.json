@@ -23,7 +23,6 @@
   "event_model_in_repo": "Yes: Models are YAML files in your repo (slices, steps, Given/When/Then); the emlang CLI lints, formats and draws them.",
   "event_modeling_native": true,
   "integrations": "Text files in your repo; HTML diagrams",
-  "confidence": "high",
   "logo": "logos/emlang.png",
   "docs": {},
   "sources": [

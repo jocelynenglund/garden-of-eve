@@ -24,7 +24,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "EventStore (Postgres), in-memory",
-  "confidence": "medium",
   "logo": "logos/commanded.png",
   "docs": {
     "slices": [

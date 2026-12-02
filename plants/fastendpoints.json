@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "FluentValidation",
-  "confidence": "high",
   "logo": "logos/fastendpoints.png",
   "docs": {
     "slices": [

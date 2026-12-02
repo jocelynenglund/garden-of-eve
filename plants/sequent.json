@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "ActiveRecord/Postgres",
-  "confidence": "medium",
   "logo": "logos/sequent.jpg",
   "docs": {
     "sourcing": [

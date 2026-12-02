@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Orleans",
-  "confidence": "high",
   "logo": "logos/sekiban.png",
   "docs": {
     "sourcing": [

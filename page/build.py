@@ -37,7 +37,7 @@ for file, p in plants:
         'rp': p['event_model_in_repo'], 'r': bool(p['event_model_in_repo']),
         'em': str(p['event_modeling_native']), 'i': p['integrations'],
         'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at in ('tent', 'sleeping-bag'), 'sb': at == 'sleeping-bag', 'fm': p['family'],
-        'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'], 'q': p['confidence'],
+        'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'],
         'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
         'ln': p['languages'], 'ist': p['is_store'],
         'db': list(dict.fromkeys(x for s in p['storage'] for x in ([s] if isinstance(s, str) else s.get('db', [])))),

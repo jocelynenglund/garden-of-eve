@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "prooph board (same people, separate product)",
-  "confidence": "medium",
   "logo": "logos/prooph-event-store.png",
   "docs": {
     "sourcing": []

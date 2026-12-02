@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": true,
   "integrations": "Kafka, Avro, event store codegen (webinar)",
-  "confidence": "low",
   "logo": "",
   "docs": {},
   "sources": [

@@ -24,7 +24,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "KurrentDB, PostgreSQL, MongoDB, SQLite",
-  "confidence": "medium",
   "logo": "logos/emmett.jpg",
   "docs": {
     "slices": [

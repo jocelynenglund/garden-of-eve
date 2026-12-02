@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "many transports",
-  "confidence": "low",
   "logo": "logos/nservicebus.png",
   "docs": {
     "slices": [

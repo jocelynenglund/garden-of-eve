@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Eventuous, Emmett, Equinox, EM-Studio build kit",
-  "confidence": "high",
   "logo": "logos/kurrentdb.png",
   "docs": {
     "sourcing": [

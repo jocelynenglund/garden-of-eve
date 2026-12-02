@@ -23,7 +23,6 @@
   "event_model_in_repo": "Partly: Models are .cml text files in your repo (bounded contexts, aggregates, domain events, commands, flows); it is strategic DDD, with no slices or Given/When/Then.",
   "event_modeling_native": false,
   "integrations": "PlantUML, MDSL, JHipster",
-  "confidence": "medium",
   "logo": "logos/context-mapper.png",
   "docs": {
     "modeling": [

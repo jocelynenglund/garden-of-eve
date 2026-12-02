@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": true,
   "integrations": "Jira, ClickUp (per eventmodeling.org)",
-  "confidence": "low",
   "logo": "logos/modellution.png",
   "docs": {},
   "sources": [
