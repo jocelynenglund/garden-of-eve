@@ -116,6 +116,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .vbtn:hover{transform:translateY(-1px)}
 .vbtn[hidden]{display:none}
 .db{padding:18px 22px 24px}.db dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0}
+.dfix{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.dfix a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
 .db dt{color:var(--soft);font-size:14px}.db dd{margin:0}.db a{color:var(--leaf);overflow-wrap:anywhere}
 .x{float:right;font:600 15px Figtree;background:#ffffff14;border:1px solid #ffffff55;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
 .x:hover{background:#ffffff2a}
@@ -285,7 +286,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 </main>
 <footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a></div></footer>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix"><a id="dfix" target="_blank" rel="noopener">Something wrong or missing here? Suggest a fix ↗</a></p></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="appleg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ef5a4a"/><stop offset="1" stop-color="#a8231d"/></radialGradient>
@@ -541,8 +542,9 @@ const famTree=p=>{const f=famOf(p);if(!f)return '';
 document.getElementById('dfam').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});
 // dialog: two sentences up top, the full text under Notes
 const dlg=document.getElementById('dlg');
+const fixLink=n=>{document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
-function open(i){const p=D[i];vine(i);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
+function open(i){const p=D[i];vine(i);fixLink(p.n);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
  document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=lg(p,52);
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
  const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
@@ -570,7 +572,7 @@ W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setT
 // seed packets in the garden: the same preview and card as a plant
 const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="true"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
 const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l">${icon('spark')}AI</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
-function openPk(i){const p=PK[i];document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
+function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)');document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
  document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=`<span class="nl" style="--rc:${RING[p.lc]||RING.none};width:52px;height:52px">${pkIcon}</span>`;
  const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');

@@ -28,7 +28,7 @@ Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and
 | `logos/` | Logos, embedded into the page as data URIs |
 | `page/wheel.html` | The page template (all CSS and JS inline) |
 | `page/build.py` | Injects the data into the template, writes `page/index.html` |
-| `page/index.html` | The built page, as published |
+| `page/index.html` | The built page (made by the workflows, not committed) |
 
 ## Rebuild
 ```sh
@@ -36,4 +36,4 @@ cd garden-of-eve && python3 -I fixes.py
 cd page && python3 -I build.py
 # or: npm install && npm run build && npm run check   (check: JS errors, broken images, label overlaps at desktop, dark and phone)
 ```
-Then republish `page/index.html` to the artifact. It's public, so every republish goes straight to everyone with the link.
+A merge to main rebuilds and publishes GitHub Pages; the claude.ai copy is republished by hand from the built `page/index.html`.
