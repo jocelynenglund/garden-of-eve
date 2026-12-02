@@ -54,6 +54,8 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .wheel .fr1,.wheel .fr2{fill:none;opacity:0}.wheel .fr1{stroke:#0c1f11;stroke-width:4.5}.wheel .fr2{stroke:#fff;stroke-width:3}
 .wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
 .wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
+.zbar{display:none}
+.wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}
 .wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
 .wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
 .wheel .bn{font:400 29px 'Young Serif',serif;fill:#f6faef;letter-spacing:.4px}
@@ -196,7 +198,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#now{order:1}.dir{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.wheel .lb{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
+@media(max-width:600px){.wheel:not(.zoomed) .lb{display:none}.wheel.zoomed .lb{font-size:22px}.zbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.zbar span{font:600 13px Figtree,sans-serif;width:100%;color:var(--ink);opacity:.8}.zbar button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Figtree,sans-serif;box-shadow:inset 0 -3px 0 var(--zc,transparent)}.zbar button.on{background:var(--zc);color:#1d2a1f}.zbar .zall{background:var(--ink);color:var(--card);box-shadow:none}.zbar .zall[hidden]{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
 .wheelbox{position:relative}
 .skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
 .skip:focus{transform:none;opacity:1}
@@ -417,7 +419,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -728,6 +730,18 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'|
    const [x,y]=pt(r,a),dm=Math.min(...taken.map(([u,v])=>Math.hypot(x-u,(y+12-v)*1.3)));if(dm>bs){bs=dm;best=[x,y]}}
   if(best){taken.push([best[0],best[1]+12]);svg+=pkt(p,best[0],best[1],j%2?-7:7)}});}
 const W=document.getElementById('wheel');W.innerHTML=svg;
+// phones: zoom into one bed (names show when zoomed), and back to the whole garden
+{const VB0=[-110,-100,1220,1220],zb=document.getElementById('zbar');let vb=VB0.slice(),anim=0;
+ const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))};
+ const go=t=>{cancelAnimationFrame(anim);const f=vb.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+  const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+ const boxFor=z=>{const pts=items.filter(o=>o.kind==='plant'||o.kind==='tree'||o.kind==='heart').filter(o=>{const c=o.p?.c||[];return z==='centre'?o.kind==='heart':o.kind!=='heart'&&c.includes(z)});
+  if(!pts.length)return VB0;let x0=Math.min(...pts.map(o=>o.x)),x1=Math.max(...pts.map(o=>o.x)),y0=Math.min(...pts.map(o=>o.y)),y1=Math.max(...pts.map(o=>o.y));
+  const side=Math.max(x1-x0,y1-y0)+190,cx=(x0+x1)/2,cy=(y0+y1)/2;return [cx-side/2,cy-side/2,side,side]};
+ zb.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
+  zb.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b&&z!=='all'));zb.querySelector('.zall').hidden=z==='all';
+  W.classList.toggle('zoomed',z!=='all');go(z==='all'?VB0:boxFor(z));if(z==='all')zb.querySelector('[data-z="modeling"]').focus()});
+ addEventListener('resize',()=>{if(!matchMedia('(max-width:600px)').matches&&W.classList.contains('zoomed')){W.classList.remove('zoomed');zb.querySelector('.zall').hidden=true;zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));setVB(VB0)}});}
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
 const VN=document.getElementById('vines');let vineFor=null;
