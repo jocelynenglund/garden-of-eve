@@ -61,7 +61,7 @@
  {
   "n": "Event Modeling HCL",
   "f": "HCL",
-  "m": "The event-modeling-hcl org",
+  "m": "The event-modeling-hcl project (independent)",
   "lc": "open",
   "lic": "Apache-2.0",
   "st": "experimental: spec v0.8.0, CLI v0.18.0",
@@ -71,12 +71,16 @@
   "g": [],
   "docs": [
    {
-    "label": "Get started",
-    "url": "https://event-modeling-hcl.github.io/start.html"
+    "label": "GitHub (event-modeling-hcl)",
+    "url": "https://github.com/event-modeling-hcl"
    },
    {
-    "label": "Language reference",
-    "url": "https://event-modeling-hcl.github.io/reference.html"
+    "label": "CLI repo (emhcl)",
+    "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl"
+   },
+   {
+    "label": "Get started",
+    "url": "https://event-modeling-hcl.github.io/start.html"
    },
    {
     "label": "AI plugin",
