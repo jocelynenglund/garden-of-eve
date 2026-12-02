@@ -273,8 +273,10 @@ html[data-dig]::view-transition-group(root){background:linear-gradient(#3e8a47 0
 body.fs.fs-under{overflow:auto}
 body.fs header,body.fs footer,body.fs section{display:none}
 body.fs:not(.fs-under) #garden,body.fs.fs-under #roots{display:block;padding:0}
-body.fs #garden .stage{display:block;margin:0;max-width:none}body.fs #garden .side,body.fs #garden .fsb,body.fs #garden>.wrap:not(.stage){display:none}
-body.fs .wheelbox{height:calc(100vh - 76px);height:calc(100dvh - 76px);aspect-ratio:1;max-width:100%;margin:64px auto 0}
+body.fs #garden .stage{display:block;margin:0;max-width:none}body.fs #garden .side,body.fs #garden .fsb,body.fs #garden>.wrap:not(.stage):not(#fwrap){display:none}
+body.fs #fwrap{position:static;max-width:none;padding:8px 16px 0}body.fs #fwrap .fbar{margin:0}
+body.fs:not(.fs-under) .fsbar{top:auto;bottom:12px}
+body.fs .wheelbox{height:calc(100vh - var(--fbh,70px) - 84px);height:calc(100dvh - var(--fbh,70px) - 84px);aspect-ratio:1;max-width:100%;margin:10px auto 0}
 body.fs .wheel{height:100%;width:auto;max-width:100%;margin:0 auto}
 body.fs #roots .wrap{max-width:none;padding:64px 16px 0}body.fs #roots h2,body.fs #roots .ulede,body.fs #roots .fsb{display:none}
 body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:calc((100dvh - 84px) * 1200 / 680);margin:0 auto}
@@ -637,7 +639,7 @@ const now=document.getElementById('now');
 const floatOn=()=>document.body.classList.contains('fs')&&matchMedia('(hover: hover)').matches;
 const FL=document.getElementById('float');let flT=null;
 const flHide=()=>{clearTimeout(flT);FL.classList.remove('on');flT=setTimeout(()=>{if(!FL.classList.contains('on'))FL.hidden=true},160)};
-const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;FL.style.right='16px';FL.style.top='76px';FL.style.width='340px';
+const flShow=(html,t)=>{clearTimeout(flT);FL.innerHTML=html;FL.hidden=false;FL.style.right='16px';FL.style.top=(document.getElementById('fwrap').getBoundingClientRect().bottom+12)+'px';FL.style.width='340px';
  requestAnimationFrame(()=>FL.classList.add('on'))};
 const peek=(fn,arg,t)=>{if(!floatOn()||!t){fn(arg);return}fn(arg);const html=now.innerHTML;show(null);flShow(html,t)};
 const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
