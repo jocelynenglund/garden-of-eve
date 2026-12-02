@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "ASP.NET Core",
-  "confidence": "high",
   "logo": "logos/mediatr.png",
   "docs": {
     "slices": [

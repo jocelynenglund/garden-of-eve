@@ -23,7 +23,6 @@
   "event_model_in_repo": "Partly: Reads and writes a plain-text model.md (events, commands, views, Given/When/Then) at a path you choose, and generates spec stubs into your repo; the live book itself is kept in the browser or the MCP store, not in the repo.",
   "event_modeling_native": true,
   "integrations": "Given/When/Then exports from .NET and JS tests",
-  "confidence": "high",
   "logo": "logos/event-book.png",
   "docs": {
     "modeling": [

@@ -25,7 +25,6 @@
   "event_model_in_repo": "Yes: the plan is plan/model.json in your repo, with your feedback rounds and test results (plan/built.json) beside it.",
   "event_modeling_native": true,
   "integrations": "Exports the plan to EM-Studio (eventmodelers.ai)",
-  "confidence": "high",
   "logo": "logos/eve-template.png",
   "docs": {
     "modeling": [

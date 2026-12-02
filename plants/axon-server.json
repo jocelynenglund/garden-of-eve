@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Axon/Axoniq Framework",
-  "confidence": "high",
   "logo": "logos/axon-server.png",
   "docs": {
     "sourcing": [

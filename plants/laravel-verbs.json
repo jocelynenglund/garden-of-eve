@@ -24,7 +24,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Laravel 10-13",
-  "confidence": "high",
   "logo": "logos/laravel-verbs.png",
   "docs": {
     "slices": [

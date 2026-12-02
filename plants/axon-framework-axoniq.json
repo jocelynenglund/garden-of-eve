@@ -24,7 +24,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "EM-Studio build kit (Axon+Java); Martin Dilger's book uses Axon",
-  "confidence": "high",
   "logo": "logos/axon-framework-axoniq.png",
   "docs": {
     "slices": [

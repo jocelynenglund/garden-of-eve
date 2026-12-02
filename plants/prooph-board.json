@@ -25,7 +25,6 @@
   "event_model_in_repo": "Partly: a board exports as a file (XML) you can keep in your repo and open again from its GitHub link, and a playshot export (JSON) goes into a Cody Engine app's repo at data/playshot.json. You still edit the model on the board.",
   "event_modeling_native": "yes: its own Event Modeling board; Cody generates code from it",
   "integrations": "MCP; Event Engine (prooph, separate project)",
-  "confidence": "high",
   "logo": "logos/prooph-board.png",
   "docs": {
     "modeling": [

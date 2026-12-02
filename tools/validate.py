@@ -18,13 +18,13 @@ PLANT = {  # key: (type, required)
     'name': (str, True), 'beds': (list, True), 'placement': (str, True), 'what': (str, True), 'url': (str, True),
     'maintainer': (str, True), 'family': (str, False), 'ecosystem': (str, False), 'status': (str, True),
     'licence': (dict, True), 'dcb': (dict, False), 'ai': (str, False), 'event_model_in_repo': (str, False),
-    'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False), 'confidence': (str, False),
+    'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False),
     'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
     'people': (list, False), 'contact': (list, False), 'news': (list, False),
     'languages': (list, False), 'storage': (list, False), 'is_store': (bool, False),
 }
 PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
-                  'event_modeling_native': '', 'integrations': '', 'confidence': 'high', 'logo': '', 'docs': {},
+                  'event_modeling_native': '', 'integrations': '', 'logo': '', 'docs': {},
                   'people': [], 'contact': [], 'news': [], 'languages': [], 'storage': [], 'is_store': False}
 PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),

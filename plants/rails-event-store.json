@@ -23,7 +23,6 @@
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Rails",
-  "confidence": "medium",
   "logo": "logos/rails-event-store.png",
   "docs": {
     "sourcing": [

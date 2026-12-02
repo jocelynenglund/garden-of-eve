@@ -23,7 +23,6 @@
   "event_model_in_repo": "Yes: Models are YAML files next to your code, checked by a linter and reviewed in pull requests; an extension adds Given/When/Then scenarios.",
   "event_modeling_native": false,
   "integrations": "EventSourcingDB family",
-  "confidence": "medium",
   "logo": "logos/esdm.png",
   "docs": {
     "modeling": [
