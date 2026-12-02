@@ -1,6 +1,8 @@
 {
   "name": "My Tool",
-  "beds": ["modeling"],
+  "beds": [
+    "modeling"
+  ],
   "placement": "garden",
   "what": "One or two plain sentences: what it is and what it does for Event Modeling, vertical slices or event sourcing.",
   "url": "https://example.com/",
@@ -8,8 +10,15 @@
   "family": "",
   "ecosystem": "Languages, platforms or hosting",
   "status": "active: v1.2.0 (1 Dec 2026)",
-  "licence": {"class": "open", "text": "MIT", "unconfirmed": false},
-  "dcb": {"mark": false, "text": "n/a"},
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
   "ai": "",
   "event_model_in_repo": "",
   "event_modeling_native": "",
@@ -17,7 +26,46 @@
   "confidence": "high",
   "logo": "logos/my-tool.png",
   "docs": {
-    "modeling": [{"label": "Getting started", "url": "https://example.com/docs"}]
+    "modeling": [
+      {
+        "label": "Getting started",
+        "url": "https://example.com/docs"
+      }
+    ]
   },
-  "sources": ["https://example.com/", "https://github.com/example/my-tool"]
+  "people": [
+    {
+      "name": "Ada Example",
+      "role": "maintainer",
+      "url": "https://www.linkedin.com/in/ada-example"
+    }
+  ],
+  "contact": [
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/example"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:hello@example.com"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://example.com/blog"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/example/my-tool/releases"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/example"
+    }
+  ],
+  "sources": [
+    "https://example.com/",
+    "https://github.com/example/my-tool"
+  ]
 }

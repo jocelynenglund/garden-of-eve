@@ -38,13 +38,14 @@ for file, p in plants:
         'em': str(p['event_modeling_native']), 'i': p['integrations'],
         'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at == 'tent', 'fm': p['family'],
         'lg': logo(p['logo']), 'u': p['url'], 'src': p['sources'], 'dx': p['docs'], 'q': p['confidence'],
+        'pp': p['people'], 'ct': p['contact'], 'nw': p['news'],
         'file': file,
     })
 PK = [{
     'n': q['name'], 'wn': q['short_name'], 'f': q['format'], 'w': q['what'], 'm': q['maintainer'], 'st': q['status'],
     'lc': q['licence']['class'], 'lic': q['licence']['text'], 'lu': q['licence']['unconfirmed'],
     'code': q['turns_into_code'], 'ai': q['ai'], 'g': q['grows_in'], 'tent': q['by_the_tent'], 'wheel': q['in_the_garden'],
-    'docs': q['docs'], 'file': file,
+    'docs': q['docs'], 'pp': q['people'], 'ct': q['contact'], 'nw': q['news'], 'file': file,
 } for file, q in packets]
 
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')

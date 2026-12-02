@@ -43,5 +43,17 @@
   },
   "sources": [
     "https://www.nuget.org/packages/Paramore.Brighter"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/BrighterCommand/Brighter/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/BrighterCommand/Brighter/releases"
+    }
   ]
 }

@@ -45,5 +45,29 @@
     "https://www.eventcatalog.dev/",
     "https://www.eventcatalog.dev/docs/development/getting-started/introduction",
     "https://www.eventcatalog.dev/docs/development/guides/domains/introduction"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://www.eventcatalog.dev/contact-us"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/event-catalog/eventcatalog/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://www.eventcatalog.dev/blog"
+    },
+    {
+      "label": "Changelog",
+      "url": "https://www.eventcatalog.dev/changelog"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/eventcatalog"
+    }
   ]
 }

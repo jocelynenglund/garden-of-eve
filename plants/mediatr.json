@@ -40,5 +40,21 @@
   "sources": [
     "https://github.com/LuckyPennySoftware/MediatR/discussions/1123",
     "https://www.componentsource.com/product/mediatr/licensing"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/LuckyPennySoftware/MediatR/discussions"
+    },
+    {
+      "label": "Email (sales)",
+      "url": "mailto:sales@luckypennysoftware.com"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/LuckyPennySoftware/MediatR/releases"
+    }
   ]
 }

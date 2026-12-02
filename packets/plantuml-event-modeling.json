@@ -28,5 +28,25 @@
       "label": "falkoschumann Event-Modeling-PlantUML",
       "url": "https://github.com/falkoschumann/Event-Modeling-PlantUML"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/chilit-nl/plantuml-event-modeling/discussions"
+    },
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/milehimikey/event-model-plantuml/issues"
+    },
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/falkoschumann/Event-Modeling-PlantUML/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/milehimikey/event-model-plantuml/releases"
+    }
   ]
 }

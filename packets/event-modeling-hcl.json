@@ -32,5 +32,17 @@
       "label": "AI plugin",
       "url": "https://event-modeling-hcl.github.io/plugin.html"
     }
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl/releases"
+    }
   ]
 }

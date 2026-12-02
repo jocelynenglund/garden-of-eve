@@ -43,5 +43,21 @@
   },
   "sources": [
     "https://www.qlerify.com/"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://www.qlerify.com/contact"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://www.qlerify.com/blog"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/qlerify"
+    }
   ]
 }

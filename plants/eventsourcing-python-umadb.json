@@ -59,5 +59,25 @@
     "https://eventsourcing.readthedocs.io/en/stable/topics/dcb.html",
     "https://github.com/umadb-io/umadb",
     "https://dcb.events/resources/libraries/"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/umadb-io/umadb/discussions"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/pyeventsourcing/eventsourcing/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/umadb-io/umadb/releases"
+    },
+    {
+      "label": "Releases (Python library)",
+      "url": "https://github.com/pyeventsourcing/eventsourcing/releases"
+    }
   ]
 }

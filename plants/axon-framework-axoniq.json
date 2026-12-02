@@ -75,5 +75,29 @@
     "https://www.axoniq.io/blog/release-of-axon-framework-5-0",
     "https://discuss.axoniq.io/t/axon-and-axoniq-framework-release-5-1-0/6684",
     "https://dcb.events/"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://www.axoniq.io/contact"
+    },
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/AxonIQ/AxonFramework/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://www.axoniq.io/blog"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/AxonIQ/AxonFramework/releases"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/axoniq"
+    }
   ]
 }

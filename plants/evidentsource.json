@@ -34,5 +34,21 @@
     "https://docs.evidentsource.com/deploy/aws-marketplace/",
     "https://docs.evidentsource.com/reference/mcp/",
     "https://docs.evidentsource.com/concepts/dcb/"
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "url": "mailto:hello@evidentsource.com"
+    }
+  ],
+  "news": [
+    {
+      "label": "Documentation",
+      "url": "https://docs.evidentsource.com/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/evidentsystems"
+    }
   ]
 }

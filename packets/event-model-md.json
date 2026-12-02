@@ -30,5 +30,12 @@
       "label": "Event Book MCP server",
       "url": "https://github.com/jocelynenglund/event-book-mcp"
     }
-  ]
+  ],
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/jocelynenglund/event-book-mcp/issues"
+    }
+  ],
+  "news": []
 }

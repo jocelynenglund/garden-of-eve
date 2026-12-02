@@ -71,5 +71,21 @@
     "https://miro.com/marketplace/eventmodeling/",
     "https://eventmodeling.org/resources/",
     "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+  ],
+  "contact": [
+    {
+      "label": "Email",
+      "url": "mailto:info@nebulit.de"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://eventmodelers.ai/docs/blog/"
+    },
+    {
+      "label": "Newsletter",
+      "url": "https://newsletter.nebulit.de/"
+    }
   ]
 }

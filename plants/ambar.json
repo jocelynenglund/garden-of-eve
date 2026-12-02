@@ -28,5 +28,21 @@
   "docs": {},
   "sources": [
     "https://ambar.cloud/"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://ambar.cloud/contact-us"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://ambar.cloud/blog"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/ambar-cloud"
+    }
   ]
 }

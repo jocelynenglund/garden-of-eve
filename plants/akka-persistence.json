@@ -44,5 +44,25 @@
   "sources": [
     "https://akka.io/blog/why-we-are-changing-the-license-for-akka",
     "https://doc.akka.io/docs/akka/current/project/licenses.html"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://akka.io/contact-us"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://akka.io/blog"
+    },
+    {
+      "label": "Newsletter",
+      "url": "https://akka.io/newsletter"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/akka-io"
+    }
   ]
 }

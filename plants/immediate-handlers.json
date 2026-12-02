@@ -35,5 +35,17 @@
   },
   "sources": [
     "https://github.com/ImmediatePlatform/Immediate.Handlers"
+  ],
+  "contact": [
+    {
+      "label": "GitHub Discussions",
+      "url": "https://github.com/ImmediatePlatform/Immediate.Handlers/discussions"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/ImmediatePlatform/Immediate.Handlers/releases"
+    }
   ]
 }

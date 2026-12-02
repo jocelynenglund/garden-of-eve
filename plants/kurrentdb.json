@@ -53,5 +53,29 @@
     "https://github.com/kurrent-io/mcp-server",
     "https://github.com/kurrent-io/coding-agent-skills",
     "https://www.kurrent.io/docs/kcap/help/moving-from-capacitor-to-kcap"
+  ],
+  "contact": [
+    {
+      "label": "Contact",
+      "url": "https://kurrentdb.kurrent.io/contact-us/"
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.gg/9xfcPdTGyq"
+    }
+  ],
+  "news": [
+    {
+      "label": "Blog",
+      "url": "https://kurrentdb.kurrent.io/blog/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/kurrent-io/KurrentDB/releases"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/kurrent-io"
+    }
   ]
 }
