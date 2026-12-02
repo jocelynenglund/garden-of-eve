@@ -334,21 +334,5 @@
     "url": "https://github.com/jocelynenglund/event-book-mcp"
    }
   ]
- },
- "Event Modeling HCL": {
-  "modeling": [
-   {
-    "label": "Get started",
-    "url": "https://event-modeling-hcl.github.io/start.html"
-   },
-   {
-    "label": "Patterns and slices",
-    "url": "https://event-modeling-hcl.github.io/learn/method-patterns.html"
-   },
-   {
-    "label": "AI plugin",
-    "url": "https://event-modeling-hcl.github.io/plugin.html"
-   }
-  ]
  }
 }
