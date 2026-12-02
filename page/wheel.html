@@ -73,7 +73,9 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
  .wheel .bfm{animation:drift 9s ease-in-out infinite alternate}
  @keyframes drift{to{transform:translate(18px,-14px)}}
 }
-.side{display:grid;gap:14px;position:sticky;top:16px}
+.side{display:grid;gap:14px;align-self:stretch;align-content:start}
+.side #filters{order:-1}
+@media(min-width:961px){.side #now{position:sticky;top:16px;z-index:1}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow2)}
 .panel h3{font:600 15px Figtree;margin:0 0 12px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
