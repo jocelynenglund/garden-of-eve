@@ -1,0 +1,354 @@
+{
+ "EM-Studio (Nebulit)": {
+  "modeling": [
+   {
+    "label": "Drawing the model",
+    "url": "https://eventmodelers.ai/docs/basic-modeling-topics/drawing"
+   },
+   {
+    "label": "Slice view",
+    "url": "https://eventmodelers.ai/docs/basic-modeling-topics/slice-view"
+   },
+   {
+    "label": "Code view and export",
+    "url": "https://eventmodelers.ai/docs/basic-modeling-topics/code-view"
+   }
+  ],
+  "slices": [
+   {
+    "label": "Eventmodelers build kits",
+    "url": "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+   },
+   {
+    "label": "Code generator guide",
+    "url": "https://eventmodelers.ai/docs/code-generator"
+   }
+  ],
+  "sourcing": [
+   {
+    "label": "Event sourcing FAQ",
+    "url": "https://eventmodelers.ai/docs/eventsourcing-faq"
+   },
+   {
+    "label": "Build kit event store",
+    "url": "https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits"
+   }
+  ],
+  "notes": "No per-target docs page found for the Axon, Kurrent, Marten, Python kits; the public Build-Kits repo README shows the Node kit (Emmett over Postgres, slices under src/slices)."
+ },
+ "prooph board": {
+  "modeling": [
+   {
+    "label": "Event Modeling on prooph board",
+    "url": "https://wiki.prooph-board.com/event_modeling/event-modeling-on-prooph-board.html"
+   },
+   {
+    "label": "Event Modeling mode",
+    "url": "https://wiki.prooph-board.com/board_workspace/Event-Modeling-Mode.html"
+   }
+  ],
+  "slices": [
+   {
+    "label": "Cody code generation",
+    "url": "https://wiki.prooph-board.com/cody/introduction.html"
+   },
+   {
+    "label": "NodeJS Cody tutorial",
+    "url": "https://wiki.prooph-board.com/cody/nodejs-cody-tutorial.html"
+   }
+  ],
+  "sourcing": [
+   {
+    "label": "Cody Engine intro",
+    "url": "https://wiki.prooph-board.com/cody_engine/introduction.html"
+   },
+   {
+    "label": "Cody Engine repo",
+    "url": "https://github.com/proophboard/cody-engine"
+   }
+  ],
+  "notes": "No dedicated wiki page on Cody Engine's event store internals; the repo README covers its Postgres mode and republishing events."
+ },
+ "Qlerify": {
+  "modeling": [
+   {
+    "label": "Event Modeling tool",
+    "url": "https://www.qlerify.com/event-modeling-tool"
+   },
+   {
+    "label": "Modeler docs",
+    "url": "https://www.qlerify.com/docs"
+   },
+   {
+    "label": "Modeling concepts",
+    "url": "https://www.qlerify.com/docs-concepts"
+   }
+  ]
+ },
+ "Event Modeling (eventmodeling.org) + Miro template": {
+  "modeling": [
+   {
+    "label": "What is Event Modeling",
+    "url": "https://eventmodeling.org/posts/what-is-event-modeling/"
+   },
+   {
+    "label": "Event Modeling cheat sheet",
+    "url": "https://eventmodeling.org/posts/event-modeling-cheatsheet/"
+   },
+   {
+    "label": "Event Modeling Miro app",
+    "url": "https://miro.com/marketplace/eventmodeling/"
+   }
+  ],
+  "notes": "No Miroverse 'Event Modeling' template page found (miro.com/templates/event-modeling/ is 404); linked the Eventmodeling app on Miro's marketplace instead."
+ },
+ "Mermaid Event Modeling diagram": {
+  "modeling": [
+   {
+    "label": "Event Modeling diagram syntax",
+    "url": "https://mermaid.js.org/syntax/eventmodeling.html"
+   }
+  ]
+ },
+ "EventCatalog": {
+  "modeling": [
+   {
+    "label": "Why EventCatalog",
+    "url": "https://www.eventcatalog.dev/docs/development/getting-started/introduction"
+   },
+   {
+    "label": "Documenting events",
+    "url": "https://www.eventcatalog.dev/docs/development/guides/resources/messages/message-types/events"
+   },
+   {
+    "label": "Services and domains",
+    "url": "https://www.eventcatalog.dev/docs/development/guides/resources/services/introduction"
+   }
+  ]
+ },
+ "Context Mapper": {
+  "modeling": [
+   {
+    "label": "Context maps",
+    "url": "https://contextmapper.org/docs/context-map/"
+   },
+   {
+    "label": "CML language reference",
+    "url": "https://contextmapper.org/docs/language-reference/"
+   },
+   {
+    "label": "Event sourcing and CQRS modeling",
+    "url": "https://contextmapper.org/docs/event-sourcing-and-cqrs-modeling/"
+   }
+  ]
+ },
+ "Egon.io": {
+  "modeling": [
+   {
+    "label": "How to use Egon",
+    "url": "https://egon.io/howto"
+   },
+   {
+    "label": "Egon.io repo",
+    "url": "https://github.com/WPS/egon.io"
+   }
+  ]
+ },
+ "ESDM (Event-Sourced Domain Modeling, by the native web)": {
+  "modeling": [
+   {
+    "label": "What is ESDM",
+    "url": "https://www.esdm.io/introduction/what-is-esdm/"
+   },
+   {
+    "label": "Your first model",
+    "url": "https://www.esdm.io/getting-started/your-first-model/"
+   },
+   {
+    "label": "Given-When-Then extension",
+    "url": "https://www.esdm.io/extensions/given-when-then/introduction/"
+   }
+  ],
+  "notes": "Docs live at esdm.io; repo is github.com/thenativeweb/esdm. ESDM also documents a DCB concept (esdm.io/concepts/dynamic-consistency-boundary/), not linked since only modeling was asked."
+ },
+ "Wolverine": {
+  "slices": [
+   {
+    "label": "Vertical slice architecture",
+    "url": "https://wolverinefx.net/tutorials/vertical-slice-architecture.html"
+   },
+   {
+    "label": "Message handlers",
+    "url": "https://wolverinefx.net/guide/handlers/"
+   },
+   {
+    "label": "HTTP endpoints",
+    "url": "https://wolverinefx.net/guide/http/endpoints.html"
+   }
+  ]
+ },
+ "MediatR": {
+  "slices": [
+   {
+    "label": "MediatR README",
+    "url": "https://github.com/LuckyPennySoftware/MediatR"
+   },
+   {
+    "label": "MediatR site",
+    "url": "https://mediatr.io/"
+   }
+  ],
+  "notes": "github.com/jbogard/MediatR now redirects to LuckyPennySoftware/MediatR; the old wiki no longer exists."
+ },
+ "Immediate.Handlers": {
+  "slices": [
+   {
+    "label": "Immediate.Handlers README",
+    "url": "https://github.com/ImmediatePlatform/Immediate.Handlers"
+   }
+  ]
+ },
+ "FastEndpoints": {
+  "slices": [
+   {
+    "label": "Get started (REPR endpoints)",
+    "url": "https://fast-endpoints.com/docs/get-started"
+   },
+   {
+    "label": "Command bus",
+    "url": "https://fast-endpoints.com/docs/command-bus"
+   },
+   {
+    "label": "Feature scaffolding",
+    "url": "https://fast-endpoints.com/docs/scaffolding"
+   }
+  ]
+ },
+ "Brighter": {
+  "slices": [
+   {
+    "label": "Implementing a request handler",
+    "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/commands-handlers-and-pipelines/implementingahandler"
+   },
+   {
+    "label": "Implementing a query handler",
+    "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/darker/implementaqueryhandler"
+   },
+   {
+    "label": "Command dispatcher and processor",
+    "url": "https://brightercommand.gitbook.io/paramore-brighter-documentation/understanding-brighter/commandscommanddispatcherandprocessor"
+   }
+  ]
+ },
+ "NServiceBus": {
+  "slices": [
+   {
+    "label": "Message handlers",
+    "url": "https://docs.particular.net/nservicebus/handlers/"
+   },
+   {
+    "label": "Messages, events and commands",
+    "url": "https://docs.particular.net/nservicebus/messaging/messages-events-commands"
+   }
+  ]
+ },
+ "Spring Modulith": {
+  "slices": [
+   {
+    "label": "Application modules",
+    "url": "https://docs.spring.io/spring-modulith/reference/fundamentals.html"
+   },
+   {
+    "label": "Application events",
+    "url": "https://docs.spring.io/spring-modulith/reference/events.html"
+   }
+  ]
+ },
+ "Cratis": {
+  "modeling": [
+   {
+    "label": "Screenplay language overview",
+    "url": "https://www.cratis.io/screenplay/overview/"
+   },
+   {
+    "label": "Modules, features and slices",
+    "url": "https://www.cratis.io/screenplay/slices/"
+   },
+   {
+    "label": "Cratis Studio",
+    "url": "https://www.cratis.io/studio/"
+   }
+  ],
+  "slices": [
+   {
+    "label": "Arc model-bound commands",
+    "url": "https://www.cratis.io/arc/backend/csharp/commands/model-bound/"
+   },
+   {
+    "label": "Arc queries",
+    "url": "https://www.cratis.io/arc/backend/csharp/queries/"
+   },
+   {
+    "label": "Slice location metadata",
+    "url": "https://www.cratis.io/arc/backend/csharp/proxy-generation/configuration/slice-location/"
+   }
+  ],
+  "sourcing": [
+   {
+    "label": "Appending events",
+    "url": "https://www.cratis.io/chronicle/events/appending/"
+   },
+   {
+    "label": "Event sequences",
+    "url": "https://www.cratis.io/chronicle/concepts/event-sequence/"
+   },
+   {
+    "label": "Projections",
+    "url": "https://www.cratis.io/chronicle/concepts/projection/"
+   }
+  ],
+  "dcb": [
+   {
+    "label": "DCB: when to use it",
+    "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/"
+   },
+   {
+    "label": "DCB in Chronicle",
+    "url": "https://www.cratis.io/chronicle/dynamic-consistency-boundary/chronicle/"
+   },
+   {
+    "label": "Appending with tags",
+    "url": "https://www.cratis.io/chronicle/events/appending-with-tags/"
+   }
+  ],
+  "notes": "Chronicle's DCB page says it supports DCB-style decision models and append conditions within its event-source model rather than being a pure DCB event store."
+ },
+ "Event Book": {
+  "modeling": [
+   {
+    "label": "Event Book",
+    "url": "https://eventbook.itsybit.se/"
+   },
+   {
+    "label": "MCP server on GitHub",
+    "url": "https://github.com/jocelynenglund/event-book-mcp"
+   }
+  ]
+ },
+ "Event Modeling HCL": {
+  "modeling": [
+   {
+    "label": "Get started",
+    "url": "https://event-modeling-hcl.github.io/start.html"
+   },
+   {
+    "label": "Patterns and slices",
+    "url": "https://event-modeling-hcl.github.io/learn/method-patterns.html"
+   },
+   {
+    "label": "AI plugin",
+    "url": "https://event-modeling-hcl.github.io/plugin.html"
+   }
+  ]
+ }
+}

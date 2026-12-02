@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Garden of EVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but exact: a landscape map drawn as a garden plan, every plant sourced.
+   IDEA: a round walled garden seen from above in morning light (moonlight in dark mode): three wedge beds,
+   a clipped hedge, raked gravel paths, an apple tree in the middle, plants sprouting outward on load.
+   COLOUR and TYPE: meadow, wheat and clay beds, deep hedge green, apple red for DCB, honey gold for focus.
+   Young Serif titles, Figtree text.
+   LAYOUT: scene-setting header, the wheel as large as the screen allows beside a slim side panel, then directory and notes. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#edf1e4,#0d150f);--bg2:light-dark(#f7f8ee,#132018);--ink:light-dark(#16241a,#e6eee0);--soft:light-dark(#4b5d4d,#a5b8a6);
+ --leaf:light-dark(#2c6a38,#86c890);--deep:light-dark(#1b4424,#13321a);--card:light-dark(#fcfdf8,#15211a);--line:light-dark(#d3ddca,#283a2c);--gold:light-dark(#a8741c,#e2b357);
+ --b1:light-dark(#cde3b2,#2b4729);--b2:light-dark(#f0dc9f,#4a4120);--b3:light-dark(#ecc6a3,#4c3323);--dot:light-dark(#3a2a1018,#ffffff10);
+ --b1hi:light-dark(#e3f0cf,#38593a);--b2hi:light-dark(#f8ebc2,#5c5230);--b3hi:light-dark(#f5dac0,#5e4231);
+ --gravel:light-dark(#f4eedf,#33352c);--gravel2:light-dark(#d9cfb8,#464838);--pebble:light-dark(#b9ad93,#5c5e4c);
+ --hedge0:light-dark(#1f4f28,#0f2a15);--hedge1:light-dark(#2f6d38,#1c4423);--hedge2:light-dark(#45894d,#2a5c31);--hedgehi:light-dark(#6aa862,#3f7444);
+ --canopy0:light-dark(#2d6b35,#1b4422);--canopy1:light-dark(#4d9a56,#2f6a37);--canopy2:light-dark(#86c27a,#4f8b52);
+ --sun:light-dark(#fffbe861,#c9dcff24);--sun0:light-dark(#fffbe800,#c9dcff00);--shade:light-dark(#0e2a1400,#00000000);--shade1:light-dark(#0e2a1429,#00000047);
+ --lab:light-dark(#18271b,#f0f5ec);--disc:light-dark(#fff,#e9efe6);--shadow:light-dark(0 1px 2px #1b3a2010,0 1px 3px #0005);
+ --shadow2:light-dark(0 10px 30px -12px #1b3a2033,0 14px 34px -14px #000a)}
+:root{--vine:light-dark(#4f8a2f,#a7d68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(1200px 700px at 12% -8%,light-dark(#fbfbef,#1b2b1f) 0%,transparent 70%),var(--bg)}
+.band{padding:clamp(22px,4vw,52px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(38px,6vw,68px)/1 'Young Serif',Georgia,serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sub{font:400 clamp(19px,2.2vw,24px)/1.45 'Young Serif',Georgia,serif;margin:14px 0 0;max-width:58ch}
+.hl{white-space:nowrap;padding:0 .22em;border-radius:.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl b{font-weight:400;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hl.b1{background:var(--b1)}.hl.b2{background:var(--b2)}.hl.b3{background:var(--b3)}
+.lede{max-width:72ch;margin:14px 0 0;color:var(--soft)}
+.theme{flex:none;font:600 14px Figtree,sans-serif;min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.theme svg{width:22px;height:22px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:8px}
+.wheel{width:100%;aspect-ratio:1;display:block;overflow:visible}
+.wheel .p{cursor:pointer;outline:none}
+.wheel .pi{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.wheel .p:hover .pi,.wheel .p:focus-visible .pi{transform:scale(1.13)}
+.wheel .p .disc{transition:stroke .15s,stroke-width .15s}
+.wheel .p:hover .disc{stroke:var(--gold)!important;stroke-width:6}
+.wheel .fr1,.wheel .fr2{fill:none;opacity:0}.wheel .fr1{stroke:#0c1f11;stroke-width:4.5}.wheel .fr2{stroke:#fff;stroke-width:3}
+.wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
+.wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
+.wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
+.wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
+.wheel .bn{font:400 29px 'Young Serif',serif;fill:#f6faef;letter-spacing:.4px}
+.wheel .bnc{font:600 19px Figtree,sans-serif;fill:#cfe6c6}
+.wheel .hl2{font:400 19px 'Young Serif',serif;fill:#fff;paint-order:stroke;stroke:#1c4a24;stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
+.wheel .p,.wheel .bed{transition:opacity .25s}
+.wheel .dim{opacity:.14}
+.wheel .bed.dim{opacity:.4}
+.s0{stop-color:var(--sun)}.s1{stop-color:var(--sun0)}.s2{stop-color:var(--shade)}.s3{stop-color:var(--shade1)}
+.wheel .night{display:none}
+:root[data-theme=dark] .wheel .night{display:inline}:root[data-theme=dark] .wheel .day{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wheel .night{display:inline}:root:not([data-theme=light]) .wheel .day{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .wheel .ff{animation:glow 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.7s)}
+ @keyframes glow{from{opacity:.15}}
+ .wheel .pi{animation:sprout .7s backwards cubic-bezier(.25,1.5,.5,1);animation-delay:calc(var(--d)*1ms + 150ms)}
+ .wheel .lb{animation:fadein .5s backwards;animation-delay:calc(var(--d)*1ms + 450ms)}
+ @keyframes sprout{from{transform:scale(0) rotate(-25deg);opacity:0}}
+ @keyframes fadein{from{opacity:0}}
+ .wheel .bf .w{animation:flap .5s ease-in-out infinite alternate;transform-origin:0 0}
+ .wheel .bf .w2{animation-delay:-.25s}
+ @keyframes flap{to{transform:scaleX(.55)}}
+ .wheel .bfm{animation:drift 9s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translate(18px,-14px)}}
+}
+.side{display:grid;gap:14px;position:sticky;top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow2)}
+.panel h3{font:600 15px Figtree;margin:0 0 12px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px Figtree,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--leaf)}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px #0002}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:light-dark(#fff,#0d150f)}
+.chip:focus-visible,input:focus-visible,.vbtn:focus-visible,.theme:focus-visible,.x:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.search{position:relative;margin-bottom:10px}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--soft);pointer-events:none}
+input[type=search]{font:16px Figtree,sans-serif;padding:10px 14px 10px 40px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:46px;width:100%}
+.count{font-size:14px;color:var(--soft);margin-top:10px}
+.now{display:flex;gap:14px;align-items:flex-start}
+.nl{flex:none;width:64px;height:64px;border-radius:50%;background:var(--disc);display:grid;place-items:center;box-shadow:0 0 0 4px var(--rc,#ccc),0 6px 14px -4px #0004;margin:4px}
+.nl .lg{box-shadow:none;padding:0;background:none}
+.now img,.lg{flex:none;border-radius:8px;background:#fff;object-fit:contain;padding:3px;box-shadow:0 0 0 1px #0001}
+.lt{display:inline-grid;place-items:center;background:#eef6e8}.lt svg{width:72%;height:72%}
+.now b{display:block;font:400 22px/1.15 'Young Serif',serif;text-wrap:balance}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 6px}
+.pill{font:600 12.5px/1 Figtree;padding:5px 9px;border-radius:999px;background:var(--pc);color:var(--ink)}
+.pill.l{background:none;border:1px solid var(--line);color:var(--soft);display:inline-flex;gap:4px;align-items:center}
+.now p{margin:0;font-size:15px}
+.tally{display:grid;gap:7px;margin:12px 0 10px}
+.tally div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;align-items:center}
+.tally span:first-child{display:flex;gap:8px;align-items:center}
+.tally i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.tally em{grid-column:1/-1;height:6px;border-radius:9px;background:var(--bg2);overflow:hidden;font-style:normal}
+.tally em::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
+.tally b{font:700 14px Figtree;display:inline}
+.key{display:grid;grid-template-columns:30px 1fr;gap:9px 10px;align-items:center;font-size:14px;color:var(--soft)}
+#keyfruit{grid-column:1/-1;display:flex;margin-bottom:-4px}#keyfruit+span{grid-column:1/-1}
+.key svg{justify-self:center}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 70px -20px #000b}
+dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:pop .25s cubic-bezier(.3,1.3,.5,1)}@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}}}
+.dh{background:radial-gradient(500px 220px at 0 0,#2f6b39,transparent 70%),var(--deep);color:#eef5e9;padding:20px 22px 22px}.dh h2{margin:0;color:#fff}.dh p{margin:12px 0 0;color:#d3e4cc}
+.dlh{display:flex;align-items:center;gap:14px;clear:both}
+.dlh .lg{width:52px;height:52px;border-radius:50%;padding:6px;box-shadow:0 0 0 3px #ffffff44}
+.vbtn{display:inline-flex;align-items:center;background:#fff;color:#1d4626;font-weight:700;border-radius:999px;padding:9px 18px;text-decoration:none;min-height:44px;overflow-wrap:anywhere;margin-top:14px;box-shadow:0 4px 12px -4px #0006;transition:transform .15s}
+.vbtn:hover{transform:translateY(-1px)}
+.vbtn[hidden]{display:none}
+.db{padding:18px 22px 24px}.db dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:0}
+.db dt{color:var(--soft);font-size:14px}.db dd{margin:0}.db a{color:var(--leaf);overflow-wrap:anywhere}
+.x{float:right;font:600 15px Figtree;background:#ffffff14;border:1px solid #ffffff55;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
+.x:hover{background:#ffffff2a}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px 8px;box-shadow:var(--shadow2);overflow:hidden}
+.dcol h3{font:400 21px/1.2 'Young Serif',serif;margin:0 -16px 6px;padding:14px 16px;background:var(--bc)}
+.dcol h3 small{font:600 14px Figtree;color:var(--soft);margin-left:6px}
+.dcol ul{list-style:none;margin:0;padding:0}
+.dcol li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.dcol li:first-child{border-top:0}
+.dcol li .lg{border-radius:50%;padding:4px;margin-top:1px;box-shadow:0 0 0 1px var(--line)}
+.dcol a{color:var(--leaf);font-weight:700;text-underline-offset:3px;text-decoration-thickness:1px}
+.dcol a:hover{text-decoration-thickness:2px}
+.dw{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:2px}
+.tag{font-size:12px;font-weight:600;background:var(--leaf);color:light-dark(#fff,#0d150f);border-radius:999px;padding:1px 8px;vertical-align:1px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow2)}
+.note h3{font:600 17px/1.3 Figtree;margin:0 0 6px;display:flex;gap:9px;align-items:baseline}
+.note h3::before{content:"";flex:none;width:10px;height:14px;border-radius:0 100% 0 100%;background:var(--leaf);opacity:.8;translate:0 1px}
+.note p{margin:0;color:var(--soft)}
+.cratis{background:radial-gradient(700px 300px at 100% 0,#2f6b3966,transparent 70%),var(--deep);color:#eef5e9;border-radius:24px;padding:24px 26px;margin-bottom:16px;box-shadow:var(--shadow2)}
+.cratis h3{font:400 26px/1.15 'Young Serif',serif;margin:0 0 10px}.cratis p{margin:0 0 10px;color:#d5e5ce;max-width:80ch}.cratis p:last-child{margin:0}
+.cratis b{color:#fff}
+.wild{columns:2 300px;padding-left:18px;color:var(--soft)}.wild li{margin-bottom:4px;break-inside:avoid}.wild b{color:var(--ink)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#filters{order:-1}.wheelbox{order:0}#now{order:1}#keyp{order:2}.dir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wheel .lb{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
+.wheelbox{position:relative}
+.skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
+.skip:focus{transform:none;opacity:1}
+#filters:focus{outline:none}#filters:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.by{font-size:14px;color:var(--soft);margin-top:2px}
+.dh .by{color:#cfe0c8;margin:6px 0 0}
+.tnote{font-size:13.5px;color:var(--soft);margin:2px 0 10px}
+.key h4{grid-column:1/-1;font:600 13.5px Figtree;color:var(--ink);margin:8px 0 0}
+.key h4:first-child{margin-top:0}
+.wheel .k-tent .lb{font-weight:700}
+.wheel .glow{fill:#f3c64f;opacity:0;transition:opacity .3s}
+.wheel .p.sib{opacity:1!important}.wheel .p.sib .glow{opacity:.55}
+.wheel .vines{pointer-events:none;opacity:0;transition:opacity .35s}.wheel .vines.on{opacity:1}
+.wheel .vine{fill:none;stroke:var(--vine);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 10}
+.wheel .vine2{fill:none;stroke:var(--vine);stroke-width:1.6;opacity:.55}
+.wheel .vleaf{fill:var(--vine)}
+.eve{display:inline-block;vertical-align:middle;flex:none}
+.evel{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin:2px 0 6px}
+.dh .evel{color:#cfe0c8;margin:10px 0 0}
+.ftree{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.ftree h3{font:400 20px/1.2 'Young Serif',serif;margin:0 0 10px}
+.crown{position:relative;height:64px;margin:0 6px}
+.crown svg{position:absolute;inset:0;width:100%;height:100%}
+.crown span{position:relative;display:grid;place-items:center;height:100%;font:400 19px 'Young Serif',serif;color:#fff;text-shadow:0 1px 2px #0005;padding:0 16px;text-align:center}
+.branch{height:10px;margin:0 24px;border:2.5px solid #7a5a3a;border-bottom:0;border-radius:10px 10px 0 0}
+.fruits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.fruits li{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px 11px}
+.fruits li::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:2px solid #7a5a3a}
+.fruits li.here{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.fruits .fn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:700}
+.fruits button.fn{font:700 15px Figtree,sans-serif;color:var(--leaf);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fruits button.fn:hover{text-decoration-thickness:2px}.fruits button.fn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.fruits span.fn{min-height:32px}
+.fruits p{margin:2px 0 0;font-size:13.5px;color:var(--soft);line-height:1.4}
+.fb{font:600 11.5px/1 Figtree;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.fb.here{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#1a1206)}
+.fruits .on{font-size:12.5px;color:var(--soft);font-weight:500}
+.dx{display:grid;gap:10px}.dxr{display:grid;gap:4px}.dxr>span:first-child{font-size:13px;color:var(--soft)}
+.dxr>span:last-child{display:flex;flex-wrap:wrap;gap:6px}
+.dx a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--leaf);background:var(--bg)}
+.dx a:hover{border-color:var(--leaf)}.dx a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<div class="top"><h1>The Garden of EVE</h1><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
+<p class="sub">The landscape of the <span class="hl b1"><b>E</b>vent modeling</span>&nbsp;· <span class="hl b2"><b>V</b>ertical slices</span>&nbsp;· <span class="hl b3"><b>E</b>vent sourcing</span> stack, as a garden seen from above.</p>
+<p class="lede">Every provider is a plant with its sources; the key beside the garden says how it is planted.</p>
+</div></header>
+<main>
+<section class="band" style="padding-top:6px"><div class="wrap stage">
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<aside class="side">
+ <div class="panel" id="now"></div>
+ <div class="panel" id="filters" tabindex="-1" role="region" aria-label="Find and filter"><h3>Find and filter</h3>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <input type="search" id="q" placeholder="Name, language or maker" aria-label="Search by name, language or maker"></div>
+  <div class="chips" id="bedchips"></div>
+  <div class="chips" style="margin-top:8px">
+   <button class="chip" data-f="d" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#apple"/></svg>DCB</button>
+   <button class="chip" data-f="a" aria-pressed="false"><svg width="15" height="15" aria-hidden="true"><use href="#spark"/></svg>AI</button>
+   <button class="chip" data-f="open" aria-pressed="false">Open source</button>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+ </div>
+ <div class="panel" id="keyp"><h3>Reading the garden</h3><div class="key">
+  <h4>Where things grow</h4>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#f0dc9f"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack</span>
+  <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
+  <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="#4d9a56"/><circle cx="-4" cy="-4" r="3" fill="#fdf3f5"/><circle cx="5" cy="3" r="3" fill="#fdf3f5"/><circle cx="-4" cy="-4" r="1.2" fill="#f2c94c"/><circle cx="5" cy="3" r="1.2" fill="#f2c94c"/></svg><span>Centre: a modeling tool of its own that also builds slices and event-sourced code</span>
+  <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
+  <svg width="28" height="24" viewBox="-15 -14 30 26" aria-hidden="true"><path d="M-13 10L0-12L13 10Z" fill="#4d8fb8"/><path d="M0-12L13 10H3Z" fill="#356f93"/><path d="M-4 10L0 1L4 10Z" fill="#1f3f55"/></svg><span>Tent: a personal project camping outside</span>
+  <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><g font-family="Figtree" font-weight="700" font-size="9" fill="currentColor"><text x="1" y="9">A</text><text x="10" y="14">B</text><text x="18" y="19">C</text></g></svg><span>A company's offerings grow together in a grove; otherwise order within a bed is alphabetical</span>
+  <h4>Rings and marks</h4>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/></svg><span>Open source</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#a7b36a" stroke-width="3.2"/></svg><span>Free to use</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#6f8294" stroke-width="3.2"/></svg><span>Source-available</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2"/><path d="M0-10A10 10 0 0 1 0 10" fill="none" stroke="#c8962e" stroke-width="3.2"/></svg><span>Open core or dual licence</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#c8962e" stroke-width="3.2"/></svg><span>Commercial</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#9aa39a" stroke-width="3.2" stroke-dasharray="4 3"/></svg><span>No licence yet</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="10" fill="#fff" stroke="#4c9a57" stroke-width="3.2" stroke-dasharray="4 3"/></svg><span>Dashed in any colour: licence unconfirmed</span>
+  <span id="keyfruit"></span><span>E·V·E fruits: ripe for each part an offering covers, pale where it doesn't</span>
+  <svg width="18" height="18" aria-hidden="true"><use href="#apple"/></svg><span>DCB in the product itself</span>
+  <svg width="18" height="18" aria-hidden="true"><use href="#spark"/></svg><span>Has AI features (the card says which)</span>
+ </div></div>
+</aside>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>Directory</h2>
+<p style="margin:0 0 16px;color:var(--soft)">Every provider in or around the garden, with a link to its website, by bed. Trees and the centre are listed under each bed they cover, and count in each.</p>
+<div class="dir" id="dir"></div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>Notes from the gardener</h2>
+<div class="cratis"><h3>Three trees in the middle</h3>
+<p>The rule for the event modeling bed: a tool of your own where you draw or edit the event model. Reading someone else's board, or drawing the code you already have, doesn't count.</p>
+<p><b>EM-Studio (Nebulit)</b> builds onto any stack: the board holds the model, and its build kits have coding agents implement each slice on the stack you pick (Axon, Kurrent, Marten, Node, Python), without an event store of its own.</p>
+<p><b>prooph board</b> generates its own: Cody Engine (open source, MIT) turns the board into a TypeScript/React app with an event store (Postgres or in-memory), and the Cody SDK lets you write a generator for any other stack.</p>
+<p><b>Cratis</b> builds into its own: Screenplay and Studio for modeling, Arc for slices and Chronicle (MIT) for sourcing. Its DCB is partial, and its generator builds only into Arc and Chronicle.</p>
+<p><b>Just outside the middle: the Critter Stack</b> (now folded into Marten, Wolverine and Polecat) reads models but has no modeling tool of its own: its paid AI Skills import an eventmodelers.ai board export into specs and scaffold the slices, and CritterWatch draws your running system as an event model.</p>
+</div>
+<div class="notes">
+ <div class="note"><h3>One plant per product</h3><p>Companies are folded into their products: Nebulit and its Miro app into EM-Studio, the Critter Stack into Marten, Wolverine and Polecat, Kurrent into KurrentDB, and Axoniq into Axon Framework and Axon Server. A card says "by …" for the family it belongs to.</p></div>
+ <div class="note"><h3>The modeling boards now serve AI agents</h3><p>EM-Studio has no AI of its own: your agents edit the board through its agent kit, and build kits implement slices for Axon, Kurrent, Marten, Node and Python. prooph board has an MCP API for Claude Code, Codex and Copilot, and Vibe Cody (beta) builds models from prompts.</p></div>
+ <div class="note"><h3>Over the wall: neighbours, not the EVE stack</h3><p>EventCatalog (documents events and services), Context Mapper (DDD context maps), Egon.io (domain storytelling) and ESDM (a YAML domain-model language) help you model but don't support Event Modeling itself. NServiceBus (a service bus) and Spring Modulith (modular monoliths) sit beside the slices bed, and Kafka beside the sourcing bed: it's a log, not an event store. Qlerify stays inside: Event Modeling is one of its notations.</p></div>
+ <div class="note"><h3>Axon Framework stays on the path</h3><p>Axoniq has no modeling tool of its own, and no shipped product that takes an event model. Its Developer Agent generates features from specifications; the 2025 event-model-to-code demo used EMN, a format from the partner Holisticon; Capture/Clarity (private preview) mines legacy systems for business facts.</p></div>
+ <div class="note"><h3>DCB is common now, except in KurrentDB</h3><p>Axon Server and Framework 5, EventSourcingDB, Marten (since v8), Polecat, Sekiban, Occurrent, UmaDB and about 25 smaller libraries on dcb.events have it. No DCB support was found for KurrentDB.</p></div>
+ <div class="note"><h3>Kurrent leads with AI now</h3><p>kurrent.io opens with Capacitor, shared memory for coding agents built on KurrentDB (June 2026). KurrentDB is under the Kurrent License v1, which is source-available, not OSI open source.</p></div>
+ <div class="note"><h3>Licences moved under the slice libraries</h3><p>MediatR went dual-licence and commercial in July 2025, which favours Wolverine and Immediate.Handlers (both MIT). Axon 5.1 moved its server connector and distributed buses into a commercial Axoniq Framework. Emmett has no licence yet: one is still marked pending.</p></div>
+ <div class="note"><h3>New seedlings, and some fading</h3><p>Mermaid has an Event Modeling diagram type since v11.15. The native web launched ESDM, a YAML domain-model language kept in the repo. oNote, Evident Design and Modellution look quiet, and Ambar now sells AI-assisted development, so they aren't planted.</p></div>
+ <div class="note"><h3>Who says "EVE stack"?</h3><p>No public use of "EVE stack" or #evestack turned up, and no one who coined it (LinkedIn isn't searchable from here). The nearest phrasings are Cratis's "Cratis stack" and Martin Dilger's Event Modeling + Event Sourcing book.</p></div>
+</div>
+<h2 style="margin-top:32px">Not planted: quiet or couldn't confirm</h2>
+<ul class="wild" id="wild"></ul>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Researched 2 December 2026 from vendors' own sites, docs, GitHub and dcb.events. Each plant lists its sources; check them before quoting a licence or a date. Logos belong to their owners. Missing or misplaced something? <a href="https://github.com/jocelynenglund/garden-of-eve/issues/new/choose" target="_blank" rel="noopener">Plant a seed ↗</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl></div></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="appleg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ef5a4a"/><stop offset="1" stop-color="#a8231d"/></radialGradient>
+ <symbol id="apple" viewBox="0 0 14 14"><circle cx="7" cy="8.2" r="5" fill="url(#appleg)" stroke="#fff" stroke-width="1"/><path d="M7 3.4c.3-1.4 1.3-2.2 2.6-2.4" stroke="#5a3a1c" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M7.4 3.2c1-.9 2.4-.8 3 .1c-1 .7-2.2.6-3-.1z" fill="#4c9a57"/></symbol>
+ <radialGradient id="frg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+ <symbol id="spark" viewBox="0 0 14 14"><path d="M7 .5l1.6 4.9L13.5 7l-4.9 1.6L7 13.5 5.4 8.6.5 7l4.9-1.6z" fill="#e5ab26" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></symbol>
+ <symbol id="sprout" viewBox="0 0 24 24"><ellipse cx="12" cy="20.5" rx="6" ry="1.8" fill="#8a6a44" opacity=".45"/><path d="M12 20.5v-8" stroke="#3d7a45" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5C11.5 9 8.5 7 4 7c.2 4.2 3.3 6.6 8 6.5z" fill="#6aae5f"/><path d="M12 11.5c.4-4.6 3.5-7 8-7-.2 4.4-3.4 7-8 7z" fill="#3f8a4a"/></symbol>
+ <clipPath id="rc" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".22"/></clipPath>
+</defs></svg>
+
+<script>
+{
+const D=/*DATA*/[];
+const FAM=/*FAM*/[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#d9b23a'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
+const SHORT={'Event Modeling (eventmodeling.org) + Miro template':'eventmodeling.org','Mermaid Event Modeling diagram':'Mermaid','eventsourcing (Python) + UmaDB':'eventsourcing + UmaDB','Other DCB-native stores/libs (long tail)':'DCB long tail','Apache Kafka (as event store)':'Kafka','Akka Persistence':'Akka','Message DB + Eventide':'Message DB','Equinox (+ Propulsion)':'Equinox'};
+const short=p=>SHORT[p.n]||p.n.replace(/ \(.*\)$/,'');
+const planted=p=>!p.o&&!p.wd&&!p.tn;
+const RING={open:'#4c9a57',free:'#a7b36a',source:'#6f8294',mixed:'#4c9a57',paid:'#c8962e',none:'#9aa39a'};
+const dashed=p=>p.lu||p.k==='none';
+const sproutSvg=sz=>`<svg width="${Math.round(sz*.72)}" height="${Math.round(sz*.72)}" aria-hidden="true"><use href="#sprout"/></svg>`;
+const lg=(p,sz)=>p.lg?`<img class="lg" src="${esc(p.lg)}" width="${sz}" height="${sz}" alt="">`:`<span class="lg lt" style="width:${sz}px;height:${sz}px">${sproutSvg(sz)}</span>`;
+const LK={open:'Open source',free:'Free to use',source:'Source-available',mixed:'Open core / dual',paid:'Commercial',none:'No licence yet'};
+const LKs={open:'open source',free:'free to use',source:'source-available',mixed:'open core or dual licence',paid:'commercial',none:'no licence yet'};
+const bedT=k=>BEDS.find(b=>b.k===k).t;
+const bedsOf=p=>p.c.map(bedT).join(' · ');
+const where=p=>p.tn?'Camping outside, by the Event modeling bed':p.o?`Over the wall, beside ${bedT(p.c[0])}`:bedsOf(p);
+const lic=p=>p.tn?'personal project':LKs[p.k]+(p.lu?', licence unconfirmed':'');
+const aname=p=>[p.n,p.tn?'a personal project camping outside':p.o?`over the wall beside ${bedT(p.c[0])}`:p.c.length===3?'centre, all three beds':p.c.map(bedT).join(' and '),lic(p),p.d?'supports DCB':'',p.a?'AI':''].filter(Boolean).join(', ');
+// E·V·E fruits: ripe where an offering covers the part, pale and unripe where it doesn't (never red: red is DCB)
+const FR=[['modeling','E','#5f9f50'],['slices','V','#c99a1e'],['sourcing','E','#c4743f']];
+const famOf=p=>FAM.find(f=>f.name===p.fm);
+const offerOf=p=>{for(const f of FAM)for(const o of f.offerings)if(o.planted===p.n)return o;return null};
+const partsOf=p=>p.o?(offerOf(p)?.parts||[]):p.c;
+const covers=parts=>parts.length?'Covers: '+FR.filter(([k])=>parts.includes(k)).map(([k])=>bedT(k)).join(', '):'Covers none of E·V·E itself';
+let fid=0;
+const eve=(parts,h=20)=>{const g=FR.map(([k,l,c],j)=>{const x=11+j*21,ripe=parts.includes(k);
+ return ripe?`<g><path d="M${x} 6.5q.6-3.4 2.4-5" stroke="#6b4a2a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M${x+1} 4.2c2.2-2.4 5.4-2.2 6.4-.4c-2.2 1.6-4.6 1.6-6.4.4z" fill="#4c9a57"/><circle cx="${x}" cy="15" r="8.6" fill="${c}"/><circle cx="${x}" cy="15" r="8.6" fill="url(#frg)"/><ellipse cx="${x-3}" cy="11.6" rx="2.4" ry="1.6" fill="#fff" opacity=".6"/><text x="${x}" y="18.6" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="10" fill="#fff">${l}</text></g>`
+ :`<g opacity=".75"><path d="M${x} 6.5q.4-2.4 1.6-3.6" stroke="${c}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="${x}" cy="15" r="7.6" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="1.4" stroke-dasharray="2.4 2"/><text x="${x}" y="18.4" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="9.5" fill="${c}">${l}</text></g>`}).join('');
+ return `<svg class="eve" viewBox="0 0 64 25" width="${Math.round(h*64/25)}" height="${h}" role="img" aria-label="${esc(covers(parts))}">${g}</svg>`};
+// geometry: degrees clockwise from top
+const C=500,R0=135,pt=(r,a)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)];
+const P=D.map((p,i)=>({p,i}));
+const inGarden=P.filter(o=>planted(o.p));
+const groveFams=new Set([...new Set(inGarden.map(o=>o.p.fm).filter(Boolean))].filter(fm=>inGarden.filter(o=>o.p.fm===fm).length>1));
+const inGrove=o=>groveFams.has(o.p.fm)&&o.p.c.length===1;
+const singles=BEDS.map(b=>P.filter(o=>planted(o.p)&&o.p.c.length===1&&o.p.c[0]===b.k&&!inGrove(o)).sort((x,y)=>short(x.p).localeCompare(short(y.p))));
+const wts=singles.map((s,j)=>Math.max(s.length+inGarden.filter(o=>inGrove(o)&&o.p.c[0]===BEDS[j].k).length,11)),tot=wts.reduce((a,b)=>a+b,0);
+let a=-180*wts[0]/tot;BEDS.forEach((b,j)=>{b.a0=a;a+=360*wts[j]/tot;b.a1=a;});
+const spokes=BEDS.map((b,j)=>({a:b.a1,pair:[b.k,BEDS[(j+1)%3].k]}));
+const trees=P.filter(o=>planted(o.p)&&o.p.c.length===2);
+spokes.forEach(s=>s.trees=trees.filter(o=>s.pair.every(k=>o.p.c.includes(k))));
+const items=[];
+spokes.forEach(s=>{const n=s.trees.length;if(n>1){const want=o=>{const sib=inGarden.filter(x=>x.p.fm&&x.p.fm===o.p.fm&&x.i!==o.i&&x.p.c.length===1);return sib.length?(sib[0].p.c[0]===s.pair[1]?1:-1):0};
+  const slots=s.trees.map((_,j)=>j),side=j=>j%2?1:-1,out=new Array(n);const pref=s.trees.filter(o=>want(o));
+  pref.forEach(o=>{const j=[...slots].reverse().find(j=>out[j]==null&&side(j)===want(o));if(j!=null)out[j]=o});
+  s.trees.filter(o=>!out.includes(o)).forEach(o=>{out[out.findIndex((v,j)=>v==null&&j<n)]=o});s.trees=out;}
+ s.trees.forEach((o,j)=>{const r=n<2?300:185+j*(250/(n-1));const side=n<2?0:(j%2?1:-1);const off=side*52;const [x0,y0]=pt(r,s.a);const rad=s.a*Math.PI/180;items.push({...o,x:x0+off*Math.cos(rad),y:y0+off*Math.sin(rad),kind:'tree'});});s.margin=s.trees.length>1?118:s.trees.length?70:46;});
+const marginAt=(ang)=>spokes.find(s=>Math.abs(((s.a-ang)%360+540)%360-180)<1).margin;
+const RINGS=[192,270,348,426],SP=118;
+BEDS.forEach((b,j)=>{const list=singles[j];const mL=marginAt(b.a0),mR=marginAt(b.a1);
+ const caps=RINGS.map(r=>{const L=r*(b.a1-b.a0)*Math.PI/180-mL-mR;return {r,L,cap:Math.max(0,Math.floor(L/SP)+1)}});
+ const totCap=caps.reduce((s,c)=>s+c.cap,0);
+ caps.forEach(c=>{c.n=Math.min(c.cap,Math.round(list.length*c.cap/totCap));});
+ let diff=list.length-caps.reduce((s,c)=>s+c.n,0);for(let k=caps.length-1;diff!==0&&k>=0;k=(k-1+caps.length)%caps.length){if(diff>0&&caps[k].n<caps[k].cap){caps[k].n++;diff--}else if(diff<0&&caps[k].n>0){caps[k].n--;diff++} if(k===0&&diff===0)break;}
+ let idx=0;caps.forEach((c,ci)=>{const span=(c.n-1)*Math.min(SP*1.35,c.n>1?c.L/(c.n-1):0);const mid=(b.a0+mL/c.r*180/Math.PI+b.a1-mR/c.r*180/Math.PI)/2;
+  for(let k=0;k<c.n;k++){const arc=c.n===1?(ci%2?1:-1)*Math.min(c.L/4,95):-span/2+k*(c.n>1?span/(c.n-1):0);const ang=mid+arc/c.r*180/Math.PI;const [x,y]=pt(c.r,ang);items.push({...list[idx++],x,y,kind:'plant',bed:b});}});
+});
+// groves: a company's single-bed offerings stand together by the path (or tree) they share
+{const groves=[...groveFams].map(fm=>({fm,m:inGarden.filter(o=>o.p.fm===fm)}));
+ groves.forEach(g=>{const tree=g.m.find(o=>o.p.c.length>=2);const sing=g.m.filter(inGrove);if(!sing.length)return;
+  const beds=[...new Set(sing.map(o=>o.p.c[0]))];
+  const sp=spokes.find(s=>beds.every(k=>s.pair.includes(k)))||spokes.find(s=>s.pair.includes(beds[0]));
+  const tItem=tree&&items.find(x=>x.i===tree.i);
+  const r0=tItem?Math.hypot(tItem.x-C,tItem.y-C):230;const per={};
+  sing.forEach(o=>{const k=o.p.c[0],bed=BEDS.find(b=>b.k===k),sideSign=k===sp.pair[1]?1:-1,n=per[k]=(per[k]||0)+1;
+   const r=Math.min(420,Math.max(200,r0-(tItem?40:0)+(n-1)*82*(tItem?-1:1))),d=sp.margin+16;
+   const [x,y]=pt(r,sp.a+sideSign*d/r*180/Math.PI);items.push({...o,x,y,ax:x,ay:y,kind:'plant',bed,grove:g.fm});});});}
+const words=s=>{if(s.length<=13)return [s];const cut=[...s.matchAll(/[ .]/g)].map(m=>m.index).sort((x,y)=>Math.abs(x-s.length/2)-Math.abs(y-s.length/2))[0];return cut==null?[s]:[s.slice(0,cut).trim(),s.slice(cut+(s[cut]===' '?1:0)).trim()]};
+// relax: push overlapping plants apart, keep each inside its bed
+{const box=o=>{const R=o.kind==='tree'?27:25,lines=words(short(o.p));const lw=Math.max(...lines.map(s=>s.length))*9.6;return {w:Math.max(2*R+20,lw+8),top:R+12,bot:R+16+lines.length*19}};
+ items.forEach(o=>o.bx=box(o));
+ const ang=(x,y)=>(Math.atan2(x-C,-(y-C))*180/Math.PI+360)%360;
+ const clamp=o=>{if(o.kind!=='plant')return;const b=o.bed;let r=Math.hypot(o.x-C,o.y-C);r=Math.min(432,Math.max(185,r));
+  let a=ang(o.x,o.y);let a0=((b.a0%360)+360)%360;let rel=((a-a0)%360+360)%360;if(rel>(b.a1-b.a0)+ (360-(b.a1-b.a0))/2)rel-=360;
+  const mL=(marginAt(b.a0)+o.bx.w/2-30)/r*180/Math.PI,mR=(marginAt(b.a1)+o.bx.w/2-30)/r*180/Math.PI;rel=Math.min(b.a1-b.a0-mR,Math.max(mL,rel));
+  [o.x,o.y]=pt(r,a0+rel);};
+ for(let it=0;it<400;it++){let moved=0;
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j];if(A.kind!=='plant'&&B.kind!=='plant')continue;
+   const ox=Math.min(A.x+A.bx.w/2,B.x+B.bx.w/2)-Math.max(A.x-A.bx.w/2,B.x-B.bx.w/2)+4;
+   const oy=Math.min(A.y+A.bx.bot,B.y+B.bx.bot)-Math.max(A.y-A.bx.top,B.y-B.bx.top)+4;
+   if(ox>0&&oy>0){moved++;const mv=o=>o.kind!=='plant'?0:o.grove?1:2;const ma=mv(A),mb=mv(B);const fa=ma===mb?.5:ma>mb?1:0,fb=1-fa;
+    if(ox<oy){const s=A.x<B.x?-1:1;A.x+=s*ox*fa;B.x-=s*ox*fb}else{const s=A.y<B.y?-1:1;A.y+=s*oy*fa;B.y-=s*oy*fb}}}
+  items.forEach(clamp);if(it<160)items.forEach(o=>{if(o.grove){o.x+=(o.ax-o.x)*.2;o.y+=(o.ay-o.y)*.2}});if(!moved&&it>=160)break;}
+}
+// over the wall: slots in the corners outside the hedge, each beside its own bed
+const SLOTS={modeling:[[75,-62],[-30,48],[830,-48],[960,22]],slices:[[1010,870],[870,1030],[1040,700]],sourcing:[[30,990],[-40,820],[180,1075]]};
+const used={modeling:0,slices:0,sourcing:0};
+P.filter(o=>o.p.o).forEach(o=>{const k=o.p.c[0],s=SLOTS[k][used[k]++ % SLOTS[k].length];items.push({...o,x:s[0],y:s[1],kind:'out'})});
+const tents=P.filter(o=>o.p.tn);
+{const b0=BEDS[0],mid=(b0.a0+b0.a1)/2,ph=((b0.t.length*8.6+44)+34)/506*180/Math.PI;
+ tents.forEach((o,j)=>{const [x,y]=pt(528,mid-ph-7-j*12);items.push({...o,x,y,kind:'tent'})});}
+const hearts=P.filter(o=>planted(o.p)&&o.p.c.length===3);
+const HP=hearts.length>2?[[0,-60],[-58,22],[58,22]]:hearts.length>1?[[-52,-16],[52,-16]]:[[0,-6]];
+hearts.forEach((o,j)=>items.push({...o,x:C+HP[j][0],y:C+HP[j][1],kind:'heart'}));
+const RH=hearts.length>2?23:hearts.length>1?28:34;
+// ---------- draw ----------
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const f1=n=>n.toFixed(1);
+const arcPath=(r0,r1,a0,a1)=>{const [x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0),lf=a1-a0>180?1:0;return `M${x0} ${y0}A${r1} ${r1} 0 ${lf} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${lf} 0 ${x3} ${y3}Z`};
+let svg=`<defs>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="soft6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="soft3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+ <radialGradient id="bedlight" cx="500" cy="500" r="490" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#fff" stop-opacity=".0"/><stop offset=".9" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>
+ <radialGradient id="sun" cx="230" cy="120" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" class="s0"/><stop offset=".45" class="s1"/><stop offset=".8" class="s2"/><stop offset="1" class="s3"/></radialGradient>
+ <radialGradient id="leafg" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="var(--hedgehi)"/><stop offset=".45" stop-color="var(--hedge2)"/><stop offset="1" stop-color="var(--hedge1)"/></radialGradient>
+ <radialGradient id="canopyg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="var(--canopy2)"/><stop offset=".55" stop-color="var(--canopy1)"/><stop offset="1" stop-color="var(--canopy0)"/></radialGradient>
+ <radialGradient id="discg" cx=".4" cy=".3" r=".8"><stop offset=".6" stop-color="var(--disc)"/><stop offset="1" stop-color="light-dark(#eef0ea,#d9e2d5)" style="stop-color:light-dark(#eef0ea,#d9e2d5)"/></radialGradient>
+ <linearGradient id="tentl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9cc4"/><stop offset="1" stop-color="#3f80a9"/></linearGradient>
+ <pattern id="soil" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><circle cx="4" cy="5" r="1.5" fill="var(--dot)"/><circle cx="15" cy="15" r="1.1" fill="var(--dot)"/><path d="M10 9q1-3 2.5-4" stroke="var(--dot)" stroke-width="1.2" fill="none" stroke-linecap="round"/></pattern>
+ <pattern id="pebbles" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><g fill="var(--pebble)"><ellipse cx="4" cy="5" rx="2.4" ry="1.7" opacity=".7"/><ellipse cx="15" cy="3" rx="1.6" ry="1.2" opacity=".5"/><ellipse cx="22" cy="12" rx="2.2" ry="1.5" opacity=".6"/><ellipse cx="9" cy="15" rx="1.4" ry="1.1" opacity=".55"/><ellipse cx="17" cy="21" rx="2.6" ry="1.8" opacity=".5"/><ellipse cx="3" cy="22" rx="1.5" ry="1.2" opacity=".65"/></g><g fill="#fff" opacity=".35"><circle cx="12" cy="9" r="1.1"/><circle cx="24" cy="24" r="1"/></g></pattern>
+</defs>`;
+// ground shadow under the walled garden
+svg+=`<circle cx="${C+10}" cy="${C+20}" r="530" fill="#0b2410" opacity=".28" filter="url(#soft)"/>`;
+svg+=`<circle cx="${C}" cy="${C}" r="506" fill="none" stroke="var(--hedge0)" stroke-width="56"/>`;
+// beds: colour, centre light, soil texture
+BEDS.forEach(b=>{const d=arcPath(R0,486,b.a0,b.a1);svg+=`<g class="bed" data-bed="${b.k}"><path d="${d}" fill="${b.c}"/><path d="${d}" fill="url(#bedlight)"/><path d="${d}" fill="url(#soil)"/></g>`;});
+// soft shadow cast by the hedge onto the beds
+svg+=`<circle cx="${C+4}" cy="${C+8}" r="482" fill="none" stroke="#163a1c" stroke-opacity=".32" stroke-width="22" filter="url(#soft6)" pointer-events="none"/>`;
+// gravel paths: shadowed edge, gravel, pebbles
+const pathEls=(w)=>{let s=`<circle cx="${C}" cy="${C}" r="${R0}" fill="none" stroke-width="${26+w}"/>`;spokes.forEach(sp=>{const [x0,y0]=pt(R0,sp.a),[x1,y1]=pt(486,sp.a);s+=`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke-width="${(sp.trees.length>1?32:24)+w}" stroke-linecap="round"/>`});return s};
+svg+=`<g stroke="#0d2a12" stroke-opacity=".22" filter="url(#soft3)" transform="translate(2 4)">${pathEls(6)}</g>`;
+svg+=`<g stroke="var(--gravel2)">${pathEls(5)}</g><g stroke="var(--gravel)">${pathEls(0)}</g><g stroke="url(#pebbles)">${pathEls(-2)}</g>`;
+// hedge clumps, back row then front row, lit from the upper left
+{let back='',front='',hi='';
+ for(let d=0;d<360;d+=3.3){const r=508+(rnd()-.5)*20,[x,y]=pt(r,d),s=16+rnd()*9;back+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(s)}"/>`}
+ for(let d=1.6;d<360;d+=4.4){const r=500+(rnd()-.5)*26,[x,y]=pt(r,d),s=12+rnd()*8;front+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(s)}"/>`;
+  if(rnd()<.5){hi+=`<circle cx="${f1(x-s*.32)}" cy="${f1(y-s*.36)}" r="${f1(s*.24)}"/>`}}
+ svg+=`<g fill="var(--hedge1)">${back}</g><g fill="url(#leafg)">${front}</g><g fill="var(--hedgehi)" opacity=".22">${hi}</g>`;}
+// bed names on name plates set into the hedge; trees and the centre count in each bed they cover
+const bedCount=b=>D.filter(p=>planted(p)&&p.c.includes(b.k)).length;
+BEDS.forEach((b,j)=>{const mid=(b.a0+b.a1)/2,mm=((mid%360)+360)%360,bottom=mm>95&&mm<265,cnt=bedCount(b);
+ const label=b.t,w=label.length*8.6+44,r=bottom?517:499,h=w/r*180/Math.PI,pr=506,ph=(w+34)/pr*180/Math.PI;
+ const [px0,py0]=pt(pr,mid-ph),[px1,py1]=pt(pr,mid+ph),arc=`M${f1(px0)} ${f1(py0)}A${pr} ${pr} 0 0 1 ${f1(px1)} ${f1(py1)}`;
+ svg+=`<path d="${arc}" fill="none" stroke="#0e2c14" stroke-opacity=".35" stroke-width="50" stroke-linecap="round" transform="translate(1 3)" filter="url(#soft3)"/><path d="${arc}" fill="none" stroke="var(--hedge0)" stroke-width="46" stroke-linecap="round"/>`;
+ const [x0,y0]=pt(r,bottom?mid+h:mid-h),[x1,y1]=pt(r,bottom?mid-h:mid+h);svg+=`<path id="bn${j}" d="M${f1(x0)} ${f1(y0)}A${r} ${r} 0 0 ${bottom?0:1} ${f1(x1)} ${f1(y1)}" fill="none"/><text class="bn" aria-hidden="true"><textPath href="#bn${j}" startOffset="50%" text-anchor="middle">${esc(label)}<tspan class="bnc" dx="9">${cnt}</tspan></textPath></text>`;});
+// morning light over the whole garden (moonlight at night)
+svg+=`<circle cx="${C}" cy="${C}" r="540" fill="url(#sun)" pointer-events="none"/>`;
+// over the wall: captions in the corners that have neighbours, meadow tufts under each
+const outs=items.filter(o=>o.kind==='out');
+const cap=(x,y,anchor)=>`<text x="${x}" y="${y}" class="ow" text-anchor="${anchor}" aria-hidden="true">Over the wall</text>`;
+const corner=(fx,fy)=>outs.some(o=>(o.x<C)===fx&&(o.y<C)===fy);
+if(corner(true,true))svg+=cap(-100,-72,'start');if(corner(false,true))svg+=cap(1100,-72,'end');if(corner(false,false))svg+=cap(1100,1108,'end');if(corner(true,false))svg+=cap(-100,1108,'start');
+const tuft=(x,y,s=1)=>{let g='';const n=7;for(let k=0;k<n;k++){const bx=x+(k-(n-1)/2)*7*s,hh=(12+rnd()*12)*s,lean=(rnd()-.5)*10*s;g+=`<path d="M${f1(bx)} ${f1(y)}q${f1(lean*.3)} ${f1(-hh*.6)} ${f1(lean)} ${f1(-hh)}" />`}
+ return `<g stroke="#5aa863" stroke-width="2.2" fill="none" stroke-linecap="round">${g}</g>`};
+outs.forEach(o=>{const x=o.x,y=o.y;svg+=`<ellipse cx="${x}" cy="${y+30}" rx="46" ry="9" fill="#5aa863" opacity=".16"/>${tuft(x-26,y+30,.9)}${tuft(x+24,y+30,.8)}<circle cx="${x-40}" cy="${y+12}" r="3.2" fill="#f2c94c"/><circle cx="${x+40}" cy="${y+16}" r="2.6" fill="#f4a3a8"/>`});
+// butterflies by day, fireflies by night, in the gaps outside the hedge
+const bwing='<path d="M1-2C8-16 22-17 21-7C20 0 10 1 1 0Z" fill="CC"/><path d="M1 1C10 2 17 6 13 13C9 17 3 10 1 3Z" fill="CC" opacity=".85"/><circle cx="14" cy="-8" r="2" fill="#fff" opacity=".6"/>';
+const bfly=(x,y,c,rot,sc)=>`<g class="bfm"><g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><g class="bf"><g class="w">${bwing.replaceAll('CC',c)}</g><g transform="scale(-1 1)"><g class="w w2">${bwing.replaceAll('CC',c)}</g></g><path d="M0-7V9" stroke="#3a2a1a" stroke-width="2.6" stroke-linecap="round"/><path d="M0-7q-3-6-6-7M0-7q3-6 6-7" stroke="#3a2a1a" stroke-width="1.2" fill="none" stroke-linecap="round"/></g></g></g>`;
+svg+=`<g class="day" aria-hidden="true">${bfly(-80,430,'#e9a23b',-20,1.2)+bfly(1082,470,'#86b2de',18,1.1)}</g>`;
+const FF=[[-90,330],[-75,620],[1090,640],[1080,330],[330,1095],[640,1100],[520,-80]];
+svg+=`<g class="night" fill="#f6e7a0" filter="url(#soft3)" aria-hidden="true">${FF.map(([x,y],k)=>`<circle class="ff" style="--k:${k}" cx="${x}" cy="${y}" r="8"/>`).join('')}</g><g class="night" fill="#fffbe0" aria-hidden="true">${FF.map(([x,y],k)=>`<circle class="ff" style="--k:${k}" cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>`;
+// soft shadows under every plant, in their own layer so labels stay crisp
+const Rof=o=>o.kind==='heart'?RH:o.kind==='tree'?25:o.kind==='tent'?18:23;
+svg+=`<g filter="url(#soft3)" fill="#10301a" opacity=".32" pointer-events="none">${items.filter(o=>o.kind!=='tent').map(o=>{const R=o.kind==='tree'?38:Rof(o);return `<ellipse cx="${f1(o.x+3)}" cy="${f1(o.y+6)}" rx="${R}" ry="${f1(R*.92)}"/>`}).join('')}</g>`;
+// the tree in the middle, in blossom (red stays the DCB apple)
+{let s=`<ellipse cx="${C+10}" cy="${C+16}" rx="128" ry="122" fill="#0c2a12" opacity=".35" filter="url(#soft6)"/>`;
+ let lob='';for(let d=0;d<360;d+=24){const rr=84+(rnd()-.5)*10,[x,y]=pt(rr,d);lob+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(34+rnd()*8)}"/>`}
+ s+=`<g fill="var(--canopy0)">${lob}</g><circle cx="${C}" cy="${C}" r="100" fill="url(#canopyg)"/>`;
+ let leaves='';for(let k=0;k<26;k++){const d=rnd()*360,rr=20+rnd()*90,[x,y]=pt(rr,d);leaves+=`<path d="M${f1(x)} ${f1(y)}q6-7 12 0q-6 7-12 0z" transform="rotate(${Math.round(rnd()*180)} ${f1(x+6)} ${f1(y)})"/>`}
+ s+=`<g fill="var(--canopy2)" opacity=".35">${leaves}</g>`;
+ const petals=[0,72,144,216,288].map(d=>{const r=d*Math.PI/180;return `<circle cx="${f1(Math.sin(r)*4.2)}" cy="${f1(-Math.cos(r)*4.2)}" r="3.6"/>`}).join('');
+ [[40,74],[150,84],[222,70],[300,82],[112,56],[262,98],[12,96],[186,104],[340,60]].forEach(([d,r],k)=>{const [x,y]=pt(r,d);s+=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${k*17})"><g fill="light-dark(#fff6f8,#e8dfe2)" style="fill:light-dark(#fff6f8,#e8dfe2)" opacity=".95">${petals}</g><circle r="2.2" fill="#f2c94c"/></g>`});
+ svg+=s;}
+// plants
+const disc=(o,R)=>{const p=o.p,col=RING[p.k]||RING.paid,dash=dashed(p)?' stroke-dasharray="6 5"':'';let s='';
+ if(o.kind==='tree'){let lb='';for(let d=0;d<360;d+=40){lb+=`<circle cx="${f1(Math.sin(d*Math.PI/180)*(R+2))}" cy="${f1(-Math.cos(d*Math.PI/180)*(R+2))}" r="13"/>`}
+  s+=`<g fill="var(--canopy0)">${lb}</g><circle r="${R+6}" fill="url(#canopyg)"/>`;}
+ s+=`<circle class="glow" r="${R+9}" filter="url(#soft3)"/><circle r="${R+2.5}" fill="var(--disc)" opacity=".55"/><circle class="disc" r="${R}" fill="url(#discg)" stroke="${col}" stroke-width="4"${dash}/>`;
+ if(p.k==='mixed')s+=`<path d="M0 ${-R}A${R} ${R} 0 0 1 0 ${R}" fill="none" stroke="#c8962e" stroke-width="4"${dash} pointer-events="none"/>`;
+ const im=R*1.32;s+=p.lg?`<image href="${esc(p.lg)}" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid meet"/>`:`<use href="#sprout" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}"/>`;
+ if(p.d)s+=`<use href="#apple" x="${f1(R*.62)}" y="${f1(-R*1.12)}" width="17" height="17"/>`;
+ if(p.a)s+=`<use href="#spark" x="${f1(-R*.62-17)}" y="${f1(-R*1.12)}" width="17" height="17"/>`;
+ const fr=o.kind==='tree'?R+9:R+6;s+=`<circle class="fr1" r="${fr+3}"/><circle class="fr2" r="${fr}"/>`;return s;};
+const tent=o=>{const p=o.p,R=19;let s=`<ellipse cx="4" cy="26" rx="54" ry="9" fill="#10301a" opacity=".22"/>`;
+ s+=`<path d="M-46 24L-2-42L44 24Z" fill="url(#tentl)"/><path d="M-2-42L44 24H6Z" fill="#2f6a8f"/><path d="M-2-42L-2-48" stroke="#5a3a1c" stroke-width="3" stroke-linecap="round"/><path d="M-2-48l12 4-12 4z" fill="#e5ab26"/>`;
+ s+=`<path d="M-46 24L-56 30M44 24L54 30" stroke="#7a6a52" stroke-width="1.6" stroke-linecap="round"/>`;
+ s+=`<circle r="${R+2.5}" cy="6" fill="var(--disc)" opacity=".7"/><g transform="translate(0 6)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING.none}" stroke-width="3.5" stroke-dasharray="5 4"/>`;
+ const im=R*1.4;s+=p.lg?`<image href="${esc(p.lg)}" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}" clip-path="url(#rc)" preserveAspectRatio="xMidYMid meet"/>`:`<use href="#sprout" x="${f1(-im/2)}" y="${f1(-im/2)}" width="${f1(im)}" height="${f1(im)}"/>`;
+ if(p.a)s+=`<use href="#spark" x="${f1(-R*.62-17)}" y="${f1(-R*1.12)}" width="16" height="16"/>`;
+ s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;return `<g transform="scale(1.18)">${s}</g>`;};
+svg+=`<g class="vines" id="vines" aria-hidden="true"></g>`;
+const angOf=o=>(Math.atan2(o.x-C,-(o.y-C))*180/Math.PI+360)%360;
+items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?[short(o.p)]:words(short(o.p));
+ const bedc=o.kind==='out'||o.kind==='tent'?'var(--bg)':o.kind==='plant'?o.bed.c:(o.kind==='tree'?'var(--gravel)':'#4c9a57');
+ const dist=o.kind==='out'||o.kind==='tent'?560:Math.hypot(o.x-C,o.y-C);
+ const ly=o.kind==='tent'?56:R+21;const lab=nm.map((w,k)=>`<tspan x="0" dy="${k?19:0}">${esc(w)}</tspan>`).join('');
+ const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'?.5:0);
+ const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
+ svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
+const W=document.getElementById('wheel');W.innerHTML=svg;
+// family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
+const POS={};items.forEach(o=>POS[o.i]=o);
+const VN=document.getElementById('vines');let vineFor=null;
+const sibsOf=p=>p.fm?D.map((q,i)=>i).filter(i=>D[i].fm===p.fm&&POS[i]):[];
+function vine(i){if(i===vineFor)return;vineFor=i;W.querySelectorAll('.p.sib').forEach(e=>e.classList.remove('sib'));
+ const S=i==null?[]:sibsOf(D[i]);if(S.length<2){VN.classList.remove('on');return}
+ S.forEach(j=>W.querySelector(`.p[data-i="${j}"]`)?.classList.add('sib'));
+ const pts=S.map(j=>POS[j]).sort((a,b)=>angOf(a)-angOf(b)||Math.hypot(a.x-C,a.y-C)-Math.hypot(b.x-C,b.y-C));let d='',lv='';
+ for(let k=0;k<pts.length-1;k++){const A=pts[k],B=pts[k+1],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,bend=Math.min(60,L*.28)*(k%2?-1:1);
+  const cx=mx-dy/L*bend,cy=my+dx/L*bend;d+=`M${f1(A.x)} ${f1(A.y)}Q${f1(cx)} ${f1(cy)} ${f1(B.x)} ${f1(B.y)}`;
+  [.3,.7].forEach((t,m)=>{const x=(1-t)*(1-t)*A.x+2*(1-t)*t*cx+t*t*B.x,y=(1-t)*(1-t)*A.y+2*(1-t)*t*cy+t*t*B.y,tx=2*(1-t)*(cx-A.x)+2*t*(B.x-cx),ty=2*(1-t)*(cy-A.y)+2*t*(B.y-cy);
+   lv+=`<ellipse class="vleaf" cx="${f1(x)}" cy="${f1(y)}" rx="7" ry="3.4" transform="rotate(${f1(Math.atan2(ty,tx)*180/Math.PI+(m?40:-40))} ${f1(x)} ${f1(y)})"/>`});}
+ VN.innerHTML=`<path class="vine2" d="${d}"/><path class="vine" d="${d}"/>${lv}`;requestAnimationFrame(()=>VN.classList.add('on'));}
+const unvine=()=>{if(dlg.open)return;vineFor=undefined;VN.classList.remove('on');W.querySelectorAll('.p.sib').forEach(e=>e.classList.remove('sib'))};
+// side panel (no live region: hover would chatter)
+const touch=matchMedia('(hover: none)').matches;
+const now=document.getElementById('now');
+const bedsP=p=>p.tn?`<span class="pill" style="--pc:var(--b1)">Camping outside</span>`:p.o?`<span class="pill" style="--pc:var(--bg2)">Over the wall</span>`:p.c.map(k=>`<span class="pill" style="--pc:${BEDS.find(x=>x.k===k).c}">${esc(bedT(k))}</span>`).join('');
+const icon=id=>`<svg width="13" height="13" aria-hidden="true"><use href="#${id}"/></svg>`;
+const plantedN=D.filter(planted).length,counts=BEDS.map(bedCount),maxc=Math.max(...counts);
+const show=p=>{now.innerHTML=p?`<div class="now"><span class="nl" style="--rc:${p.tn?'#4d8fb8':RING[p.k]}">${lg(p,40)}</span><div><b>${esc(p.n)}</b>${p.fm?`<div class="by">by ${esc(p.fm)}</div>`:''}<div class="pills">${bedsP(p)}<span class="pill l">${p.tn?'Personal project':LK[p.k]+(p.lu?'?':'')}</span>${p.d?`<span class="pill l">${icon('apple')}DCB</span>`:''}${p.a?`<span class="pill l">${icon('spark')}AI</span>`:''}</div><div class="evel">${eve(partsOf(p),26)}<span>${esc(covers(partsOf(p)))}</span></div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and sources.</p>`
+ :`<div class="now"><div><b>${plantedN} plants in three beds</b></div></div><div class="tally">${BEDS.map((b,j)=>`<div><span><i style="background:${b.dot}"></i>${b.t}</span><b>${counts[j]}</b><em style="--w:${Math.round(100*counts[j]/maxc)}%;--c:${b.dot}"></em></div>`).join('')}<div><span><i style="background:#5aa863"></i>Over the wall</span><b>${D.filter(p=>p.o).length}</b></div><div><span><i style="background:#9aa39a"></i>Not planted</span><b>${D.filter(p=>p.wd).length}</b></div></div><p class="tnote">Trees and the centre count in each bed they cover. The tent isn't counted.</p><p style="margin:0;font-size:15px;color:var(--soft)">${touch?'Tap a plant for its full card with its website.':'Hover or tab to a plant to read about it here; click it for the full card with its website.'}</p>`};show(null);
+// the company tree: one fruit per offering, planted siblings open their own card
+const famTree=p=>{const f=famOf(p);if(!f)return '';
+ const items=f.offerings.map(o=>{const j=o.planted?D.findIndex(q=>q.n===o.planted):-1,here=o.planted===p.n,onMap=j>=0;
+  const alias=onMap&&short(D[j])!==o.n?`<span class="on">on the map as ${esc(short(D[j]))}</span>`:'';
+  const nm=here?`<span class="fn">${esc(o.n)} <span class="fb here">you're here</span></span>`:onMap?`<button type="button" class="fn" data-open="${j}">${esc(o.n)}</button>`:`<span class="fn">${esc(o.n)} <span class="fb">not on the map</span></span>`;
+  return `<li class="${here?'here':''}">${nm}${alias}<div>${eve(o.parts||[],24)}</div><p>${esc(o.note||'')}</p></li>`}).join('');
+ return `<section class="ftree" aria-labelledby="ftt"><h3 id="ftt">The ${esc(f.name.replace(/^the /i,''))} tree</h3><div class="crown" aria-hidden="true"><svg viewBox="0 0 300 58" preserveAspectRatio="none"><g fill="#2d6b35"><ellipse cx="40" cy="34" rx="44" ry="22"/><ellipse cx="260" cy="34" rx="44" ry="22"/><ellipse cx="100" cy="24" rx="60" ry="24"/><ellipse cx="200" cy="24" rx="60" ry="24"/></g><ellipse cx="150" cy="30" rx="128" ry="27" fill="#3f8a4a"/><ellipse cx="120" cy="20" rx="70" ry="12" fill="#5aa863" opacity=".5"/></svg><span>${esc(f.name)}</span></div><div class="branch"></div><ul class="fruits">${items}</ul></section>`};
+document.getElementById('dfam').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});
+// dialog: two sentences up top, the full text under Notes
+const dlg=document.getElementById('dlg');
+const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
+function open(i){const p=D[i];vine(i);document.getElementById('deve').innerHTML=`${eve(partsOf(p),30)}<span>${esc(covers(partsOf(p)))}</span>`;
+ document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=lg(p,52);
+ const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
+ const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
+ const dv=document.getElementById('dv');if(/^https?:\/\//.test(p.u)){dv.href=p.u;dv.textContent='Visit '+p.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')+' ↗';dv.hidden=false}else dv.hidden=true;
+ const em=p.em==='True'?'Yes, a modeling tool of its own':p.em;
+ const rows=[['Where',where(p)],['Family',p.fm],['Ecosystem',p.e],['Licence',p.tn?p.l:`${LK[p.k]}${p.lu?' (unconfirmed)':''}: ${p.l}`],['Maintainer',p.m],['Status',p.s],['DCB',p.dcb],['AI',p.af],['From event models',em],['Works with',Array.isArray(p.i)?p.i.join(', '):p.i],['Confidence',p.q],['Notes',cut?p.w:'']].filter(r=>r[1]&&r[1]!=='n/a'&&r[1]!=='False');
+ const DXL={modeling:'Event modeling',slices:'Vertical slices',sourcing:'Event sourcing',dcb:'DCB'};
+ const dx=p.dx?Object.keys(DXL).filter(k=>p.dx[k]?.length).map(k=>`<div class="dxr"><span>${DXL[k]}</span><span>${p.dx[k].filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div>`).join(''):'';
+ document.getElementById('dd').innerHTML=(dx?`<dt>How it's built</dt><dd class="dx">${dx}</dd>`:'')+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(p.src?.length?`<dt>Sources</dt><dd>${p.src.map(link).join('<br>')}</dd>`:'');if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
+// keyboard: one tab stop in the garden, arrow keys move between visible plants
+const els=[...W.querySelectorAll('.p')].sort((x,y)=>+x.dataset.o - +y.dataset.o);
+let cur=els[0];
+const vis=()=>els.filter(e=>!e.classList.contains('dim'));
+const setTab=()=>{const v=vis();if(!v.includes(cur))cur=v[0]||null;els.forEach(e=>e.tabIndex=e===cur?0:-1)};
+W.addEventListener('click',e=>{const t=e.target.closest('.p');if(t)open(+t.dataset.i)});
+W.addEventListener('keydown',e=>{const t=e.target.closest('.p');if(!t)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();open(+t.dataset.i);return}
+ const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(step||e.key==='Home'||e.key==='End'){e.preventDefault();const v=vis();if(!v.length)return;let i=v.indexOf(t);
+  i=e.key==='Home'?0:e.key==='End'?v.length-1:(i+step+v.length)%v.length;cur=v[i];setTab();cur.focus()}});
+W.addEventListener('pointerover',e=>{const t=e.target.closest('.p');if(t){show(D[+t.dataset.i]);vine(+t.dataset.i)}});
+W.addEventListener('pointerout',e=>{const t=e.target.closest('.p');if(t&&!t.contains(e.relatedTarget))unvine()});
+W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))unvine()});
+W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setTab();show(D[+t.dataset.i]);vine(+t.dataset.i)}});
+document.getElementById('dx').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{vineFor=undefined;unvine()});document.getElementById('keyfruit').innerHTML=eve(['modeling','sourcing'],22);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+// day / night garden
+const root=document.documentElement,tb=document.getElementById('theme'),tt=document.getElementById('themet');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncT=()=>{tt.textContent=isDark()?'Day garden':'Night garden'};syncT();
+tb.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';syncT()};
+// filters: dimmed plants leave the tab order and the accessibility tree
+const f={d:false,a:false,open:false,bed:null};const q=document.getElementById('q');
+document.getElementById('bedchips').innerHTML=BEDS.map(b=>`<button class="chip" data-bed="${b.k}" aria-pressed="false"><i style="background:${b.dot}"></i>${b.t}</button>`).join('');
+function filt(){const s=q.value.trim().toLowerCase();let n=0;
+ els.forEach(el=>{const p=D[+el.dataset.i];const hay=(p.n+' '+p.e+' '+p.m+' '+p.fm+' '+p.w).toLowerCase();
+  const ok=(!s||hay.includes(s))&&(!f.d||p.d)&&(!f.a||p.a)&&(!f.open||p.k==='open')&&(!f.bed||p.c.includes(f.bed));el.classList.toggle('dim',!ok);
+  if(ok){el.removeAttribute('aria-hidden');n++}else el.setAttribute('aria-hidden','true');});
+ W.querySelectorAll('.bed').forEach(el=>el.classList.toggle('dim',!!f.bed&&el.dataset.bed!==f.bed));setTab();
+ document.getElementById('count').textContent=`${n} of ${els.length} showing`;}
+document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{f[c.dataset.f]=!f[c.dataset.f];c.setAttribute('aria-pressed',f[c.dataset.f]);filt()});
+document.querySelectorAll('.chip[data-bed]').forEach(c=>c.onclick=()=>{f.bed=f.bed===c.dataset.bed?null:c.dataset.bed;document.querySelectorAll('.chip[data-bed]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bed===f.bed));filt()});
+q.addEventListener('input',filt);filt();
+// directory + not planted
+document.getElementById('dir').innerHTML=BEDS.map(b=>{const L=D.filter(p=>!p.wd&&p.c.includes(b.k)).sort((x,y)=>x.n.localeCompare(y.n));return `<div class="dcol" style="--bc:${b.c}"><h3>${b.t}<small>${L.length}</small></h3><ul>${L.map(p=>`<li>${lg(p,32)}<div><a href="${/^https?:\/\//.test(p.u)?esc(p.u):'#'}" target="_blank" rel="noopener">${esc(p.n)}</a>${p.c.length===2&&planted(p)?' <span class="tag">tree</span>':''}${p.c.length===3?' <span class="tag">centre</span>':''}${p.o?' <span class="tag" style="background:var(--soft)">over the wall</span>':''}${p.tn?' <span class="tag" style="background:#3f80a9;color:#fff">tent</span>':''}${p.fm?`<span class="dw">by ${esc(p.fm)}</span>`:''}<span class="dw">${esc(p.w.length>140?p.w.slice(0,137)+'…':p.w)}</span></div></li>`).join('')}</ul></div>`}).join('');
+document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');
+}
+</script></body></html>

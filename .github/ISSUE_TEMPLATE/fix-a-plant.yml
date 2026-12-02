@@ -1,0 +1,16 @@
+name: Fix a plant
+description: Something on the map is wrong, out of date or in the wrong bed
+title: "Fix: "
+labels: [fix]
+body:
+  - type: input
+    id: plant
+    attributes: {label: Which plant?}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What's wrong, and what's right?"}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Source, description: A link that shows it}
