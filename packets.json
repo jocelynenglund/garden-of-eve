@@ -42,6 +42,10 @@
     "g": [],
     "docs": [
       {
+        "label": "Website",
+        "url": "https://emlang-project.github.io/"
+      },
+      {
         "label": "GitHub (emlang-project)",
         "url": "https://github.com/emlang-project"
       },
