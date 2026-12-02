@@ -236,6 +236,32 @@ svg [tabindex]:focus,svg:focus{outline:none}
 .dxr>span:last-child{display:flex;flex-wrap:wrap;gap:6px}
 .dx a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--leaf);background:var(--bg)}
 .dx a:hover{border-color:var(--leaf)}.dx a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rack{--wood:#9a6a3c;--wood2:#7c5230;position:relative;border-radius:10px 10px 6px 6px;padding:0 18px 22px;background:linear-gradient(90deg,#0000 0 14px,#0002 14px 15px,#0000 15px calc(100% - 15px),#0002 calc(100% - 15px) calc(100% - 14px),#0000 0),repeating-linear-gradient(92deg,#b98654 0 7px,#b07d4b 7px 13px,#bd8b59 13px 22px);box-shadow:0 0 0 10px var(--wood2) inset,0 18px 40px -18px #3a220e99;border:1px solid #5d3c20}
+.sign{margin:0 -18px 6px;padding:16px 18px 14px;text-align:center;background:repeating-linear-gradient(178deg,#7a4b26 0 5px,#6f4321 5px 9px,#82522b 9px 14px);border-bottom:8px solid var(--wood2);border-radius:10px 10px 0 0;box-shadow:0 6px 10px -6px #0008}
+.sign b{display:block;font:400 clamp(26px,4.6vw,46px)/1.05 'Young Serif',serif;color:#d9383a;text-shadow:0 2px 0 #5a1414,0 0 1px #f3c96a;letter-spacing:.04em;text-transform:uppercase}
+.sign span{display:block;font:600 clamp(12px,1.6vw,16px)/1.3 Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f0c35a;margin-top:6px}
+.shelves{overflow-x:clip;overflow-y:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));grid-auto-rows:236px;gap:0 14px;padding:0 6px;
+ background:repeating-linear-gradient(180deg,#0000 0 214px,#c8955f 214px 217px,#a8743f 217px 228px,#6f4521 228px 236px)}
+.slot{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}
+.slot::after{content:"";position:absolute;left:8%;right:8%;bottom:30px;height:62px;border:2px solid #c98d5a;border-top:0;border-radius:0 0 3px 3px;pointer-events:none;z-index:3;box-shadow:0 1px 0 #6a3d1d}
+.spk{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:118px;height:172px;background:#fbf3df;border-radius:3px;padding:7px 7px 8px;display:flex;flex-direction:column;box-shadow:0 1px 0 #0002,3px 4px 0 -1px #e8dbbb,4px 6px 12px -4px #0007;transform:rotate(var(--tilt,0deg));transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .28s;color:#2b2217}
+.spk .bd{font:700 9.5px/1 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#fff;background:var(--pc);padding:5px 2px;border-radius:2px}
+.spk .art{flex:1;margin:6px 0 5px;border-radius:2px;background:radial-gradient(circle at 50% 40%,#fff8e6,var(--pl));display:grid;place-items:center;overflow:hidden}
+.spk .art svg{width:88%;height:auto}
+.spk .nm{font:400 13px/1.1 'Young Serif',serif;text-align:center;overflow-wrap:anywhere;min-height:2.2em;display:grid;place-items:center}
+.spk .mk{font:600 8.5px/1.2 Figtree,sans-serif;text-align:center;color:#6b5a43;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spk .tn{position:absolute;top:-8px;right:-8px;font-size:16px}
+.spk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fly{position:absolute;z-index:9;bottom:30px;left:calc(50% + 66px);width:290px;background:#fffaf0;color:#2b2217;border:1px solid #e2d2a8;border-radius:6px;padding:14px 16px;box-shadow:0 18px 40px -12px #2a1a0a88;opacity:0;visibility:hidden;transform:translateX(-12px) scale(.96);transform-origin:left bottom;transition:opacity .2s,transform .25s,visibility 0s .25s;text-align:left}
+.slot.flip .fly{left:auto;right:calc(50% + 66px);transform-origin:right bottom;transform:translateX(12px) scale(.96)}
+.fly h3{font:400 18px/1.2 'Young Serif',serif;margin:0 0 2px}.fly .by{font-size:13px;color:#6b5a43;margin:0 0 8px}.fly p{font-size:13.5px;line-height:1.45;margin:0 0 8px}
+.fly .tg{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.fly .tg span{font:600 11.5px/1 Figtree;padding:5px 8px;border-radius:999px;border:1px solid #e2d2a8;color:#6b5a43;display:inline-flex;align-items:center;gap:4px}
+.fly .gi{font-size:13px;color:#6b5a43;margin:0 0 8px}.fly .gi button{font:600 13px Figtree;color:#2f6b38;background:none;border:0;padding:0 2px;min-height:30px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fly .dx a{display:inline-flex;align-items:center;min-height:30px;font:600 12.5px Figtree;color:#2f6b38;padding:3px 9px;margin:0 4px 4px 0;border:1px solid #cfe0c8;border-radius:999px;background:#eef5e9;text-decoration:none}
+@media(hover:hover) and (min-width:700px){.slot:hover,.slot:focus-within{z-index:8}
+ .slot:hover .spk,.slot:focus-within .spk{transform:translateY(-46px) rotate(calc(var(--tilt,0deg) * -1.5));box-shadow:0 1px 0 #0002,3px 4px 0 -1px #e8dbbb,8px 22px 26px -10px #0009}
+ .slot:hover .fly,.slot:focus-within .fly{opacity:1;visibility:visible;transform:none;transition:opacity .2s .08s,transform .3s .08s cubic-bezier(.3,1.3,.5,1),visibility 0s}}
+@media(prefers-reduced-motion:reduce){.spk,.fly{transition:none}}
 .pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:6px}
 .pk{position:relative;background:light-dark(#fbf4e2,#2b2a1f);border:1px solid light-dark(#e2d2a8,#4a4632);border-radius:4px 4px 12px 12px;padding:22px 14px 14px;box-shadow:0 2px 0 light-dark(#e8d9b0,#1a1912)}
 .pk::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:9px;background:radial-gradient(circle at 5px 9px,transparent 4.5px,light-dark(#efe1bb,#3a3828) 5px) 0 0/10px 9px repeat-x}
@@ -373,8 +399,8 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 <div class="fsbar" id="fsbar" hidden><button id="fsflip" class="go" type="button">What's underground ↓</button><button id="fsclr" type="button" hidden></button><button id="fsx" type="button" aria-label="Exit full screen">Exit<span class="lng"> full screen</span> ✕</button></div>
 <section class="band" style="padding-top:8px" id="packets"><div class="wrap">
 <h2>Seed packets: languages for writing an event model</h2>
-<p style="margin:0 0 16px;color:var(--soft)">Text notations you write an event model in, kept next to your code. A packet isn't a plant: it grows in whichever tools read it. Each says who makes it, what reads or writes it, and whether anything turns it into code.</p>
-<div class="pks" id="pks"></div>
+<p style="margin:0 0 16px;color:var(--soft)">Text notations you write an event model in, kept next to your code. A packet isn't a plant: it grows in whichever tools read it. Hover a packet to pull it out and read the back; click or tap it for the full card.</p>
+<div class="rack"><div class="sign" aria-hidden="true"><b>The EVE Seed Co.</b><span>Notations for event models</span></div><div class="shelves" id="pks"></div></div>
 <p class="shed">Left in the shed: Fairway spec (CUE, no licence, quiet since March 2026) and eml (Rust, quiet since 2022). ESDM's YAML stays over the wall: it models domains (aggregates, contexts), not Event Modeling's screens and slices.</p>
 </div></section>
 
@@ -806,11 +832,26 @@ document.getElementById('dir').innerHTML=BEDS.map(b=>{const L=D.filter(p=>!p.wd&
 document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');
 
 {const byName=n=>D.findIndex(p=>p.n===n);
+ const PAL=[['#b8403a','#f6d6c8'],['#3d7a3f','#dcecd2'],['#2f5f9e','#d6e2f2'],['#c4862b','#f6e5c2'],['#2b8584','#d0ece9'],['#7a4b8a','#eadcef']];
+ const ART=[ // a flower, a pea pod, a radish, a carrot, a sprout, a tomato
+  c=>`<g><path d="M50 78V44" stroke="#4c8a3f" stroke-width="3"/><path d="M50 62c-10-2-16-8-18-14 8 0 15 5 18 14z" fill="#5aa84f"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="50" cy="26" rx="8" ry="15" fill="${c}" transform="rotate(${a} 50 40)" opacity=".92"/>`).join('')}<circle cx="50" cy="40" r="8" fill="#f2c14e"/></g>`,
+  c=>`<g><path d="M14 58C30 26 70 18 88 28 74 52 38 66 14 58z" fill="#5fae4f" stroke="#3d7a3f" stroke-width="2"/>${[30,46,62,76].map((x,k)=>`<circle cx="${x}" cy="${46-k*4}" r="7" fill="#8fd06e" stroke="#3d7a3f"/>`).join('')}<path d="M86 28c4-8 2-14-4-18" stroke="#3d7a3f" stroke-width="2" fill="none"/></g>`,
+  c=>`<g><path d="M40 26c-6-14 0-22 6-22M52 26c0-14 8-20 14-18M46 26c-2-12-12-18-18-14" stroke="#4c8a3f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 40c0-14 44-14 44 0 0 16-14 26-22 40-8-14-22-24-22-40z" fill="${c}"/><ellipse cx="40" cy="40" rx="5" ry="8" fill="#fff" opacity=".35"/></g>`,
+  c=>`<g><path d="M48 22c-4-12 2-18 8-18M54 22c2-12 12-16 18-12M50 22c-8-8-18-8-22-2" stroke="#4c8a3f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M38 24h26L52 78z" fill="#e2853a"/><path d="M44 36h8M46 48h7M48 60h5" stroke="#b5602a" stroke-width="2"/></g>`,
+  c=>`<g><path d="M10 72h80" stroke="#7a5233" stroke-width="6" stroke-linecap="round"/><path d="M50 70V36" stroke="#4c8a3f" stroke-width="4"/><path d="M50 46C36 46 26 36 26 22c14 0 24 10 24 24zM50 40c0-14 10-24 24-24 0 14-10 24-24 24z" fill="${c}"/></g>`,
+  c=>`<g><circle cx="50" cy="48" r="26" fill="${c}"/><path d="M50 24l-8-8 8 3 8-3zM50 24l-14 2M50 24l14 2" stroke="#3d7a3f" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="40" cy="40" rx="6" ry="9" fill="#fff" opacity=".3"/></g>`];
  document.getElementById('pks').innerHTML=PK.map((p,i)=>{const gi=p.g.map(n=>{const j=byName(n);return j>=0?`<button type="button" data-open="${j}">${esc(n)}</button>`:esc(n)}).join(', ');
-  return `<article class="pk${p.tent?' tentpk':''}" id="pk-${i}"><span class="pf">${esc(p.f)}</span><h3><i class="${p.lu?'lu':''}" style="--rc:${RING[p.lc]||RING.none}" title="${esc(p.lic)}"></i>${esc(p.n)}</h3>
-  <p class="by">${p.tent?'🏕️ ':''}${esc(p.m)} · ${esc(p.st)}</p><p>${esc(p.w)}</p>
-  <div class="tg"><span>${esc(p.lic)}</span><span>${p.code?'Turns into code':'Draws, no code'}</span>${p.ai?`<span title="${esc(p.ai)}"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg>AI</span>`:''}</div>
-  ${gi?`<p class="gi">Grows in: ${gi}</p>`:''}<div class="dx"><span>${p.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a>`).join('')}</span></div></article>`}).join('');
+  const [pc,pl]=PAL[i%PAL.length],tilt=[-2,1.5,-1,2,-1.5,1][i%6];
+  return `<div class="slot" id="pk-${i}"><button type="button" class="spk" data-pk="${i}" style="--pc:${pc};--pl:${pl};--tilt:${tilt}deg" aria-label="${esc(p.n)}: seed packet, ${esc(p.f)}. Open the full card">
+   <span class="bd">${esc(p.f)}</span><span class="art"><svg viewBox="0 0 100 82" aria-hidden="true">${ART[i%ART.length](pc)}</svg></span><span class="nm">${esc(p.wn||p.n)}</span><span class="mk">${esc(p.m)}</span>${p.tent?'<span class="tn" aria-hidden="true">🏕️</span>':''}</button>
+   <div class="fly"><h3>${esc(p.n)}</h3><p class="by">${p.tent?'🏕️ ':''}${esc(p.m)} · ${esc(p.st)}</p><p>${esc(p.w)}</p>
+   <div class="tg"><span>${esc(LK[p.lc]||p.lic)}</span><span>${p.code?'Turns into code':'Draws, no code'}</span>${p.ai?`<span title="${esc(p.ai)}"><svg width="13" height="13" aria-hidden="true"><use href="#spark"/></svg>AI</span>`:''}${p.dcb?'<span>DCB</span>':''}</div>
+   ${gi?`<p class="gi">Grows in: ${gi}</p>`:''}<div class="dx">${p.docs.filter(d=>/^https?:\/\//.test(d.url)).map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a>`).join('')}</div></div></div>`}).join('');
+ const R=document.getElementById('pks');
+ R.addEventListener('pointerover',e=>{const sl=e.target.closest('.slot');if(sl){const b=sl.getBoundingClientRect(),r=R.getBoundingClientRect();sl.classList.toggle('flip',b.left+b.width/2-r.left>r.width/2)}});
+ R.addEventListener('focusin',e=>{const sl=e.target.closest('.slot');if(sl){const b=sl.getBoundingClientRect(),r=R.getBoundingClientRect();sl.classList.toggle('flip',b.left+b.width/2-r.left>r.width/2)}});
+ R.addEventListener('click',e=>{const k=e.target.closest('.spk');if(k)openPk(+k.dataset.pk)});
+ const sides=()=>{const r=R.getBoundingClientRect();R.querySelectorAll('.slot').forEach(sl=>{const b=sl.getBoundingClientRect();sl.classList.toggle('flip',b.left+b.width/2-r.left>r.width/2)})};sides();addEventListener('resize',sides);
  document.getElementById('pks').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});}
 }
 </script></body></html>
