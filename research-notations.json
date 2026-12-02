@@ -1,0 +1,440 @@
+[
+  {
+    "name": "Emlang (Event Modeling Language)",
+    "format": "YAML (own schema: top-level `slices`, optional `timelines` and `imports`; element keys t:/c:/e:/x:/v: for trigger, command, event, exception, view; `Swimlane/Name` prefix; extended slice form with `steps` + `tests` given/when/then)",
+    "maker": "The Emlang Project (GitHub org emlang-project); every commit to the toolchain is by one person, GitHub user maximegosselin",
+    "licence": "MIT (toolchain, spec repo, IntelliJ plugin); examples repo has no licence file",
+    "status": "Spec 1.2 (current). Toolchain v1.6.0 released 2026-12-01 (v1.5.0 2026-11-29); very active. Old spec repo archived (spec now lives on the site). IntelliJ plugin last commit 2026-02-07, no releases.",
+    "url": "https://emlang-project.github.io/",
+    "docs": [
+      {
+        "label": "Home",
+        "url": "https://emlang-project.github.io/"
+      },
+      {
+        "label": "Specification 1.2",
+        "url": "https://emlang-project.github.io/spec-1.2.html"
+      },
+      {
+        "label": "CLI reference",
+        "url": "https://emlang-project.github.io/cli.html"
+      },
+      {
+        "label": "Playground (WASM, in browser)",
+        "url": "https://emlang-project.github.io/repl.html"
+      },
+      {
+        "label": "GitHub org",
+        "url": "https://github.com/emlang-project"
+      },
+      {
+        "label": "Toolchain repo (Go)",
+        "url": "https://github.com/emlang-project/emlang"
+      },
+      {
+        "label": "Release v1.6.0",
+        "url": "https://github.com/emlang-project/emlang/releases/tag/v1.6.0"
+      },
+      {
+        "label": "Spec repo (archived)",
+        "url": "https://github.com/emlang-project/spec"
+      },
+      {
+        "label": "Examples",
+        "url": "https://github.com/emlang-project/examples"
+      },
+      {
+        "label": "IntelliJ plugin",
+        "url": "https://github.com/emlang-project/emlang-intellij-plugin"
+      }
+    ],
+    "reads_writes": "emlang CLI (Go, single binary): parse, lint, fmt, diagram (self-contained HTML, live-reload --serve), imports across files, timelines; same parser/linter/diagram compiled to WebAssembly for the browser playground. IntelliJ plugin (features not documented). eventmodelers.ai (Nebulit) exports an 'Emlang' dialect (export-only; no tests, no field types; note it maps x: to processors, while the Emlang spec uses x: for exceptions). Event Book's model.md page names Emlang as an alternative format. Inspiration credited by Event Modeling HCL.",
+    "generates_code": false,
+    "ai": "None in the project itself (no MCP, no skills, no LLM features mentioned on site or README). Plain YAML, so LLMs can write it.",
+    "notes": "Org repos: emlang (toolchain, MIT, 17 stars), emlang-project.github.io (site), spec (archived, MIT), examples (sample YAML: brainstorming, user-registration, ux-modeling, pizza), emlang-intellij-plugin (MIT, no README). No screens/read-model distinction beyond 'trigger' and 'view'; no automation element as such (triggers cover UI or processors). Install: go install github.com/emlang-project/emlang/cmd/emlang@latest (Go 1.27.2+) or release binaries.",
+    "confidence": "high"
+  },
+  {
+    "name": "Event Modeling in HCL (.em.hcl, emhcl)",
+    "format": "HCL (HashiCorp Configuration Language), files *.em.hcl; a model is one file or a folder. Blocks such as board/workflows, state_change, screen, command, event, field, aggregate, scenarios.",
+    "maker": "GitHub org event-modeling-hcl; the CLI repo is almost all by GitHub user dclimber. Credits Dymitruk, Martin Dilger, Emlang and ESDM as inspiration.",
+    "licence": "Apache-2.0 (CLI, spec, site, plugin, Dart skills repos)",
+    "status": "Experimental (syntax may change before 1.0). Spec v0.8.0; CLI emhcl latest release v0.18.0 on 2026-11-10 (site still says v0.17.0); plugin v0.2.0; last push to CLI repo 2026-11-25.",
+    "url": "https://event-modeling-hcl.github.io/",
+    "docs": [
+      {
+        "label": "Home",
+        "url": "https://event-modeling-hcl.github.io/"
+      },
+      {
+        "label": "Get started",
+        "url": "https://event-modeling-hcl.github.io/start.html"
+      },
+      {
+        "label": "Language reference",
+        "url": "https://event-modeling-hcl.github.io/reference.html"
+      },
+      {
+        "label": "Using .em.hcl with coding agents",
+        "url": "https://event-modeling-hcl.github.io/ai.html"
+      },
+      {
+        "label": "AI plugin",
+        "url": "https://event-modeling-hcl.github.io/plugin.html"
+      },
+      {
+        "label": "CLI repo (emhcl)",
+        "url": "https://github.com/event-modeling-hcl/eventmodeling-hcl"
+      },
+      {
+        "label": "Spec repo",
+        "url": "https://github.com/event-modeling-hcl/spec"
+      },
+      {
+        "label": "Plugin repo",
+        "url": "https://github.com/event-modeling-hcl/event-modeling-hcl-plugin"
+      },
+      {
+        "label": "Dart skills repo",
+        "url": "https://github.com/event-modeling-hcl/dart-event-modeling-skills"
+      }
+    ],
+    "reads_writes": "emhcl CLI (Go): validate (incl. --format json), fmt, diagram/serve (self-contained HTML: Model, Compact, Storming, Slides, Context Map views; scenarios as Given/When/Then in a drawer), diff, migrate, import/export to slice-based Event Modeling JSON (the dilgerma/event-modeling-spec schema used by eventmodelers.ai), warning about details that don't carry over.",
+    "generates_code": false,
+    "ai": "Yes, strongly: Claude/Codex/ChatGPT plugin with 32 Event Modeling method skills + an .em.hcl language skill, and an em-collaborate skill (setup/view/validate/change/review/sync) that changes shared models via GitHub/GitLab MCP and merge requests a person reviews. Separate repo of AI skills for Event Modeling + Dart development.",
+    "notes": "Not to be confused with HCL Software. Interop with eventmodelers.ai JSON is its main bridge to boards. No code generator in the CLI; the Dart skills repo is aimed at agent-driven development, not a generator (not examined in detail).",
+    "confidence": "high"
+  },
+  {
+    "name": "Mermaid Event Modeling diagram (eventmodeling)",
+    "format": "Mermaid DSL inside a ```mermaid block, starting with `eventmodeling`; timeframes `tf <n> <type> <Name>` with types ui, pcr/processor, cmd/command, rmo/readmodel, evt/event; `rf` reset frame; `->>` explicit relations; `data` blocks with [[refs]] and inline {…} data; Namespace.Name swimlanes. Relations inferred by default.",
+    "maker": "Mermaid project (mermaid-js); the docs say its grammar is maintained in lgazo/event-modeling-dsl (Ladislav Gazo, now event-modeling-tools)",
+    "licence": "MIT (Mermaid)",
+    "status": "Shipped in Mermaid v11.15.0 (released 2026-05-11); not marked beta on the docs page; bug fixes merged as late as 2026-09-30.",
+    "url": "https://mermaid.js.org/syntax/eventmodeling.html",
+    "docs": [
+      {
+        "label": "Syntax page",
+        "url": "https://mermaid.js.org/syntax/eventmodeling.html"
+      },
+      {
+        "label": "Mermaid 11.15.0 release",
+        "url": "https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.15.0"
+      },
+      {
+        "label": "Grammar project (evml)",
+        "url": "https://github.com/lgazo/event-modeling-tools"
+      }
+    ],
+    "reads_writes": "Any Mermaid renderer >= 11.15 (Mermaid Live, GitHub/GitLab Markdown and docs sites only once they ship that Mermaid version: not verified per platform).",
+    "generates_code": false,
+    "ai": "None specific; Mermaid is widely known to LLMs, but this diagram type is new (2026) so models may not know it.",
+    "notes": "Diagram-only: no Given/When/Then, no slices as first-class units (frames on a timeline). Data blocks are carried but the renderer doesn't treat types specially.",
+    "confidence": "high"
+  },
+  {
+    "name": "evml (Event Modeling Tools / event-modeling-dsl)",
+    "format": "Own text DSL (Langium-based), files *.evml or ```evml Markdown blocks; same timeframe syntax family as Mermaid's eventmodeling",
+    "maker": "Ladislav Gazo (GitHub lgazo)",
+    "licence": "Apache-2.0",
+    "status": "v1.0.0 released 2026-07-27 (npm event-modeling-cli 1.0.0 same day); last push 2026-07-27. Repo renamed from event-modeling-dsl.",
+    "url": "https://github.com/lgazo/event-modeling-tools",
+    "docs": [
+      {
+        "label": "Repo / README",
+        "url": "https://github.com/lgazo/event-modeling-tools"
+      }
+    ],
+    "reads_writes": "evml CLI (npm event-modeling-cli: svg and drawio output), event-modeling-language library, VS Code extension (Marketplace + Open VSX, publisher LadislavGazo), Obsidian plugin rendering evml blocks; SVG rendering via a Mermaid fork. The grammar underlies Mermaid's eventmodeling diagram.",
+    "generates_code": false,
+    "ai": "None found.",
+    "notes": "Marketplace/npm pages blocked automated fetches (404/403 to curl); npm registry API confirms event-modeling-cli 1.0.0, Apache-2.0.",
+    "confidence": "medium"
+  },
+  {
+    "name": "Cratis Screenplay (.play)",
+    "format": "Own indentation-based DSL, *.play files (no braces, // comments, imports). Constructs: domain, concepts, policies, personas, triggers, modules > features > slices (StateChange, StateView, automation via reactions), command/event/read model/query/projection, screens, `specification` with given/when/then.",
+    "maker": "Cratis (Einar Ingebrigtsen et al.; main committers woksin, einari)",
+    "licence": "MIT (Screenplay, Stage, Screenplay.Generation, Screenplay.CritterStack); Cratis Studio is a paid product",
+    "status": "Labelled experimental. Screenplay v7.1.0 released 2026-11-27; last push 2026-11-30; very active.",
+    "url": "https://www.cratis.io/screenplay/",
+    "docs": [
+      {
+        "label": "Screenplay home",
+        "url": "https://www.cratis.io/screenplay/"
+      },
+      {
+        "label": "Overview",
+        "url": "https://www.cratis.io/screenplay/overview/"
+      },
+      {
+        "label": "Getting started",
+        "url": "https://www.cratis.io/screenplay/getting-started/"
+      },
+      {
+        "label": "Specifications (given/when/then)",
+        "url": "https://www.cratis.io/screenplay/specifications/"
+      },
+      {
+        "label": "MCP server",
+        "url": "https://www.cratis.io/screenplay/mcp/"
+      },
+      {
+        "label": "Screenplay repo",
+        "url": "https://github.com/Cratis/Screenplay"
+      },
+      {
+        "label": "Stage repo",
+        "url": "https://github.com/Cratis/Stage"
+      }
+    ],
+    "reads_writes": "screenplay compiler/CLI (.NET), VS Code extension (highlighting, completion, diagnostics), standalone Monaco editor, Cratis Stage (sandbox runner + renderer), Cratis Studio (paid, visual), JSON Schema for the executable model; source adapters recover Screenplay from .NET code (Screenplay.CritterStack: from Marten/Wolverine apps).",
+    "generates_code": true,
+    "ai": "Yes: MCP server (part of the screenplay tool) to explore/create/edit .play models with approval before writing; language designed to be read by AI agents.",
+    "notes": "Code generation: Stage plans reviewable Cratis Arc + Chronicle (C#) application source, explicitly not production-ready; plus a specification runner. Broader than Event Modeling (policies, personas, constraints, personal-data concepts). No import/export with Event Modeling JSON, Emlang, Miro or Mermaid found on the interoperability page (first 100k chars read).",
+    "confidence": "medium-high"
+  },
+  {
+    "name": "ESDM (Event-Sourced Domain Modeling)",
+    "format": "YAML, *.esdm.yaml (Kubernetes-style apiVersion schema.esdm.io/core/v1 documents, one per element)",
+    "maker": "the native web GmbH (thenativeweb; Golo Roden), makers of EventSourcingDB",
+    "licence": "MIT",
+    "status": "v0.15.0 released 2026-09-17; repo pushed 2026-12-01; docs sitemap dated 2026-11-23.",
+    "url": "https://www.esdm.io/",
+    "docs": [
+      {
+        "label": "Home / docs",
+        "url": "https://www.esdm.io/"
+      },
+      {
+        "label": "Given-When-Then extension",
+        "url": "https://www.esdm.io/extensions/given-when-then/introduction/"
+      },
+      {
+        "label": "Ecosystem",
+        "url": "https://www.esdm.io/ecosystem/"
+      },
+      {
+        "label": "Repo",
+        "url": "https://github.com/thenativeweb/esdm"
+      },
+      {
+        "label": "ESDM Visualizer (Impierce)",
+        "url": "https://github.com/impierce/esdm-visualizer"
+      }
+    ],
+    "reads_writes": "esdm CLI: lint, view, glossary, documentation; editor support (schemas). ESDM Visualizer by Impierce (Apache-2.0, Docker) draws boards. eventmodelers.ai exports ESDM. Event Modeling HCL cites it as inspiration.",
+    "generates_code": false,
+    "ai": "Docs include 'Your first model with AI'; YAML designed so LLMs read and write it directly. No MCP found.",
+    "notes": "Answer to the question: ESDM is plain DDD / CQRS / Event Sourcing domain modeling, not Event Modeling. Its concepts are domains, bounded contexts, aggregates, DCBs, process managers, read models, commands, events, queries, policies, context maps; no screens, slices or timeline, and the site doesn't mention Dymitruk's Event Modeling. Its Given-When-Then extension (Features/Scenarios per aggregate, DCB, process manager or read model) credits BDD and Greg Young. Domain Storytelling extension too.",
+    "confidence": "high"
+  },
+  {
+    "name": "EMN (Event Modeling Notation)",
+    "format": "XML-based file format (.emn), BPMN-inspired, semantics separated from diagram layout via OMG Diagram Interchange (DI); type system from JSON Schema/Avro/XSD; elements: timelines, slices, triggers, commands, events, views/read models, aggregate lanes, instance values for specifications",
+    "maker": "Holisticon AG (GitHub org holixon; 'EMN Working Group'; speakers Simon Samarovski and Christian Tiel); said to be funded by the German Ministry of Science",
+    "licence": "Apache-2.0",
+    "status": "Incubating. Spec docs 'snapshot' dated 2025-09-30, spec repo last push 2026-06-19, no version tags. emn-kotlin last push 2026-11-25, no tags or releases.",
+    "url": "http://www.holixon.io/emn/snapshot/",
+    "docs": [
+      {
+        "label": "Spec site (snapshot)",
+        "url": "http://www.holixon.io/emn/snapshot/"
+      },
+      {
+        "label": "Language specification",
+        "url": "http://www.holixon.io/emn/snapshot/reference-guide/language-specification.html"
+      },
+      {
+        "label": "Usage and tools",
+        "url": "http://www.holixon.io/emn/snapshot/introduction/usage-and-tools.html"
+      },
+      {
+        "label": "Spec repo",
+        "url": "https://github.com/holixon/emn"
+      },
+      {
+        "label": "emn-kotlin (parser + Axon 5 generator)",
+        "url": "https://github.com/holixon/emn-kotlin"
+      },
+      {
+        "label": "Axoniq Conference 2025 talk",
+        "url": "https://www.axoniq.io/events/axoniq-conference-2025/videos/axoniq-conference-2025-day-1-emn-specification-from-event-models-to-axon-framework-5-code"
+      }
+    ],
+    "reads_writes": "EMN-JS: web modeler on diagram-js (bpmn.io stack), 'currently being developed' (no public repo found). emn-kotlin: emn-parser, emn-kotlin-axon5-generator, emn-kotlin-axon5-maven-plugin, examples (university demo).",
+    "generates_code": true,
+    "ai": "None found.",
+    "notes": "Code generation: Kotlin + Spring Boot + Axon Framework 5, Avro-based types, as a Maven plugin (early development; the docs call it a goal). Couldn't find an XSD link or a published Maven artifact (Maven Central search returned nothing for io.holixon.emn). Holixon also has an older plantuml-event-modeling repo (2023, no licence).",
+    "confidence": "medium"
+  },
+  {
+    "name": "Event Modeling JSON (slice-based, eventmodelers.ai / Nebulit)",
+    "format": "JSON (JSON Schema draft-07): {slices:[{id,title,status,context,sliceType STATE_CHANGE|STATE_VIEW|AUTOMATION|TRANSLATION, commands, events, readmodels, screens, processors, tables, specifications (given/when/then), fields, dependencies, actors}]}; plus an OpenAPI spec",
+    "maker": "Martin Dilger / Nebulit GmbH (eventmodelers.ai, formerly the Nebulit Miro toolkit)",
+    "licence": "Schema: MIT per README (no LICENSE file detected by GitHub). Platform: commercial (pricing, license activation).",
+    "status": "No version tags; last commit 2026-09-12 ('adjust spec'); 39 stars. Platform is active.",
+    "url": "https://github.com/dilgerma/event-modeling-spec",
+    "docs": [
+      {
+        "label": "Schema repo",
+        "url": "https://github.com/dilgerma/event-modeling-spec"
+      },
+      {
+        "label": "eventmodeling.schema.json",
+        "url": "https://github.com/dilgerma/event-modeling-spec/blob/main/eventmodeling.schema.json"
+      },
+      {
+        "label": "eventmodelers.ai documentation",
+        "url": "https://app.eventmodelers.ai/documentation"
+      },
+      {
+        "label": "LLM docs (llms-full.txt)",
+        "url": "https://app.eventmodelers.ai/llms-full.txt"
+      },
+      {
+        "label": "Older Miro toolkit repo",
+        "url": "https://github.com/Nebulit-GmbH/EventModeling-Toolkit"
+      }
+    ],
+    "reads_writes": "app.eventmodelers.ai (board: validate, import/export, board snapshots; slice export as JSON, YAML, Textual, TOON, Emlang, ESDM); @eventmodelers/cli (fetch slices to .slices/, code-export server); emhcl import/export. Earlier Miro-based Nebulit toolkit.",
+    "generates_code": true,
+    "ai": "Yes: AI modeling by voice/text, agent connected to the board (run --modeling / --standalone), LLM-oriented export formats (Textual, TOON), llms-full.txt, REST API for agents.",
+    "notes": "The JSON is 'the exact shape the code-gen backend consumes' (lossless). Codegen via configurable templates / build kits per stack and agentic 'implement slices as they're marked ready'. The local skill event-model-to-nebulit and the eventmodelers MCP here target the same platform.",
+    "confidence": "medium-high"
+  },
+  {
+    "name": "event-model.md (plain-text event model, model.md)",
+    "format": "Markdown: # title, ## chapter headings, each chapter's slices in a code block with emoji stickies (🟦 command, 🟧 event, 🟩 view, ⚙️/⏰ automation and time rules), fields in parentheses, tests as Given:/At:/When:/Then:/Reply: lines (Then: Error: <reason> or nothing); slices are change, view or automation",
+    "maker": "itsybit (Event Book / eventpad)",
+    "licence": "Not stated for the format; event-book-mcp repo is MIT",
+    "status": "Format version 1.1 (1.0 files still valid); event-book-mcp last push 2026-12-01",
+    "url": "https://adventvibes.itsybit.se/event-model.md",
+    "docs": [
+      {
+        "label": "Format description",
+        "url": "https://adventvibes.itsybit.se/event-model.md"
+      },
+      {
+        "label": "Event Book",
+        "url": "https://eventbook.itsybit.se/"
+      },
+      {
+        "label": "Event Book MCP server",
+        "url": "https://github.com/jocelynenglund/event-book-mcp"
+      }
+    ],
+    "reads_writes": "Event Book reads and writes it (shows the model as a book), optional plan file model.eventbook.json; Event Book MCP server (import_model_md / export_model_md tools).",
+    "generates_code": false,
+    "ai": "Yes: written for developers and AI agents building from the model; Event Book MCP server lets agents model chapters, slices and Given/When/Then scenarios.",
+    "notes": "generates_code=false for the format itself; Event Book's toolchain can generate spec + stub files per slice (generate_specs) but not application code. Names Emlang as an alternative.",
+    "confidence": "medium-high"
+  },
+  {
+    "name": "eventline",
+    "format": "Own text DSL (.dsl): `actor -> command(fields) in Boundary(key)`, `on [facts]`, guarded branches `--[guard]-->` to events; Event Modeling + Dynamic Consistency Boundaries",
+    "maker": "bytesbybrandon (sole contributor)",
+    "licence": "MIT",
+    "status": "Created 2026-09-02, last push 2026-11-24, no releases, 0 stars",
+    "url": "https://bytesbybrandon.github.io/eventline/",
+    "docs": [
+      {
+        "label": "Site and demos",
+        "url": "https://bytesbybrandon.github.io/eventline/"
+      },
+      {
+        "label": "Repo",
+        "url": "https://github.com/bytesbybrandon/eventline"
+      }
+    ],
+    "reads_writes": "eventline-axi CLI (npx): checks models, draws Event Modeling boards as SVG",
+    "generates_code": false,
+    "ai": "None found",
+    "notes": "Small, new, one-person project.",
+    "confidence": "medium"
+  },
+  {
+    "name": "em-browser event-model.yaml",
+    "format": "YAML (own schema, event-model.yaml): chapters, slices by type, screens, commands, read models, events, requirements, scenarios Given/When/Then, glossary",
+    "maker": "avkoval (sole contributor)",
+    "licence": "MIT",
+    "status": "Created 2026-11-26, last push 2026-12-02 (brand new)",
+    "url": "https://github.com/avkoval/em-browser",
+    "docs": [
+      {
+        "label": "Repo / README",
+        "url": "https://github.com/avkoval/em-browser"
+      }
+    ],
+    "reads_writes": "em-browser CLI: self-contained offline HTML (timeline per chapter, scenarios, search), review gate (Org-mode review files), live reviewer",
+    "generates_code": false,
+    "ai": "Yes: AGENTS.md for agents writing models; 'meeting assistant' sends discussion notes to an AI agent that proposes model changes written back into the YAML",
+    "notes": "Very new; one person.",
+    "confidence": "medium"
+  },
+  {
+    "name": "Fairway spec / event-modeling-dcb-spec (CUE)",
+    "format": "CUE schema (em.#Board) for Event Modeling boards with DCB",
+    "maker": "err0r500",
+    "licence": "None stated",
+    "status": "Last push 2026-03-03; 9 stars; no releases",
+    "url": "https://github.com/err0r500/fairway-spec",
+    "docs": [
+      {
+        "label": "Repo",
+        "url": "https://github.com/err0r500/fairway-spec"
+      }
+    ],
+    "reads_writes": "Go render tool (board files, watch), TUI, web view; CUE validation (e.g. actors referenced in slices must exist)",
+    "generates_code": false,
+    "ai": "None found",
+    "notes": "Repo was renamed from event-modeling-dcb-spec (GitHub redirects).",
+    "confidence": "medium"
+  },
+  {
+    "name": "eml (Event Modeling Language, Rust)",
+    "format": "Own text DSL (# eml: 0.0.1 header)",
+    "maker": "waiteperspectives",
+    "licence": "None stated",
+    "status": "v0.0.1; last push 2022-09-14 (inactive)",
+    "url": "https://github.com/waiteperspectives/eml",
+    "docs": [
+      {
+        "label": "Repo",
+        "url": "https://github.com/waiteperspectives/eml"
+      }
+    ],
+    "reads_writes": "eml CLI (Rust, nom parser) compiles to SVG",
+    "generates_code": false,
+    "ai": "None",
+    "notes": "Historic; 20 stars.",
+    "confidence": "medium"
+  },
+  {
+    "name": "PlantUML Event Modeling libraries",
+    "format": "PlantUML macros (!include_once .iuml): $wireframe, $command, $event, $view, lanes, arrows",
+    "maker": "chilit-nl (Marries van de Hoef); milehimikey (fork-inspired rewrite); falkoschumann; others (freneza, holixon)",
+    "licence": "chilit-nl: none stated; milehimikey: MIT; falkoschumann: none stated",
+    "status": "chilit-nl last push 2024-08-01 (44 stars, most used); milehimikey v1.0.0 2026-04-06, last push 2026-05-20; falkoschumann last push 2024-12-08",
+    "url": "https://github.com/chilit-nl/plantuml-event-modeling",
+    "docs": [
+      {
+        "label": "chilit-nl library",
+        "url": "https://github.com/chilit-nl/plantuml-event-modeling"
+      },
+      {
+        "label": "milehimikey event-model-plantuml",
+        "url": "https://github.com/milehimikey/event-model-plantuml"
+      },
+      {
+        "label": "falkoschumann Event-Modeling-PlantUML",
+        "url": "https://github.com/falkoschumann/Event-Modeling-PlantUML"
+      }
+    ],
+    "reads_writes": "Any PlantUML renderer (GraphViz layout only): PlantUML server, VS Code / IntelliJ PlantUML plugins",
+    "generates_code": false,
+    "ai": "milehimikey's version advertises 'AI-friendly slice markers' and schema annotations; otherwise none",
+    "notes": "Diagram-only, auto-layout. No Structurizr plugin for Event Modeling was found.",
+    "confidence": "medium-high"
+  }
+]

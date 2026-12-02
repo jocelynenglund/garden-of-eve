@@ -25,7 +25,7 @@ for f in fam:
     for o in f['offerings']:
         if o.get('planted') and o['planted'] not in names: print('WARN planted name not found:', o['planted'])
 famdata = json.dumps(fam, ensure_ascii=False).replace('</', '<\\/')
-html = open('wheel.html').read().replace('/*DATA*/[]', data).replace('/*FAM*/[]', famdata)
+html = open('wheel.html').read().replace('/*DATA*/[]', data).replace('/*FAM*/[]', famdata).replace('/*PACK*/[]', json.dumps(json.load(open('../packets.json')), ensure_ascii=False).replace('</', '<\\/'))
 open('index.html', 'w').write(html)
 print(len(out), 'entries;', sum(1 for o in out if len(o['c']) == 2 and not (o['o'] or o['wd'] or o['tn'])), 'trees;',
       sum(o['o'] for o in out), 'over the wall;', sum(o['wd'] for o in out), 'not planted;', sum(1 for o in out if not o['lg']), 'without logo')

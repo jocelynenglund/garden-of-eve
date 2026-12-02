@@ -316,42 +316,6 @@
   }
  },
  {
-  "name": "Mermaid Event Modeling diagram",
-  "columns": [
-   "modeling"
-  ],
-  "what": "Event Modeling diagram type in Mermaid (text DSL: timeframes, swimlanes, data blocks); grammar maintained in lgazo/event-modeling-dsl.",
-  "ecosystem": "Markdown/docs (Mermaid v11.15.0+)",
-  "licence": "MIT (Mermaid)",
-  "maintainer": "mermaid-js; DSL by lgazo",
-  "url": "https://mermaid.js.org/syntax/eventmodeling.html",
-  "status": "active, not marked beta",
-  "dcb": "n/a",
-  "ai": "n/a (LLM-friendly text)",
-  "event_modeling_native": true,
-  "integrations": "GitHub/GitLab markdown, any Mermaid renderer",
-  "confidence": "high",
-  "sources": [
-   "https://mermaid.js.org/syntax/eventmodeling.html"
-  ],
-  "logo": "8",
-  "lc": "open",
-  "lu": false,
-  "ai_feature": "",
-  "dcb_flag": false,
-  "out": false,
-  "wild": false,
-  "family": "",
-  "docs": {
-   "modeling": [
-    {
-     "label": "Event Modeling diagram syntax",
-     "url": "https://mermaid.js.org/syntax/eventmodeling.html"
-    }
-   ]
-  }
- },
- {
   "name": "EventCatalog",
   "columns": [
    "modeling"
@@ -2087,53 +2051,6 @@
     {
      "label": "MCP server on GitHub",
      "url": "https://github.com/jocelynenglund/event-book-mcp"
-    }
-   ]
-  }
- },
- {
-  "name": "Event Modeling HCL",
-  "columns": [
-   "modeling"
-  ],
-  "what": "A text language for writing event models in HCL (.em.hcl), with a CLI (emhcl) that validates, formats and renders them as an HTML canvas (model, compact, storming, slides and context-map views), and imports and exports slice-based Event Modeling JSON. Its plugin teaches Claude, Codex and ChatGPT the Event Modeling method and the language, and works on models in GitHub or GitLab through merge requests. No code generation.",
-  "ecosystem": "Go CLI; works with any repo; Claude, Codex and ChatGPT plugin",
-  "licence": "Apache-2.0 (CLI and plugin)",
-  "maintainer": "The event-modeling-hcl GitHub org (no individual named)",
-  "status": "experimental: CLI v0.18.0, plugin v0.2.0; syntax can still change before 1.0",
-  "dcb": "n/a",
-  "ai": "plugin with 32 method skills and a language skill for Claude, Codex and ChatGPT; edits models via GitHub/GitLab MCP",
-  "event_modeling_native": true,
-  "integrations": "Event Modeling JSON import and export; GitHub and GitLab MCP servers",
-  "url": "https://event-modeling-hcl.github.io/",
-  "sources": [
-   "https://event-modeling-hcl.github.io/",
-   "https://event-modeling-hcl.github.io/plugin.html",
-   "https://github.com/event-modeling-hcl/eventmodeling-hcl",
-   "https://github.com/event-modeling-hcl/event-modeling-hcl-plugin"
-  ],
-  "confidence": "high",
-  "lc": "open",
-  "lu": false,
-  "ai_feature": "Plugin teaches Claude, Codex and ChatGPT the method and the language; edits models via merge requests",
-  "dcb_flag": false,
-  "out": false,
-  "wild": false,
-  "family": "",
-  "logo": "emhcl",
-  "docs": {
-   "modeling": [
-    {
-     "label": "Get started",
-     "url": "https://event-modeling-hcl.github.io/start.html"
-    },
-    {
-     "label": "Patterns and slices",
-     "url": "https://event-modeling-hcl.github.io/learn/method-patterns.html"
-    },
-    {
-     "label": "AI plugin",
-     "url": "https://event-modeling-hcl.github.io/plugin.html"
     }
    ]
   }

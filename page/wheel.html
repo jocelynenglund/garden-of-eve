@@ -183,6 +183,21 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .dxr>span:last-child{display:flex;flex-wrap:wrap;gap:6px}
 .dx a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:var(--leaf);background:var(--bg)}
 .dx a:hover{border-color:var(--leaf)}.dx a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:6px}
+.pk{position:relative;background:light-dark(#fbf4e2,#2b2a1f);border:1px solid light-dark(#e2d2a8,#4a4632);border-radius:4px 4px 12px 12px;padding:22px 14px 14px;box-shadow:0 2px 0 light-dark(#e8d9b0,#1a1912)}
+.pk::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:9px;background:radial-gradient(circle at 5px 9px,transparent 4.5px,light-dark(#efe1bb,#3a3828) 5px) 0 0/10px 9px repeat-x}
+.pk .pf{position:absolute;top:8px;right:12px;font:700 11px/1 Figtree;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.pk h3{display:flex;align-items:center;gap:8px;font:400 19px/1.2 'Young Serif',serif;margin:0 0 4px}
+.pk h3 i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--rc);background:var(--card)}
+.pk h3 i.lu{border-style:dashed}
+.pk .by{margin:0 0 8px}.pk p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.pk .tg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.pk .tg span{font:600 12px/1 Figtree;padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft);display:inline-flex;align-items:center;gap:4px}
+.pk .gi{font-size:13px;color:var(--soft);margin:0 0 8px}.pk .gi button{font:600 13px Figtree;color:var(--leaf);background:none;border:0;padding:0 2px;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pk.tentpk{border-color:#4d8fb8;box-shadow:0 0 0 2px #4d8fb855 inset}
+.pk .dx a{min-height:32px;font-size:13px;padding:4px 10px}
+.wheel .wpk{cursor:pointer}.wheel .wpk:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.shed{font-size:14px;color:var(--soft);margin:14px 0 0}
 </style></head><body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
 <div class="top"><h1>The Garden of EVE</h1><button class="theme" id="theme" type="button" aria-label="Switch between day and night garden"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#e3ad3a"/><g stroke="#e3ad3a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="themet">Night garden</span></button></div>
@@ -228,6 +243,13 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 </aside>
 </div></section>
 
+<section class="band" style="padding-top:8px" id="packets"><div class="wrap">
+<h2>Seed packets: languages for writing an event model</h2>
+<p style="margin:0 0 16px;color:var(--soft)">Text notations you write an event model in, kept next to your code. A packet isn't a plant: it grows in whichever tools read it. Each says who makes it, what reads or writes it, and whether anything turns it into code.</p>
+<div class="pks" id="pks"></div>
+<p class="shed">Left in the shed: Fairway spec (CUE, no licence, quiet since March 2026) and eml (Rust, quiet since 2022). ESDM's YAML stays over the wall: it models domains (aggregates, contexts), not Event Modeling's screens and slices.</p>
+</div></section>
+
 <section class="band" style="padding-top:8px"><div class="wrap">
 <h2>Directory</h2>
 <p style="margin:0 0 16px;color:var(--soft)">Every provider in or around the garden, with a link to its website, by bed. Trees and the centre are listed under each bed they cover, and count in each.</p>
@@ -251,7 +273,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  <div class="note"><h3>DCB is common now, except in KurrentDB</h3><p>Axon Server and Framework 5, EventSourcingDB, Marten (since v8), Polecat, Sekiban, Occurrent, UmaDB and about 25 smaller libraries on dcb.events have it. No DCB support was found for KurrentDB.</p></div>
  <div class="note"><h3>Kurrent leads with AI now</h3><p>kurrent.io opens with Capacitor, shared memory for coding agents built on KurrentDB (June 2026). KurrentDB is under the Kurrent License v1, which is source-available, not OSI open source.</p></div>
  <div class="note"><h3>Licences moved under the slice libraries</h3><p>MediatR went dual-licence and commercial in July 2025, which favours Wolverine and Immediate.Handlers (both MIT). Axon 5.1 moved its server connector and distributed buses into a commercial Axoniq Framework. Emmett has no licence yet: one is still marked pending.</p></div>
- <div class="note"><h3>New seedlings, and some fading</h3><p>Mermaid has an Event Modeling diagram type since v11.15. The native web launched ESDM, a YAML domain-model language kept in the repo. oNote, Evident Design and Modellution look quiet, and Ambar now sells AI-assisted development, so they aren't planted.</p></div>
+ <div class="note"><h3>New seedlings, and some fading</h3><p>Mermaid has an Event Modeling diagram type since v11.15 (now on the seed-packet shelf). The native web launched ESDM, a YAML domain-model language kept in the repo. oNote, Evident Design and Modellution look quiet, and Ambar now sells AI-assisted development, so they aren't planted.</p></div>
  <div class="note"><h3>Who says "EVE stack"?</h3><p>No public use of "EVE stack" or #evestack turned up, and no one who coined it (LinkedIn isn't searchable from here). The nearest phrasings are Cratis's "Cratis stack" and Martin Dilger's Event Modeling + Event Sourcing book.</p></div>
 </div>
 <h2 style="margin-top:32px">Not planted: quiet or couldn't confirm</h2>
@@ -275,6 +297,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 {
 const D=/*DATA*/[];
 const FAM=/*FAM*/[];
+const PK=/*PACK*/[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#d9b23a'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
 const SHORT={'Event Modeling (eventmodeling.org) + Miro template':'eventmodeling.org','Mermaid Event Modeling diagram':'Mermaid','eventsourcing (Python) + UmaDB':'eventsourcing + UmaDB','Other DCB-native stores/libs (long tail)':'DCB long tail','Apache Kafka (as event store)':'Kafka','Akka Persistence':'Akka','Message DB + Eventide':'Message DB','Equinox (+ Propulsion)':'Equinox'};
@@ -463,6 +486,8 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'?
  const ord=o.kind==='heart'?-1+n/1000:angOf(o)+(o.kind==='out'||o.kind==='tent'?.5:0);
  const extra=o.kind==='heart'&&hearts.length<3&&/\(/.test(o.p.n)?`<tspan x="0" dy="17" style="font-size:14px">${esc(o.p.n.match(/\((.*)\)/)[1])}</tspan>`:'';
  svg+=`<g class="p k-${o.kind}" data-i="${o.i}" data-o="${ord.toFixed(3)}" tabindex="-1" role="button" aria-label="${esc(aname(o.p))}" transform="translate(${f1(o.x)} ${f1(o.y)})" style="--d:${Math.round(dist*1.5)};--bedc:${bedc}"><g class="pi">${o.kind==='tent'?tent(o):disc(o,R)}</g><text class="${o.kind==='heart'?'lb hl2':'lb'}" y="${o.kind==='heart'&&extra?ly-6:ly}" aria-hidden="true"${o.kind==='heart'?` style="font-size:${hearts.length>2?15:19}px"`:''}>${lab}${extra}</text></g>`;});
+{const t=items.find(o=>o.kind==='tent'),tp=PK.find(p=>p.tent);if(t&&tp){const x=t.x+64,y=t.y+10;
+ svg+=`<a class="wpk" href="#pk-0" aria-label="${esc(tp.n)}: seed packet" transform="translate(${f1(x)} ${f1(y)})"><g transform="rotate(8)"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text class="lb" y="34" text-anchor="middle" style="font-size:13px">model.md</text></a>`;}}
 const W=document.getElementById('wheel');W.innerHTML=svg;
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
@@ -543,5 +568,13 @@ q.addEventListener('input',filt);filt();
 // directory + not planted
 document.getElementById('dir').innerHTML=BEDS.map(b=>{const L=D.filter(p=>!p.wd&&p.c.includes(b.k)).sort((x,y)=>x.n.localeCompare(y.n));return `<div class="dcol" style="--bc:${b.c}"><h3>${b.t}<small>${L.length}</small></h3><ul>${L.map(p=>`<li>${lg(p,32)}<div><a href="${/^https?:\/\//.test(p.u)?esc(p.u):'#'}" target="_blank" rel="noopener">${esc(p.n)}</a>${p.c.length===2&&planted(p)?' <span class="tag">tree</span>':''}${p.c.length===3?' <span class="tag">centre</span>':''}${p.o?' <span class="tag" style="background:var(--soft)">over the wall</span>':''}${p.tn?' <span class="tag" style="background:#3f80a9;color:#fff">tent</span>':''}${p.fm?`<span class="dw">by ${esc(p.fm)}</span>`:''}<span class="dw">${esc(p.w.length>140?p.w.slice(0,137)+'…':p.w)}</span></div></li>`).join('')}</ul></div>`}).join('');
 document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');
+
+{const byName=n=>D.findIndex(p=>p.n===n);
+ document.getElementById('pks').innerHTML=PK.map((p,i)=>{const gi=p.g.map(n=>{const j=byName(n);return j>=0?`<button type="button" data-open="${j}">${esc(n)}</button>`:esc(n)}).join(', ');
+  return `<article class="pk${p.tent?' tentpk':''}" id="pk-${i}"><span class="pf">${esc(p.f)}</span><h3><i class="${p.lu?'lu':''}" style="--rc:${RING[p.lc]||RING.none}" title="${esc(p.lic)}"></i>${esc(p.n)}</h3>
+  <p class="by">${p.tent?'🏕️ ':''}${esc(p.m)} · ${esc(p.st)}</p><p>${esc(p.w)}</p>
+  <div class="tg"><span>${esc(p.lic)}</span><span>${p.code?'Turns into code':'Draws, no code'}</span>${p.ai?`<span title="${esc(p.ai)}"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg>AI</span>`:''}</div>
+  ${gi?`<p class="gi">Grows in: ${gi}</p>`:''}<div class="dx"><span>${p.docs.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a>`).join('')}</span></div></article>`}).join('');
+ document.getElementById('pks').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open)});}
 }
 </script></body></html>

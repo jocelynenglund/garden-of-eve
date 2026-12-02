@@ -1,0 +1,284 @@
+[
+ {
+  "n": "event-model.md",
+  "f": "Markdown",
+  "m": "The map maker's own format",
+  "lc": "none",
+  "lic": "No licence stated for the format; the Event Book MCP server is MIT",
+  "st": "v1.1",
+  "code": false,
+  "ai": "Event Book MCP reads and writes it",
+  "tent": true,
+  "w": "model.md: slices as lines of 🟦 commands, 🟧 events and 🟩 views, with Given/When/Then, kept next to your code. Event Book reads and writes it.",
+  "g": [
+   "Event Book"
+  ],
+  "docs": [
+   {
+    "label": "Format description",
+    "url": "https://adventvibes.itsybit.se/event-model.md"
+   },
+   {
+    "label": "Event Book",
+    "url": "https://eventbook.itsybit.se/"
+   },
+   {
+    "label": "Event Book MCP server",
+    "url": "https://github.com/jocelynenglund/event-book-mcp"
+   }
+  ]
+ },
+ {
+  "n": "Emlang",
+  "f": "YAML",
+  "m": "The Emlang Project",
+  "lc": "open",
+  "lic": "MIT",
+  "st": "spec 1.2, toolchain v1.6.0 (1 Dec 2026)",
+  "code": false,
+  "ai": "",
+  "w": "Steps, slices, timelines and given/when/then tests in YAML. Its CLI lints, formats and draws an HTML diagram, and the same toolchain runs in a browser playground. eventmodelers.ai can export to it (one way).",
+  "g": [
+   "EM-Studio (Nebulit)"
+  ],
+  "docs": [
+   {
+    "label": "Home",
+    "url": "https://emlang-project.github.io/"
+   },
+   {
+    "label": "Specification 1.2",
+    "url": "https://emlang-project.github.io/spec-1.2.html"
+   },
+   {
+    "label": "CLI reference",
+    "url": "https://emlang-project.github.io/cli.html"
+   },
+   {
+    "label": "Playground (WASM, in browser)",
+    "url": "https://emlang-project.github.io/repl.html"
+   }
+  ]
+ },
+ {
+  "n": "Event Modeling HCL",
+  "f": "HCL",
+  "m": "The event-modeling-hcl org",
+  "lc": "open",
+  "lic": "Apache-2.0",
+  "st": "experimental: spec v0.8.0, CLI v0.18.0",
+  "code": false,
+  "ai": "Plugin teaches Claude, Codex and ChatGPT the method and the language; proposes changes as merge requests",
+  "w": "Event models in .em.hcl. emhcl validates, formats, diffs and renders them (model, compact, storming, slides, context-map views), and imports and exports Event Modeling JSON.",
+  "g": [],
+  "docs": [
+   {
+    "label": "Get started",
+    "url": "https://event-modeling-hcl.github.io/start.html"
+   },
+   {
+    "label": "Language reference",
+    "url": "https://event-modeling-hcl.github.io/reference.html"
+   },
+   {
+    "label": "AI plugin",
+    "url": "https://event-modeling-hcl.github.io/plugin.html"
+   }
+  ]
+ },
+ {
+  "n": "Event Modeling JSON",
+  "f": "JSON Schema",
+  "m": "Martin Dilger / Nebulit",
+  "lc": "open",
+  "lu": true,
+  "lic": "MIT per its README (no licence file)",
+  "st": "no version tags; last change Sep 2026",
+  "code": true,
+  "ai": "eventmodelers.ai: AI modeling and board agents",
+  "w": "The slice-based JSON that eventmodelers.ai boards import and export, and that its build kits implement. emhcl converts to and from it.",
+  "g": [
+   "EM-Studio (Nebulit)"
+  ],
+  "docs": [
+   {
+    "label": "Schema repo",
+    "url": "https://github.com/dilgerma/event-modeling-spec"
+   },
+   {
+    "label": "eventmodeling.schema.json",
+    "url": "https://github.com/dilgerma/event-modeling-spec/blob/main/eventmodeling.schema.json"
+   },
+   {
+    "label": "eventmodelers.ai documentation",
+    "url": "https://app.eventmodelers.ai/documentation"
+   }
+  ]
+ },
+ {
+  "n": "Mermaid eventmodeling",
+  "f": "Mermaid",
+  "m": "mermaid-js (grammar from evml)",
+  "lc": "open",
+  "lic": "MIT",
+  "st": "since Mermaid v11.15 (May 2026)",
+  "code": false,
+  "ai": "",
+  "w": "An Event Modeling diagram type in Mermaid: timeframes of screens, commands, events and views, drawn by any Mermaid renderer from 11.15.",
+  "g": [],
+  "docs": [
+   {
+    "label": "Syntax page",
+    "url": "https://mermaid.js.org/syntax/eventmodeling.html"
+   },
+   {
+    "label": "Mermaid 11.15.0 release",
+    "url": "https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4011.15.0"
+   }
+  ]
+ },
+ {
+  "n": "evml",
+  "f": "Own DSL",
+  "m": "Ladislav Gazo",
+  "lc": "open",
+  "lic": "Apache-2.0",
+  "st": "v1.0.0 (Jul 2026)",
+  "code": false,
+  "ai": "",
+  "w": "The grammar behind Mermaid's eventmodeling diagram, with a CLI (SVG, draw.io), a VS Code extension and an Obsidian plugin.",
+  "g": [],
+  "docs": [
+   {
+    "label": "Repo / README",
+    "url": "https://github.com/lgazo/event-modeling-tools"
+   }
+  ]
+ },
+ {
+  "n": "Screenplay (.play)",
+  "f": "Own DSL",
+  "m": "Cratis",
+  "lc": "open",
+  "lic": "MIT (Cratis Studio is paid)",
+  "st": "experimental, v7.1.0 (Nov 2026)",
+  "code": true,
+  "ai": "MCP server",
+  "w": "Cratis's modeling language with given/when/then specifications. Stage runs a model as a sandbox and drafts C# Arc + Chronicle apps; a VS Code extension edits it.",
+  "g": [
+   "Cratis"
+  ],
+  "docs": [
+   {
+    "label": "Overview",
+    "url": "https://www.cratis.io/screenplay/overview/"
+   },
+   {
+    "label": "Specifications (given/when/then)",
+    "url": "https://www.cratis.io/screenplay/specifications/"
+   },
+   {
+    "label": "MCP server",
+    "url": "https://www.cratis.io/screenplay/mcp/"
+   }
+  ]
+ },
+ {
+  "n": "EMN",
+  "f": "XML",
+  "m": "Holisticon",
+  "lc": "open",
+  "lic": "Apache-2.0",
+  "st": "incubating; spec snapshot Sep 2025",
+  "code": true,
+  "ai": "",
+  "w": "Event Modeling Notation, an XML format in the spirit of BPMN. emn-kotlin parses it and generates Kotlin for Axon Framework 5 (early).",
+  "g": [
+   "Axon Framework (Axoniq)"
+  ],
+  "docs": [
+   {
+    "label": "Spec site (snapshot)",
+    "url": "http://www.holixon.io/emn/snapshot/"
+   },
+   {
+    "label": "Language specification",
+    "url": "http://www.holixon.io/emn/snapshot/reference-guide/language-specification.html"
+   },
+   {
+    "label": "Usage and tools",
+    "url": "http://www.holixon.io/emn/snapshot/introduction/usage-and-tools.html"
+   },
+   {
+    "label": "Axoniq Conference 2025 talk",
+    "url": "https://www.axoniq.io/events/axoniq-conference-2025/videos/axoniq-conference-2025-day-1-emn-specification-from-event-models-to-axon-framework-5-code"
+   }
+  ]
+ },
+ {
+  "n": "PlantUML Event Modeling",
+  "f": "PlantUML",
+  "m": "chilit-nl, milehimikey, falkoschumann",
+  "lc": "mixed",
+  "lic": "milehimikey MIT; the others state none",
+  "st": "chilit-nl 2024 (most used); milehimikey v1.0.0 (Apr 2026)",
+  "code": false,
+  "ai": "",
+  "w": "Macro libraries that draw event models with any PlantUML renderer.",
+  "g": [],
+  "docs": [
+   {
+    "label": "chilit-nl library",
+    "url": "https://github.com/chilit-nl/plantuml-event-modeling"
+   },
+   {
+    "label": "milehimikey event-model-plantuml",
+    "url": "https://github.com/milehimikey/event-model-plantuml"
+   },
+   {
+    "label": "falkoschumann Event-Modeling-PlantUML",
+    "url": "https://github.com/falkoschumann/Event-Modeling-PlantUML"
+   }
+  ]
+ },
+ {
+  "n": "eventline",
+  "f": "Own DSL",
+  "m": "bytesbybrandon",
+  "lc": "open",
+  "lic": "MIT",
+  "st": "new; last change Nov 2026",
+  "code": false,
+  "ai": "",
+  "w": "An Event Modeling language with DCB in it. Its CLI checks models and draws boards as SVG.",
+  "g": [],
+  "docs": [
+   {
+    "label": "Site and demos",
+    "url": "https://bytesbybrandon.github.io/eventline/"
+   },
+   {
+    "label": "Repo",
+    "url": "https://github.com/bytesbybrandon/eventline"
+   }
+  ]
+ },
+ {
+  "n": "em-browser",
+  "f": "YAML",
+  "m": "avkoval",
+  "lc": "open",
+  "lic": "MIT",
+  "st": "brand new (Nov 2026)",
+  "code": false,
+  "ai": "AGENTS.md and an AI meeting assistant",
+  "w": "event-model.yaml rendered as an offline HTML timeline per chapter, with scenarios, search and a review gate.",
+  "g": [],
+  "docs": [
+   {
+    "label": "Repo / README",
+    "url": "https://github.com/avkoval/em-browser"
+   }
+  ]
+ }
+]
