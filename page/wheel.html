@@ -532,7 +532,7 @@ const tent=o=>{const p=o.p,R=19;let s=`<ellipse cx="4" cy="26" rx="54" ry="9" fi
  if(p.r)s+=`<use href="#repo" x="${f1(R*.6)}" y="${f1(R*.32)}" width="15" height="15"/>`;
  s+=`<circle class="fr1" r="${R+9}"/><circle class="fr2" r="${R+6}"/></g>`;return `<g transform="scale(1.18)">${s}</g>`;};
 // the sleeping bag: rolled out beside the tent, its pillow is the plant's disc
-const bag=o=>{const p=o.p,R=14;let s=`<ellipse cx="0" cy="19" rx="56" ry="7" fill="#10301a" opacity=".2"/><g transform="rotate(-6)">`;
+const bag=o=>{const p=o.p,R=14;let s=`<ellipse cx="0" cy="19" rx="56" ry="7" fill="#10301a" opacity=".2"/><g transform="rotate(-24)">`;
  // one centre line (y=0): pillow behind, the head (the plant's disc) on it, the bag pulled up to the chin
  s+=`<rect x="12" y="-17" width="42" height="34" rx="13" fill="#f6efe0" stroke="#d9ccb0" stroke-width="1.2"/>`;
  s+=`<g transform="translate(33 0)"><circle class="disc" r="${R}" fill="url(#discg)" stroke="${RING[p.k]}" stroke-width="3"/>`;
@@ -663,15 +663,18 @@ q.addEventListener('input',filt);
  const P=D.map((p,i)=>({p,i})).filter(o=>!o.p.o&&!o.p.wd&&(o.p.ln.length||o.p.db.length));
  const cnt=k=>{const m={};P.forEach(o=>o.p[k].forEach(x=>m[x]=(m[x]||0)+1));return m};
  const centre=m=>{const a=Object.keys(m).sort((x,y)=>m[y]-m[x]||x.localeCompare(y)),r=[];a.forEach((x,j)=>j%2?r.push(x):r.unshift(x));return r};
- const LN=centre(cnt('ln')),W0=1200,pad=50,xs=(n,j)=>n<2?W0/2:pad+j*(W0-2*pad)/(n-1);
- const lx={};LN.forEach((l,j)=>lx[l]=xs(LN.length,j));
+ const abc=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base'});const LN=Object.keys(cnt('ln')).sort(abc),W0=1200,pad=50,xs=(n,j,pd=pad)=>n<2?W0/2:pd+j*(W0-2*pd)/(n-1);
+ const lx={};LN.forEach((l,j)=>lx[l]=xs(LN.length,j,72));
  const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:W0/2;
- P.forEach(o=>o.x0=mean(o.p.ln.map(l=>lx[l])));P.sort((a,b)=>a.x0-b.x0||a.p.n.localeCompare(b.p.n));P.forEach((o,j)=>o.x=xs(P.length,j));
- const dm=cnt('db'),DB=Object.keys(dm).map(d=>({d,x0:mean(P.filter(o=>o.p.db.includes(d)).map(o=>o.x))})).sort((a,b)=>a.x0-b.x0).map(o=>o.d);
- const dx={};DB.forEach((d,j)=>dx[d]=xs(DB.length,j));
+ P.sort((a,b)=>abc(a.p.n.replace(/\s*\([^)]*\)/g,''),b.p.n.replace(/\s*\([^)]*\)/g,'')));P.forEach((o,j)=>o.x=xs(P.length,j));
+ const DB=Object.keys(cnt('db')).sort(abc);
+ const dx={};DB.forEach((d,j)=>dx[d]=xs(DB.length,j,82));
  const KN={};P.forEach(o=>o.p.vx.forEach(k=>{(KN[k.v]=KN[k.v]||{v:k.v,db:new Set(),px:[],nt:k.nt}).px.push(o.x);k.db.forEach(d=>KN[k.v].db.add(d))}));
  const KL=Object.values(KN).map(k=>({...k,x:mean(k.db.size?[...k.db].map(d=>dx[d]):k.px)})).sort((a,b)=>a.x-b.x);
- KL.forEach((k,j)=>{if(j&&k.x<KL[j-1].x+120)k.x=KL[j-1].x+120});const kx={};KL.forEach(k=>kx[k.v]=Math.min(k.x,W0-70));
+ const kw=k=>k.v.length*6.6+(D.some(p=>p.n===k.v||p.n.startsWith(k.v+' '))?40:22),kg=(a,b)=>(kw(a)+kw(b))/2+12;
+ KL.forEach((k,j)=>{k.x=Math.max(k.x,kw(k)/2+10);if(j&&k.x<KL[j-1].x+kg(KL[j-1],k))k.x=KL[j-1].x+kg(KL[j-1],k)});
+ for(let j=KL.length-1;j>=0;j--){const lim=j===KL.length-1?W0-kw(KL[j])/2-10:KL[j+1].x-kg(KL[j],KL[j+1]);if(KL[j].x>lim)KL[j].x=lim}
+ const kx={};KL.forEach(k=>kx[k.v]=k.x);
  const yP=172,yL=330,yK=455,yD=560,H=680,soilY=204;
  const sn=n=>n.replace(/\s*\([^)]*\)/g,'').trim();const plantOf=n=>D.findIndex(p=>p.ist&&(p.n===n||sn(p.n)===n));
  const sw=t=>Math.max(64,t.length*7.6+26)+(plantOf(t)>=0?22:0);
