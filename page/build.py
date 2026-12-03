@@ -63,6 +63,8 @@ def md(text):
     for para in _re.split(r'\n\s*\n', text.strip()):
         if _re.fullmatch(r'\x00\d+\x00', para.strip()):
             out.append(code[int(para.strip()[1:-1])]); continue
+        if para.startswith('## '):
+            out.append(f'<h3>{_h.escape(para[3:].strip(), quote=False)}</h3>'); continue
         x = _h.escape(' '.join(para.split()), quote=False)
         x = _re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
         x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
