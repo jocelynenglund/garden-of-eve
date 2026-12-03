@@ -466,7 +466,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
    <div id="strips"></div></div></div>
  <div><h2 style="font-size:24px;margin-top:40px">Your card</h2><label class="ctl" for="ctitle">Title on your card</label><input class="cti" id="ctitle" maxlength="32" autocomplete="off" value="My EVE stack" placeholder="My EVE stack"><div class="mycard" id="mycard"></div>
   <div class="bacts"><button type="button" class="pri" id="bdl">Download image</button><button type="button" id="bcp">Copy text and link</button><button type="button" id="bsh" hidden>Share…</button><button type="button" id="brn">Shuffle</button></div>
-  <div class="bshare" id="btxt"></div><p class="bnote" id="bmsg" aria-live="polite">The image is made in your browser. Nothing is stored and no pull request is needed. A tool you type yourself goes on your card, but the link then opens the plain garden.</p></div>
+  <div class="bshare" id="btxt"></div><p class="bnote" id="bmsg" aria-live="polite">The image is made in your browser. Your picks and title are kept in this browser only, never sent anywhere, and no pull request is needed. A tool you type yourself goes on your card, but the link then opens the plain garden.</p></div>
 </div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><p class="ptag" id="dtag"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
 
@@ -971,7 +971,7 @@ filt();
   drawCard()}
  function drawCard(){const c=cur();
   document.getElementById('mycard').innerHTML=`<div class="ch"><b>${esc(title())}</b><small>Garden of EVE</small></div>${rows().map(r=>`<div class="row"><span class="edots">${r.ks.map(k=>`<i style="background:${SP[k][2]}">${SP[k][1]}</i>`).join('')}</span><small>${label(r.ks)}</small><b>${esc(r.n)}${r.ai?' <span class="aisp" title="Has AI">'+SPK+'</span>':''}${r.pv?' <span class="pvt">'+LOCK+'private</span>':''}</b></div>`).join('')}<div class="ft"><small>Build yours in the Garden of EVE${rows().some(r=>r.ai)?' · <span class="aisp">'+SPK+'</span> has AI':''}</small><b>#evestack</b></div>`;
-  document.getElementById('btxt').textContent=text();
+  document.getElementById('btxt').textContent=text();if(touched)save();
   W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));c.forEach((i,k)=>{if(own[k]==null)W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk')});window.soilPin?.([...new Set(c.filter((i,k)=>own[k]==null))])}
  bnd.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f){const j=+f.dataset.k,n=T[j].length;at[j]=(at[j]+ +f.dataset.d+n)%n;own[j]=null;draw();bnd.querySelector(`.fl[data-k="${j}"][data-d="${f.dataset.d}"]`).focus();return}
   const a=e.target.closest('[data-all]');if(a){setAll(+a.dataset.all);return}
@@ -1003,6 +1003,15 @@ filt();
  document.getElementById('brn').onclick=()=>{at=T.map(L=>Math.floor(Math.random()*L.length));draw()};
  document.getElementById('bndx').onclick=()=>bnd.close();
  const qs=new URLSearchParams(location.search).get('stack');
+ // keep the visitor's own stack in this browser: picks, typed tools, private marks and title
+ const KEY='garden-of-eve:stack';let touched=false;
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:cur().map(i=>id(D[i])),own,priv,title:document.getElementById('ctitle').value}))}catch{}}
+ ['pointerdown','keydown','input','change'].forEach(t=>bnd.addEventListener(t,()=>{touched=true},true));
+ if(!qs){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){
+  (Array.isArray(v.ids)?v.ids:[]).slice(0,3).forEach((s,k)=>{const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});
+  if(Array.isArray(v.own))own=[0,1,2].map(k=>typeof v.own[k]==='string'?v.own[k].replace(/[\u0000-\u001f]/g,'').slice(0,40):null);
+  if(Array.isArray(v.priv))priv=[0,1,2].map(k=>v.priv[k]===true);
+  if(typeof v.title==='string')document.getElementById('ctitle').value=v.title.replace(/[\u0000-\u001f]/g,'').slice(0,32)}}catch{}}
  const opener=document.getElementById('spine');opener.onclick=()=>{draw();bnd.showModal()};
  bnd.addEventListener('close',()=>{W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));if(!qs)window.soilPin?.([])});
  if(qs){const ids=qs.split(',');ids.slice(0,3).forEach((s,k)=>{const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});draw();
