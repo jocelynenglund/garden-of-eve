@@ -70,7 +70,7 @@ Start from `packets/_template.json`. A packet is a text notation for an event mo
 | `people`, `contact`, `news` | As for a plant; people are opt-in only |
 
 ## The gardener's notebook
-The notebook tab holds the directory (built from the plant files), what a vertical slice is (`notebook/chapters/vertical-slices.md`), the gardener's notes and the plants left unplanted. Each note is a Markdown file in `notebook/`, named with two digits for its place, like `11-my-note.md` (start from `notebook/_template.md`): a `# Title` line, then short paragraphs. `**bold**` and `[links](https://…)` work; HTML doesn't. Every note on the page has *Edit this note on GitHub*.
+The notebook tab holds what a vertical slice is (`notebook/chapters/vertical-slices.md`), the gardener's notes and the plants left unplanted. Each note is a Markdown file in `notebook/`, named with two digits for its place, like `11-my-note.md` (start from `notebook/_template.md`): a `# Title` line, then short paragraphs. `**bold**` and `[links](https://…)` work; HTML doesn't. Every note on the page has *Edit this note on GitHub*.
 
 ## Build and check
 ```sh
