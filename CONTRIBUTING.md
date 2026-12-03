@@ -20,7 +20,7 @@ Where your plant grows (bed, path or centre) follows the rules below, the same f
 - **Event modeling bed:** a tool of its own where you draw or edit an event model. Reading someone else's board, or drawing existing code, doesn't count.
 - **Vertical slices bed:** builds or hosts slices of a system (handlers, endpoints, generated slices).
 - **Event sourcing bed:** stores events, or builds on an event store.
-- **Paths:** covers two beds (a tree). **Centre:** its own Event Modeling tool that also builds slices and event-sourced code.
+- **Mixed bed:** covers two beds (a tree, standing where they meet). **Centre:** its own Event Modeling tool that also builds slices and event-sourced code.
 - **Over the wall** (`"placement": "over-the-wall"`): neighbouring methods that don't support Event Modeling itself, and things that aren't event stores.
 - **Not planted** (`"placement": "not-planted"`): quiet tools and entries that couldn't be confirmed. They stay in the data but aren't shown.
 - **Seed packets** (`packets/`): text languages for writing an event model. A packet isn't a plant; `grows_in` names the plants it grows in. A packet lights up under the garden's filters on its own facts: `dcb: {"mark": true, "text": "…"}` only when the notation itself can write down DCB (tags, consistency boundaries), `ai`, and its licence; languages and databases go through the plants it grows in.
