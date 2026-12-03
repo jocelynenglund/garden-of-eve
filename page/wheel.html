@@ -45,7 +45,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .theme{flex:none;font:600 14px Figtree,sans-serif;min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .theme svg{width:22px;height:22px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:8px}
-.wheel{width:100%;aspect-ratio:1;display:block;overflow:visible}
+.wheel{width:100%;aspect-ratio:1;display:block;overflow:visible}body:not(.fs) .wheel{width:min(100%,calc(100dvh - 24px));margin:0 auto}@media(min-width:961px){body:not(.fs) .wheel{width:min(100%,calc(100dvh - var(--fbh,90px) - 32px))}}
 .wheel .p{cursor:pointer;outline:none}
 .wheel .pi{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
 .wheel .p:hover .pi,.wheel .p:focus-visible .pi{transform:scale(1.13)}
@@ -400,7 +400,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><div class="mapw"><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="mctl" id="mctl" role="group" aria-label="Move around the garden"><button type="button" data-m="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-m="out" aria-label="Zoom out" title="Zoom out" disabled>−</button><button type="button" data-m="all" aria-label="Whole garden" title="Whole garden" disabled>⤢</button></div><p class="mhint" id="mhint" hidden></p></div><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><div class="mapw"><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="mctl" id="mctl" role="group" aria-label="Move around the garden"><button type="button" data-m="in" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" data-m="out" aria-label="Zoom out" title="Zoom out (−)" disabled>−</button><button type="button" data-m="all" aria-label="Fit the garden to the screen" title="Fit to screen (0)">⤢</button></div><p class="mhint" id="mhint" hidden></p></div><p class="hint">Tap a plant to see its name and details.</p></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -726,7 +726,7 @@ const W=document.getElementById('wheel');W.innerHTML=svg;
 // phones: zoom into one bed (names show when zoomed), and back to the whole garden
 {const VB0=[-110,-100,1220,1220],zb=document.getElementById('zbar');let vb=VB0.slice(),anim=0;
  const MC=document.getElementById('mctl');
- const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));const z=v[2]<VB0[2]-1;W.classList.toggle('zoomed',z);W.classList.toggle('near',v[2]<VB0[2]*.75);W.style.touchAction=z?'none':'pan-y';MC.querySelector('[data-m="out"]').disabled=!z;MC.querySelector('[data-m="all"]').disabled=!z;if(!z)zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on')),zb.querySelector('.zall').hidden=true};
+ const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));const z=v[2]<VB0[2]-1;W.classList.toggle('zoomed',z);W.classList.toggle('near',v[2]<VB0[2]*.75);W.style.touchAction=z?'none':'pan-y';MC.querySelector('[data-m="out"]').disabled=!z;if(!z)zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on')),zb.querySelector('.zall').hidden=true};
  const go=t=>{cancelAnimationFrame(anim);const f=vb.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
   const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
  const boxFor=z=>{const pts=items.filter(o=>o.kind==='plant'||o.kind==='tree'||o.kind==='heart').filter(o=>{const c=o.p?.c||[];return z==='centre'?o.kind==='heart':o.kind!=='heart'&&c.includes(z)});
@@ -739,9 +739,10 @@ const W=document.getElementById('wheel');W.innerHTML=svg;
  const MINW=matchMedia('(max-width:600px)').matches?200:320,clampV=([x,y,w])=>{w=Math.min(VB0[2],Math.max(MINW,w));return [Math.min(VB0[0]+VB0[2]-w,Math.max(VB0[0],x)),Math.min(VB0[1]+VB0[3]-w,Math.max(VB0[1],y)),w,w]};
  const k=()=>W.getBoundingClientRect().width/vb[2],toSvg=(cx,cy)=>{const r=W.getBoundingClientRect();return [vb[0]+(cx-r.left)/k(),vb[1]+(cy-r.top)/k()]};
  const zoomAt=(f,cx,cy)=>{cancelAnimationFrame(anim);const r=W.getBoundingClientRect(),[px,py]=toSvg(cx,cy),w=Math.min(VB0[2],Math.max(MINW,vb[2]/f));setVB(clampV([px-(cx-r.left)*w/r.width,py-(cy-r.top)*w/r.width,w]))};
+ const fit=()=>{go(VB0);if(document.body.classList.contains('fs'))return;const top=matchMedia('(min-width:961px)').matches?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fbh'))||90)+16:12;scrollTo({top:scrollY+W.getBoundingClientRect().top-top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
  const mid=()=>{const r=W.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
  MC.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,[cx,cy]=mid();
-  if(m==='all')go(VB0);else{const f=m==='in'?1.6:1/1.6,w=Math.min(VB0[2],Math.max(MINW,vb[2]/f)),[px,py]=toSvg(cx,cy);go(clampV([px-w/2,py-w/2,w]))}});
+  if(m==='all')fit();else{const f=m==='in'?1.6:1/1.6,w=Math.min(VB0[2],Math.max(MINW,vb[2]/f)),[px,py]=toSvg(cx,cy);go(clampV([px-w/2,py-w/2,w]))}});
  const H=document.getElementById('mhint');let hT=0;const hint=t=>{H.textContent=t;H.hidden=false;clearTimeout(hT);hT=setTimeout(()=>H.hidden=true,1400)};
  W.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0025)),e.clientX,e.clientY)}else if(!matchMedia('(hover: none)').matches)hint(/Mac/.test(navigator.platform)?'Pinch, or ⌘ + scroll, to zoom the garden':'Ctrl + scroll to zoom the garden')},{passive:false});
  const P=new Map();let moved=0,last=null;
@@ -752,6 +753,8 @@ const W=document.getElementById('wheel');W.innerHTML=svg;
  const up=e=>{P.delete(e.pointerId);last=null;if(!P.size)W.classList.remove('drag')};['pointerup','pointercancel','pointerleave'].forEach(t=>W.addEventListener(t,up));
  W.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
  W.addEventListener('dblclick',e=>{if(e.target.closest('.p,.pk,.plate'))return;e.preventDefault();const f=e.shiftKey?1/1.8:1.8,w=Math.min(VB0[2],Math.max(MINW,vb[2]/f)),[px,py]=toSvg(e.clientX,e.clientY),r=W.getBoundingClientRect();go(clampV([px-(e.clientX-r.left)*w/r.width,py-(e.clientY-r.top)*w/r.width,w]))});
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const on=W.matches(':hover')||W.parentElement.contains(document.activeElement);if(!on)return;
+  const m={'0':'all','f':'all','F':'all','+':'in','=':'in','-':'out','_':'out'}[e.key];if(!m)return;e.preventDefault();MC.querySelector(`[data-m="${m}"]`).click()});
  W.style.touchAction='pan-y';}
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
