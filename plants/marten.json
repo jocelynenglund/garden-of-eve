@@ -20,6 +20,7 @@
     "text": "yes: tag-based DCB since Marten 8; HStore mode in 9; more in 10"
   },
   "ai": "JasperFx AI Skills (paid)",
+  "ai_kind": "agents",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Wolverine, CritterWatch; EM-Studio build kit",

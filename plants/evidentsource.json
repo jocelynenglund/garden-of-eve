@@ -21,6 +21,7 @@
     "text": "yes: append conditions over selectors (stream, subject, event type), per its docs"
   },
   "ai": "MCP server; positions itself as the API platform for AI agents",
+  "ai_kind": "agents",
   "event_model_in_repo": "",
   "event_modeling_native": "yes: EvidentSource Designer",
   "integrations": "not found",

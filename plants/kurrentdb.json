@@ -20,6 +20,7 @@
     "text": "partial: since 26.1, appendRecords checks the state of other streams at write time (\"enables Dynamic Consistency Boundary patterns\"); stream-based, no tag queries"
   },
   "ai": "KurrentDB MCP server (MIT); coding-agent skills for Claude Code and Codex; kurrent-agents (Apache 2.0, early)",
+  "ai_kind": "agents",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Eventuous, Emmett, Equinox, EM-Studio build kit",

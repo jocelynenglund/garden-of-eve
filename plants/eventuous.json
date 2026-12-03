@@ -21,6 +21,7 @@
     "text": "not stated"
   },
   "ai": "Claude Code plugin (skills and an expert agent, .NET and Go)",
+  "ai_kind": "agents",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "KurrentDB",

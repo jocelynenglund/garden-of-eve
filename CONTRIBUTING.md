@@ -39,7 +39,8 @@ Start from `plants/_template.json` (files starting with `_` are skipped).
 | `ecosystem`, `status` | Languages and platforms; activity and the latest version with its date |
 | `licence` | `class` is one of `open` (open source), `free` (free to use), `source` (source-available), `mixed` (open core or dual), `paid`, `none` (no licence yet); `text` says it in words; `unconfirmed: true` draws a dashed ring |
 | `dcb` | `mark: true` for DCB in the product itself (the red apple); `text` says how |
-| `ai` | Empty, or what its AI features are (the gold spark) |
+| `ai` | Empty, or what its AI features are |
+| `ai_kind` | With `ai`: `built-in` (the product itself uses AI: filled spark), `agents` (works with your AI agent: MCP server, skills, plugins; outlined spark) or `both` |
 | `event_model_in_repo` | Empty, or how the event model lives as text files in your repo ("Yes: …" or "Partly: …") |
 | `docs` | Links per part: `modeling`, `slices`, `sourcing`, `dcb` (https only) |
 | `sources` | Links that back up the facts, from the provider's own site, docs or repo |
@@ -64,6 +65,7 @@ Start from `packets/_template.json`. A packet is a text notation for an event mo
 | `turns_into_code` | `true` when something generates code from it |
 | `dcb` | `{"mark": true, "text": "how"}` only when the notation itself can write down DCB (tags, consistency boundaries) |
 | `ai` | Empty, or what its AI features are |
+| `ai_kind` | With `ai`: `built-in`, `agents` or `both`, as for plants |
 | `grows_in` | The exact names of plants that read or write it |
 | `by_the_tent`, `in_the_garden` | The gardener's own packet stands by the tent; `in_the_garden: true` also places it in the Event modeling bed |
 | `docs` | Links (`label`, `url`): spec, site, repo, playground |

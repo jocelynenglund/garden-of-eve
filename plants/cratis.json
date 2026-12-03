@@ -22,6 +22,7 @@
     "text": "partial: DCB-style decisions through fresh reads and conditional appends guarded by concurrency scopes, using event source and stream metadata rather than tags (no tag-based query model)"
   },
   "ai": "Cratis AI (MIT, preview) for Claude Code, Codex, Copilot and Cursor; Chronicle and Studio MCP servers",
+  "ai_kind": "agents",
   "event_model_in_repo": "Yes: The model is a text .play file (Screenplay: commands, events, views, specifications) kept in your repo; VS Code, Studio and Stage read it.",
   "event_modeling_native": "yes: slice types mirror Event Modeling patterns (state change, state view, automation, translation); Screenplay generates code",
   "integrations": "Maintains the eventmodelers.ai Build Kits (C#, Java, Kotlin; MIT) that turn EM-Studio boards into Arc + Chronicle slices; Stage.Axon renders Screenplay to Java/Spring Boot/Axon; Screenplay.CritterStack reads Marten/Wolverine code into Screenplay",

@@ -20,6 +20,7 @@
     "text": "yes: listed as DCB compliant event store on dcb.events"
   },
   "ai": "MCP server, natural-language queries, Claude Code plugin",
+  "ai_kind": "both",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "ESDM, ArchitectureKit (Go/Rust)",

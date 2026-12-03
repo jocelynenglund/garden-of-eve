@@ -12,6 +12,7 @@
   },
   "turns_into_code": true,
   "ai": "eventmodelers.ai: AI modeling and board agents",
+  "ai_kind": "both",
   "grows_in": [
     "EM-Studio (Nebulit)"
   ],

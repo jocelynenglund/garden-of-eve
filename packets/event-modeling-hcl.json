@@ -12,6 +12,7 @@
   },
   "turns_into_code": false,
   "ai": "Plugin teaches Claude, Codex and ChatGPT the method and the language; proposes changes as merge requests",
+  "ai_kind": "agents",
   "grows_in": [],
   "by_the_tent": false,
   "in_the_garden": true,

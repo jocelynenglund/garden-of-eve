@@ -22,6 +22,7 @@
     "text": "not stated"
   },
   "ai": "agent kit lets your coding agents read and edit the board; build kits implement slices (no built-in AI)",
+  "ai_kind": "agents",
   "event_model_in_repo": "Partly: The board is the source of truth, but its CLI fetches each slice (with its specs) into .slices/ JSON files in your repo for the build agent; changes are made on the board.",
   "event_modeling_native": true,
   "integrations": "Miro templates; open export formats; build kits target Axon, Kurrent, Marten, and Cratis Arc + Chronicle (Cratis's own kits)",

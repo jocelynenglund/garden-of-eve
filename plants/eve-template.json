@@ -22,6 +22,7 @@
     "text": "n/a"
   },
   "ai": "Built for AI assistants: they plan in the Event Book, answer your comments, and build each refined slice test-first",
+  "ai_kind": "agents",
   "event_model_in_repo": "Yes: the plan is plan/model.json in your repo, with your feedback rounds and test results (plan/built.json) beside it.",
   "event_modeling_native": true,
   "integrations": "Exports the plan to EM-Studio (eventmodelers.ai)",

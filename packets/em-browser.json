@@ -12,6 +12,7 @@
   },
   "turns_into_code": false,
   "ai": "AGENTS.md and an AI meeting assistant",
+  "ai_kind": "both",
   "grows_in": [],
   "by_the_tent": false,
   "in_the_garden": false,
