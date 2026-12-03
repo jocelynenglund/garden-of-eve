@@ -612,7 +612,7 @@ svg+=`<circle cx="${C}" cy="${C}" r="506" fill="none" stroke="var(--hedge0)" str
 svg+=`<clipPath id="bedclip"><circle cx="${C}" cy="${C}" r="486"/></clipPath>`;
 BEDS.forEach(b=>{const d=arcPath(R0,486,b.a0,b.a1);svg+=`<g class="bed" data-bed="${b.k}"><path d="${d}" fill="${b.c}"/><path d="${d}" fill="url(#bedlight)"/><path d="${d}" fill="url(#soil)"/></g>`;});
 // mixed beds: where two beds meet and trees grow in both, a band of both soils mixed, fading into each bed
-spokes.forEach((sp,j)=>{const [ba,bb]=sp.pair.map(k=>BEDS.find(b=>b.k===k)),hw=MIXW,a=sp.a*Math.PI/180,t=[Math.cos(a),Math.sin(a)],[x0,y0]=pt(R0,sp.a),[x1,y1]=pt(486,sp.a);
+spokes.forEach((sp,j)=>{const [ba,bb]=sp.pair.map(k=>BEDS.find(b=>b.k===k)),hw=MIXW,a=sp.a*Math.PI/180,t=[Math.cos(a),Math.sin(a)],[x0,y0]=pt(0,sp.a),[x1,y1]=pt(486,sp.a);
  const c=(x,y,k)=>`${f1(x+t[0]*hw*k)},${f1(y+t[1]*hw*k)}`,poly=`${c(x0,y0,-1)} ${c(x1,y1,-1)} ${c(x1,y1,1)} ${c(x0,y0,1)}`;
  // one bed's soil turning into the other's across the band: a smooth gradient, no edging
  const tint=k=>`color-mix(in oklab,${k.c} 78%,${k.dot})`;
