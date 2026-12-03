@@ -4,6 +4,8 @@ A **vertical slice** is one feature, top to bottom, kept in one place: the reque
 
 The plants in the Vertical slices bed are **tools that help you build slices**: mediators and handlers (MediatR, Wolverine, Immediate.Handlers), endpoint libraries (FastEndpoints), whole frameworks that do slices and event sourcing together. None of them is required. Plain functions per slice are vertical slices too. If that's how you work, type it in as your own when you build your EVE stack.
 
+## The slice in JavaScript
+
 Here is one small slice in plain JavaScript, with no library and no server: the events live in the browser. A gardener plants a seed in a bed; planting the same seed twice changes nothing. The rule is a plain function you can test on its own, and the form only reads the events, asks the rule, and saves what it returns.
 
 ```js
@@ -55,18 +57,51 @@ test('planting the same seed again records nothing', () => {
 });
 ```
 
-On a server the slice keeps its shape. In C# with plain Minimal APIs, `Decide` is the same rule and the endpoint loads, decides and appends:
+## The same slice in C#
+
+On a server the slice keeps its shape. Here it is in C# with plain Minimal APIs, still with no library: the rule is the same function, and the endpoint loads the bed's events, decides and appends.
 
 ```csharp
-public static object[] Decide(IReadOnlyList<object> history, PlantSeed cmd) =>
-    history.OfType<SeedPlanted>().Any(e => e.Name == cmd.Name) ? [] : [new SeedPlanted(cmd.Bed, cmd.Name)];
+// Features/Garden/PlantSeed.cs: the whole slice in one file
+public record PlantSeed(string Bed, string Name);    // the command
+public record SeedPlanted(string Bed, string Name);  // the event it records
 
-app.MapPost("/beds/{bed}/seeds", async (string bed, PlantSeed cmd, IEventStore store) =>
+public static class PlantSeedSlice
 {
-    var history = await store.Read($"bed-{bed}");
-    await store.Append($"bed-{bed}", Decide(history, cmd with { Bed = bed }));
-    return Results.Ok();
-});
+    // The rule: given what has happened, what happens now?
+    public static object[] Decide(IReadOnlyList<object> history, PlantSeed cmd) =>
+        history.OfType<SeedPlanted>().Any(e => e.Name == cmd.Name)
+            ? []                                  // already planted: nothing new
+            : [new SeedPlanted(cmd.Bed, cmd.Name)];
+
+    // The endpoint: load the bed's events, decide, append.
+    public static void Map(WebApplication app) =>
+        app.MapPost("/beds/{bed}/seeds", async (string bed, PlantSeed cmd, IEventStore store) =>
+        {
+            var history = await store.Read($"bed-{bed}");
+            await store.Append($"bed-{bed}", Decide(history, cmd with { Bed = bed }));
+            return Results.Ok();
+        });
+}
+```
+
+The view slice:
+
+```csharp
+// Features/Garden/SeedsInBed.cs
+public static class SeedsInBed
+{
+    public static string[] Project(IEnumerable<object> history, string bed) =>
+        history.OfType<SeedPlanted>().Where(e => e.Bed == bed).Select(e => e.Name).ToArray();
+}
+```
+
+And the test:
+
+```csharp
+var given = new object[] { new SeedPlanted("slices", "Wolverine") };
+var then  = PlantSeedSlice.Decide(given, new PlantSeed("slices", "Wolverine"));
+Assert.Empty(then);   // planting it again records nothing
 ```
 
 `IEventStore` stands for whichever event store you use. With a library such as Wolverine or MediatR, `Decide` becomes the handler and the library routes the command to it; the shape of the slice stays the same.
