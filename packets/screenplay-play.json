@@ -12,6 +12,7 @@
   },
   "turns_into_code": true,
   "ai": "MCP server",
+  "ai_kind": "agents",
   "grows_in": [
     "Cratis"
   ],

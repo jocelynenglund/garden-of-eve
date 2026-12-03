@@ -33,7 +33,7 @@ for file, p in plants:
         'n': p['name'], 'c': p['beds'], 'w': p['what'], 'e': p['ecosystem'],
         'l': p['licence']['text'], 'k': p['licence']['class'], 'lu': p['licence']['unconfirmed'],
         'm': p['maintainer'], 's': p['status'],
-        'dcb': p['dcb']['text'], 'd': p['dcb']['mark'], 'af': p['ai'], 'a': bool(p['ai']),
+        'dcb': p['dcb']['text'], 'd': p['dcb']['mark'], 'af': p['ai'], 'a': bool(p['ai']), 'ak': p['ai_kind'],
         'rp': p['event_model_in_repo'], 'r': bool(p['event_model_in_repo']),
         'em': str(p['event_modeling_native']), 'i': p['integrations'],
         'o': at == 'over-the-wall', 'wd': at == 'not-planted', 'tn': at in ('tent', 'hammock'), 'sb': at == 'hammock', 'fm': p['family'],
@@ -49,7 +49,7 @@ for file, p in plants:
 PK = [{
     'n': q['name'], 'wn': q['short_name'], 'f': q['format'], 'w': q['what'], 'm': q['maintainer'], 'st': q['status'],
     'lc': q['licence']['class'], 'lic': q['licence']['text'], 'lu': q['licence']['unconfirmed'],
-    'code': q['turns_into_code'], 'ai': q['ai'], 'g': q['grows_in'], 'tent': q['by_the_tent'], 'wheel': q['in_the_garden'],
+    'code': q['turns_into_code'], 'ai': q['ai'], 'ak': q['ai_kind'], 'g': q['grows_in'], 'tent': q['by_the_tent'], 'wheel': q['in_the_garden'],
     'docs': q['docs'], 'dcb': q['dcb']['mark'], 'dcbt': q['dcb']['text'], 'pp': q['people'], 'ct': q['contact'], 'nw': q['news'], 'file': file,
 } for file, q in packets]
 

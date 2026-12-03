@@ -20,6 +20,7 @@
     "text": "not stated"
   },
   "ai": "Akka SDK agent components; akka.io calls Akka \"the Agentic AI Platform for Enterprises\"",
+  "ai_kind": "built-in",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "JDBC, Cassandra, R2DBC journals",

@@ -21,6 +21,7 @@
     "text": "yes: Axoniq claims to have originated DCB (Sara Pellegrini's 'Killing the Aggregate'); AF5 + Axon Server 2025.1+"
   },
   "ai": "Axoniq Platform Developer Agent generates features from specifications",
+  "ai_kind": "built-in",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "EM-Studio build kit (Axon+Java); Martin Dilger's book uses Axon",

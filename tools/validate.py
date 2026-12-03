@@ -17,24 +17,24 @@ LOGO_TYPES = ('.png', '.jpg', '.jpeg', '.gif', '.webp')
 PLANT = {  # key: (type, required)
     'name': (str, True), 'beds': (list, True), 'placement': (str, True), 'what': (str, True), 'url': (str, True),
     'maintainer': (str, True), 'family': (str, False), 'ecosystem': (str, False), 'status': (str, True),
-    'licence': (dict, True), 'dcb': (dict, False), 'ai': (str, False), 'event_model_in_repo': (str, False),
+    'licence': (dict, True), 'dcb': (dict, False), 'ai': (str, False), 'ai_kind': (str, False), 'event_model_in_repo': (str, False),
     'event_modeling_native': ((str, bool), False), 'integrations': ((str, list), False),
     'logo': (str, False), 'docs': (dict, False), 'sources': (list, True),
     'people': (list, False), 'contact': (list, False), 'news': (list, False),
     'languages': (list, False), 'storage': (list, False), 'is_store': (bool, False),
     'researched': (str, False), 'maintainer_checked': (dict, False),
 }
-PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'event_model_in_repo': '',
+PLANT_DEFAULTS = {'family': '', 'ecosystem': '', 'dcb': {'mark': False, 'text': 'n/a'}, 'ai': '', 'ai_kind': '', 'event_model_in_repo': '',
                   'event_modeling_native': '', 'integrations': '', 'logo': '', 'docs': {},
                   'people': [], 'contact': [], 'news': [], 'languages': [], 'storage': [], 'is_store': False,
                   'researched': '', 'maintainer_checked': None}
 PACKET = {
     'name': (str, True), 'short_name': (str, False), 'format': (str, True), 'what': (str, True), 'maintainer': (str, True),
-    'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False),
+    'status': (str, True), 'licence': (dict, True), 'turns_into_code': (bool, True), 'ai': (str, False), 'ai_kind': (str, False),
     'grows_in': (list, False), 'by_the_tent': (bool, False), 'in_the_garden': (bool, False), 'docs': (list, True),
     'people': (list, False), 'contact': (list, False), 'news': (list, False), 'dcb': (dict, False),
 }
-PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'dcb': {'mark': False, 'text': ''}, 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
+PACKET_DEFAULTS = {'short_name': '', 'ai': '', 'ai_kind': '', 'dcb': {'mark': False, 'text': ''}, 'grows_in': [], 'by_the_tent': False, 'in_the_garden': False,
                    'people': [], 'contact': [], 'news': []}
 
 
@@ -60,6 +60,16 @@ def check_fields(where, obj, spec, defaults, out):
             names = ' or '.join(t.__name__ for t in (typ if isinstance(typ, tuple) else (typ,)))
             out.append(f'{where}: "{k}" should be {names.replace("str", "text").replace("list", "a list").replace("dict", "an object").replace("bool", "true/false")}')
     return {**defaults, **obj}
+
+
+AI_KINDS = ('built-in', 'agents', 'both')  # AI inside the product, works with your AI agent (MCP, skills, plugins), or both
+
+
+def check_ai(where, p, out):
+    ai, kind = p.get('ai', ''), p.get('ai_kind', '')
+    if ai and kind not in AI_KINDS:
+        out.append(f'{where}: "ai_kind" should be one of {", ".join(AI_KINDS)}: "built-in" when the product itself uses AI, "agents" when it works with your AI agent (MCP server, skills, plugins), "both" for both (got {kind!r})')
+    if kind and not ai: out.append(f'{where}: "ai_kind" is set but "ai" is empty: say what the AI features are')
 
 
 def check_licence(where, lic, out):
@@ -115,6 +125,7 @@ def load_and_check(root):
         if p.get('placement') not in PLACEMENTS:
             out.append(f'{where}: "placement" should be one of {", ".join(PLACEMENTS)} (got {p.get("placement")!r})')
         check_licence(where, p.get('licence'), out)
+        check_ai(where, p, out)
         for key, words in (('languages', LANGUAGES), ('storage', STORAGE)):
             for w in p.get(key) or []:
                 if key == 'storage' and isinstance(w, dict):
@@ -162,6 +173,7 @@ def load_and_check(root):
         if q.get('name') in pk_names: out.append(f'{where}: there is already a packet named "{q["name"]}"')
         pk_names.add(q.get('name'))
         check_licence(where, q.get('licence'), out)
+        check_ai(where, q, out)
         qd = q.get('dcb')
         if not isinstance(qd, dict) or not isinstance(qd.get('mark'), bool) or not isinstance(qd.get('text', ''), str):
             out.append(f'{where}: "dcb" should be {{"mark": true/false, "text": "how the notation writes DCB"}}; mark it only when the notation itself can express it')

@@ -20,6 +20,7 @@
     "text": "n/a"
   },
   "ai": "AI model completion and code generation",
+  "ai_kind": "built-in",
   "event_model_in_repo": "",
   "event_modeling_native": "partly (Event Modeling is one of several notations)",
   "integrations": "Jira, Azure DevOps, OpenAPI",

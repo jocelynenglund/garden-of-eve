@@ -12,6 +12,7 @@
   },
   "turns_into_code": false,
   "ai": "Event Book MCP reads and writes it",
+  "ai_kind": "agents",
   "grows_in": [
     "Event Book"
   ],

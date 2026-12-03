@@ -20,6 +20,7 @@
     "text": "yes, via Marten or Polecat: a [DcbModel] handler parameter is built from the events matching a tag query, in the aggregate handler workflow"
   },
   "ai": "JasperFx AI Skills (paid)",
+  "ai_kind": "agents",
   "event_model_in_repo": "",
   "event_modeling_native": false,
   "integrations": "Marten, Polecat, CritterWatch",
