@@ -399,7 +399,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 .wheel .p.stk .glow{opacity:.75}
 @media(max-width:820px){.bnd{grid-template-columns:minmax(0,1fr);padding:14px}.cover{padding-left:12px}.cover .rings{display:none}.strip{grid-template-columns:44px minmax(0,1fr) 44px;padding:12px}.strip .slt{grid-column:1/-1;display:flex;gap:8px;justify-items:start}.strip .slt i{width:28px;height:28px;font-size:14px}.mycard .row{grid-template-columns:64px minmax(0,1fr)}.mycard .row small{display:none}}
 @media(prefers-reduced-motion:reduce){#bnd[open]{animation:none}.spine{transition:none}}
-.note:has(.nbcode){column-span:all;grid-column:1/-1;max-width:860px}
+.chap{max-width:860px}.bpage[data-ch=slices] .ed{display:inline-block;margin-top:6px;font:600 12.5px Figtree,sans-serif;color:var(--leaf);text-decoration:none}
 .nbcode{margin:10px 0 14px;padding:14px 16px;border-radius:10px;background:#1d2a1f;color:#e9f1e4;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4}
 .bpage p code{white-space:nowrap;font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0000000f;padding:1px 5px;border-radius:5px}
 </style></head><body>
@@ -432,7 +432,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 </div>
 <div class="wrap"><details class="panel" id="keyp"><summary><h3>Reading the garden</h3><span class="ksub">the key to beds, rings and marks</span></summary><div class="keycols"><div class="key">
   <h4>Where things grow</h4>
-  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#cfe0f2"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack. <b>Event modeling</b>: drawing the system as a timeline of events. <b>Vertical slices</b>: building it one feature at a time, top to bottom, each in one place (tools help, none is required). <b>Event sourcing</b>: keeping the events as the record.</span>
+  <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0 0L0-12A12 12 0 0 1 10.4 6Z" fill="#cde3b2"/><path d="M0 0L10.4 6A12 12 0 0 1-10.4 6Z" fill="#cfe0f2"/><path d="M0 0L-10.4 6A12 12 0 0 1 0-12Z" fill="#ecc6a3"/></svg><span>Beds: each provider grows in the bed for its part of the stack. <b>Event modeling</b>: drawing the system as a timeline of events. <b>Vertical slices</b>: building it one feature at a time, top to bottom, each in one place (tools help, none is required; <a href="#notebook" class="toslices">what's a vertical slice?</a>). <b>Event sourcing</b>: keeping the events as the record.</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g fill="#3d8a47"><circle cx="0" cy="-9" r="5.5"/><circle cx="7.8" cy="-4.5" r="5.5"/><circle cx="7.8" cy="4.5" r="5.5"/><circle cx="0" cy="9" r="5.5"/><circle cx="-7.8" cy="4.5" r="5.5"/><circle cx="-7.8" cy="-4.5" r="5.5"/></g><circle r="8" fill="#fff" stroke="#4c9a57" stroke-width="2.4"/></svg><span>Paths: trees span two beds and stand on the path between them</span>
   <svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><circle r="13" fill="#4d9a56"/><circle cx="-4" cy="-4" r="3" fill="#fdf3f5"/><circle cx="5" cy="3" r="3" fill="#fdf3f5"/><circle cx="-4" cy="-4" r="1.2" fill="#f2c94c"/><circle cx="5" cy="3" r="1.2" fill="#f2c94c"/></svg><span>Centre: a modeling tool of its own that also builds slices and event-sourced code</span>
   <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 15q2-9 4 0q2-12 5 0q3-10 5 0q3-8 5 0" stroke="#5aa863" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Over the wall: nearby methods, not Event Modeling, next to the bed they neighbour</span>
@@ -470,9 +470,10 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 
 <section class="band tabp" style="padding-top:18px" data-tab="notes" id="notebook" hidden><div class="wrap">
 <div class="book">
- <div class="btabs" role="tablist" aria-label="Notebook chapters"><button type="button" role="tab" data-ch="dir" aria-selected="true" style="--tc:#cfe6c4">Directory</button><button type="button" role="tab" data-ch="notes" aria-selected="false" tabindex="-1" style="--tc:#cddcef">Gardener's notes</button><button type="button" role="tab" data-ch="wild" aria-selected="false" tabindex="-1" style="--tc:#efdcb8">Not planted</button></div>
+ <div class="btabs" role="tablist" aria-label="Notebook chapters"><button type="button" role="tab" data-ch="dir" aria-selected="true" style="--tc:#cfe6c4">Directory</button><button type="button" role="tab" data-ch="slices" aria-selected="false" tabindex="-1" style="--tc:#c9daf0">Vertical slices</button><button type="button" role="tab" data-ch="notes" aria-selected="false" tabindex="-1" style="--tc:#cddcef">Gardener's notes</button><button type="button" role="tab" data-ch="wild" aria-selected="false" tabindex="-1" style="--tc:#efdcb8">Not planted</button></div>
  <div class="leaf">
   <div class="bpage" data-ch="dir"><h2>Directory</h2><p class="bsub">Every plant in or around the garden, A to Z, on the gardener's little computer. Type to filter; pick a name for its card, or www for its website.</p><div class="dir" id="dir"></div></div>
+  <div class="bpage" data-ch="slices" hidden><!--CHAPTER:vertical-slices--></div>
   <div class="bpage" data-ch="notes" hidden><h2>Gardener's notes</h2><p class="bsub">What the gardener noticed while planting. Each note is a Markdown file in <code>notebook/</code>: <a href="https://github.com/jocelynenglund/garden-of-eve/tree/main/notebook" target="_blank" rel="noopener">add or edit one on GitHub ↗</a></p><div class="notes" id="notes"></div></div>
   <div class="bpage" data-ch="wild" hidden><h2>Not planted: quiet or couldn't confirm</h2><p class="bsub">Tools the gardener looked at but didn't plant. Each is a plant file with <code>"placement": "not-planted"</code>.</p><ul class="wild" id="wild"></ul></div>
  </div>
@@ -1079,4 +1080,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;ib.hidden=false});
  ib.addEventListener('click',async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;ib.hidden=true});
  addEventListener('appinstalled',()=>{ib.hidden=true})}
+// the key's link opens the notebook at its Vertical slices tab
+document.querySelector('.toslices')?.addEventListener('click',e=>{e.preventDefault();document.getElementById('tab-notes').click();document.querySelector('.btabs [data-ch=slices]').click();document.getElementById('notebook').scrollIntoView({behavior:'smooth'})});
 </script></body></html>

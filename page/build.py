@@ -69,11 +69,12 @@ def md(text):
         x = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{_h.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)} ↗</a>', x)
         out.append(f'<p>{x}</p>')
     return ''.join(out)
-NOTES = [{'t': n['title'], 'h': md(n['body']), 'file': f} for f, n in notes]
+NOTES = [{'t': n['title'], 'h': md(n['body']), 'file': f} for f, n in notes if 'chapter' not in n]
+CHAP = {n['chapter']: (n['title'], md(n['body']), f) for f, n in notes if 'chapter' in n}
 
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
 html = open(os.path.join(ROOT, 'page', 'wheel.html')).read()
-html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES))
+html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES)).replace('<!--CHAPTER:vertical-slices-->', (lambda c: f'<h2>{_h.escape(c[0])}</h2><div class="chap">{c[1]}</div><a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/{c[2]}" target="_blank" rel="noopener">✎ Edit this page on GitHub ↗</a>')(CHAP['vertical-slices']))
 open(os.path.join(ROOT, 'page', 'index.html'), 'w').write(html)
 
 planted = [p for p in D if not (p['o'] or p['wd'] or p['tn'])]

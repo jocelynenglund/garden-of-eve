@@ -198,6 +198,18 @@ def load_notes(root, out):
         for u in re.findall(r'\]\(([^)]*)\)', body):
             if not is_link(u): out.append(f'{where}: link {u!r} should be a web address (https://...)')
         notes.append((where, {'title': lines[0][2:].strip(), 'body': body}))
+    cd = os.path.join(d, 'chapters')  # notebook/chapters/<name>.md: a notebook tab of its own
+    for f in sorted(os.listdir(cd)) if os.path.isdir(cd) else []:
+        if f.startswith('_') or not f.endswith('.md'): continue
+        where = f'notebook/chapters/{f}'
+        lines = open(os.path.join(cd, f), encoding='utf-8').read().strip().split('\n')
+        if not lines or not lines[0].startswith('# '):
+            out.append(f'{where}: start with a title line, like "# What a vertical slice is"'); continue
+        body = '\n'.join(lines[1:]).strip()
+        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'^```.*?^```\s*$', '', body, flags=re.S | re.M))
+        if '<' in prose: out.append(f'{where}: write plain Markdown, no HTML tags (code goes in ``` blocks)')
+        if body.count('```') % 2: out.append(f'{where}: a ``` code block is not closed')
+        notes.append((where, {'title': lines[0][2:].strip(), 'body': body, 'chapter': f[:-3]}))
     return notes
 
 
