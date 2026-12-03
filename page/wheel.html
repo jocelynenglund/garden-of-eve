@@ -45,7 +45,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .theme{flex:none;font:600 14px Figtree,sans-serif;min-height:44px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .theme svg{width:22px;height:22px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(16px,2.6vw,36px);align-items:start;margin-top:8px}
-.wheel{width:100%;aspect-ratio:1;display:block;overflow:visible}
+.wheel{width:100%;aspect-ratio:1;display:block;overflow:visible}body:not(.fs) .wheel{width:min(100%,calc(100dvh - 24px));margin:0 auto}@media(min-width:961px){body:not(.fs) .wheel{width:min(100%,calc(100dvh - var(--fbh,90px) - 32px))}}
 .wheel .p{cursor:pointer;outline:none}
 .wheel .pi{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
 .wheel .p:hover .pi,.wheel .p:focus-visible .pi{transform:scale(1.13)}
@@ -55,7 +55,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
 .wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
 .cshare{border:0;font:inherit;font-weight:700;cursor:pointer;background:#f2c98a;color:#1d2a1f;margin-left:6px}.zbar{display:none}.vsh{display:none}@media(min-width:961px){.vsh{display:inline-grid;place-items:center}.vrow .vshare{display:none}}.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.vrow .hint{margin:0}.vshare{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}.vshare:hover{border-color:var(--ink)}
-.wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}
+.wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}.mapw{position:relative}body.fs .mapw{height:100%}.wheel.zoomed{cursor:grab}.wheel.drag{cursor:grabbing}.mctl{position:absolute;right:8px;bottom:8px;display:grid;gap:6px;z-index:2}.mctl button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px/1 Figtree,sans-serif;box-shadow:0 4px 12px -6px #0005;cursor:pointer}.mctl button:disabled{opacity:.4;cursor:default}.mhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 16px;border-radius:12px;background:#17301cdd;color:#eef5e9;font:600 15px Figtree,sans-serif;pointer-events:none;text-align:center;max-width:80%}.mhint[hidden]{display:none}
 .wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
 .wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
 .wheel .bn{font:400 29px 'Young Serif',serif;fill:#f6faef;letter-spacing:.4px}
@@ -174,7 +174,7 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#now{order:1}}
-@media(max-width:600px){.wheel:not(.zoomed) .lb{display:none}.wheel.zoomed .lb{font-size:22px}.zbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.zbar span{font:600 13px Figtree,sans-serif;width:100%;color:var(--ink);opacity:.8}.zbar button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Figtree,sans-serif;box-shadow:inset 0 -3px 0 var(--zc,transparent)}.zbar button.on{background:var(--zc);color:#1d2a1f}.zbar .zall{background:var(--ink);color:var(--card);box-shadow:none}.zbar .zall[hidden]{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
+@media(max-width:600px){.wheel:not(.near) .lb{display:none}.wheel.zoomed .lb{font-size:22px}.zbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.zbar span{font:600 13px Figtree,sans-serif;width:100%;color:var(--ink);opacity:.8}.zbar button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Figtree,sans-serif;box-shadow:inset 0 -3px 0 var(--zc,transparent)}.zbar button.on{background:var(--zc);color:#1d2a1f}.zbar .zall{background:var(--ink);color:var(--card);box-shadow:none}.zbar .zall[hidden]{display:none}.wheel .k-plant .pi,.wheel .k-out .pi{scale:1.4}.wheel .k-tree .pi{scale:1.08}.hint{display:block}.theme span{display:none}.theme{padding:8px 10px}.top{gap:10px}}
 .wheelbox{position:relative}
 .skip{position:absolute;left:8px;top:8px;z-index:5;background:var(--card);color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);min-height:44px;transform:translateY(-200%);opacity:0}
 .skip:focus{transform:none;opacity:1}
@@ -400,7 +400,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="count" id="count" aria-live="polite"></div><button class="fsb vsh" id="vshare2" type="button" aria-label="Share this view" title="Share this view: an image of the garden as it is on your screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="vrow"><p class="hint">Tap a plant to see its name and details.</p><button type="button" class="vshare" id="vshare" title="Save or share exactly the part of the garden on your screen">Share this view</button></div></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><div class="mapw"><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="mctl" id="mctl" role="group" aria-label="Move around the garden"><button type="button" data-m="in" aria-label="Zoom in" title="Zoom in (+)">+</button><button type="button" data-m="out" aria-label="Zoom out" title="Zoom out (−)" disabled>−</button><button type="button" data-m="all" aria-label="Fit the garden to the screen" title="Fit to screen (0)">⤢</button></div><p class="mhint" id="mhint" hidden></p></div><div class="vrow"><p class="hint">Tap a plant to see its name and details.</p><button type="button" class="vshare" id="vshare" title="Save or share exactly the part of the garden on your screen">Share this view</button></div></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -725,7 +725,8 @@ items.forEach((o,n)=>{const R=Rof(o);const nm=o.kind==='heart'||o.kind==='tent'|
 const W=document.getElementById('wheel');W.innerHTML=svg;
 // phones: zoom into one bed (names show when zoomed), and back to the whole garden
 {const VB0=[-110,-100,1220,1220],zb=document.getElementById('zbar');let vb=VB0.slice(),anim=0;
- const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))};
+ const MC=document.getElementById('mctl');
+ const setVB=v=>{vb=v;W.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));const z=v[2]<VB0[2]-1;W.classList.toggle('zoomed',z);W.classList.toggle('near',v[2]<VB0[2]*.75);W.style.touchAction=z?'none':'pan-y';MC.querySelector('[data-m="out"]').disabled=!z;if(!z)zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on')),zb.querySelector('.zall').hidden=true};
  const go=t=>{cancelAnimationFrame(anim);const f=vb.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
   const step=n=>{const k=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
  const boxFor=z=>{const pts=items.filter(o=>o.kind==='plant'||o.kind==='tree'||o.kind==='heart').filter(o=>{const c=o.p?.c||[];return z==='centre'?o.kind==='heart':o.kind!=='heart'&&c.includes(z)});
@@ -733,8 +734,28 @@ const W=document.getElementById('wheel');W.innerHTML=svg;
   const side=Math.max(x1-x0,y1-y0)+190,cx=(x0+x1)/2,cy=(y0+y1)/2;return [cx-side/2,cy-side/2,side,side]};
  zb.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
   zb.querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b&&z!=='all'));zb.querySelector('.zall').hidden=z==='all';
-  W.classList.toggle('zoomed',z!=='all');go(z==='all'?VB0:boxFor(z));if(z==='all')zb.querySelector('[data-z="modeling"]').focus()});
- addEventListener('resize',()=>{if(!matchMedia('(max-width:600px)').matches&&W.classList.contains('zoomed')){W.classList.remove('zoomed');zb.querySelector('.zall').hidden=true;zb.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));setVB(VB0)}});}
+  go(z==='all'?VB0:boxFor(z));if(z==='all')zb.querySelector('[data-z="modeling"]').focus()});
+ // the garden as a map: drag to move, pinch / ctrl+scroll / + − to zoom, ⤢ back to the whole garden; one finger on the whole garden still scrolls the page
+ const MINW=matchMedia('(max-width:600px)').matches?200:320,clampV=([x,y,w])=>{w=Math.min(VB0[2],Math.max(MINW,w));return [Math.min(VB0[0]+VB0[2]-w,Math.max(VB0[0],x)),Math.min(VB0[1]+VB0[3]-w,Math.max(VB0[1],y)),w,w]};
+ const k=()=>W.getBoundingClientRect().width/vb[2],toSvg=(cx,cy)=>{const r=W.getBoundingClientRect();return [vb[0]+(cx-r.left)/k(),vb[1]+(cy-r.top)/k()]};
+ const zoomAt=(f,cx,cy)=>{cancelAnimationFrame(anim);const r=W.getBoundingClientRect(),[px,py]=toSvg(cx,cy),w=Math.min(VB0[2],Math.max(MINW,vb[2]/f));setVB(clampV([px-(cx-r.left)*w/r.width,py-(cy-r.top)*w/r.width,w]))};
+ const fit=()=>{go(VB0);if(document.body.classList.contains('fs'))return;const top=matchMedia('(min-width:961px)').matches?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fbh'))||90)+16:12;scrollTo({top:scrollY+W.getBoundingClientRect().top-top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ const mid=()=>{const r=W.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+ MC.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,[cx,cy]=mid();
+  if(m==='all')fit();else{const f=m==='in'?1.6:1/1.6,w=Math.min(VB0[2],Math.max(MINW,vb[2]/f)),[px,py]=toSvg(cx,cy);go(clampV([px-w/2,py-w/2,w]))}});
+ const H=document.getElementById('mhint');let hT=0;const hint=t=>{H.textContent=t;H.hidden=false;clearTimeout(hT);hT=setTimeout(()=>H.hidden=true,1400)};
+ W.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0025)),e.clientX,e.clientY)}else if(!matchMedia('(hover: none)').matches)hint(/Mac/.test(navigator.platform)?'Pinch, or ⌘ + scroll, to zoom the garden':'Ctrl + scroll to zoom the garden')},{passive:false});
+ const P=new Map();let moved=0,last=null;
+ W.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.button!==0||vb[2]>=VB0[2]-1))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;last=null;if(P.size>1)P.forEach((_,id)=>{try{W.setPointerCapture(id)}catch{}})});
+ W.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const prev=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(last){cancelAnimationFrame(anim);zoomAt(d/last.d,m[0],m[1]);setVB(clampV([vb[0]-(m[0]-last.m[0])/k(),vb[1]-(m[1]-last.m[1])/k(),vb[2]]));moved+=10}last={d,m};return}
+  if(P.size===1&&vb[2]<VB0[2]-1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){if(!W.classList.contains('drag')){W.classList.add('drag');try{W.setPointerCapture(e.pointerId)}catch{}}cancelAnimationFrame(anim);setVB(clampV([vb[0]-dx/k(),vb[1]-dy/k(),vb[2]]))}}});
+ const up=e=>{P.delete(e.pointerId);last=null;if(!P.size)W.classList.remove('drag')};['pointerup','pointercancel','pointerleave'].forEach(t=>W.addEventListener(t,up));
+ W.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);
+ W.addEventListener('dblclick',e=>{if(e.target.closest('.p,.pk,.plate'))return;e.preventDefault();const f=e.shiftKey?1/1.8:1.8,w=Math.min(VB0[2],Math.max(MINW,vb[2]/f)),[px,py]=toSvg(e.clientX,e.clientY),r=W.getBoundingClientRect();go(clampV([px-(e.clientX-r.left)*w/r.width,py-(e.clientY-r.top)*w/r.width,w]))});
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,dialog'))return;const on=W.matches(':hover')||W.parentElement.contains(document.activeElement);if(!on)return;
+  const m={'0':'all','f':'all','F':'all','+':'in','=':'in','-':'out','_':'out'}[e.key];if(!m)return;e.preventDefault();MC.querySelector(`[data-m="${m}"]`).click()});
+ W.style.touchAction='pan-y';}
 // family vines: siblings glow and a dashed vine joins them while one is hovered, focused or open
 const POS={};items.forEach(o=>POS[o.i]=o);
 const VN=document.getElementById('vines');let vineFor=null;
