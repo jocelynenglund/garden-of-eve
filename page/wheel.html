@@ -54,7 +54,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .wheel .fr1,.wheel .fr2{fill:none;opacity:0}.wheel .fr1{stroke:#0c1f11;stroke-width:4.5}.wheel .fr2{stroke:#fff;stroke-width:3}
 .wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
 .wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
-.zbar{display:none}
+.zbar{display:none}.vsh{display:none}@media(min-width:961px){.vsh{display:inline-grid;place-items:center}.vrow .vshare{display:none}}.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.vrow .hint{margin:0}.vshare{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}.vshare:hover{border-color:var(--ink)}
 .wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}
 .wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
 .wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
@@ -397,10 +397,10 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
    <button class="chip" data-f="r" aria-pressed="false" title="The event model can live as text files in your own repository"><svg width="15" height="15" aria-hidden="true"><use href="#repo"/></svg>Event model in repo</button>
    <button class="chip" data-f="open" aria-pressed="false" title="Open source, including open core with paid extras">Open source</button>
   </div>
-  <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
+  <div class="count" id="count" aria-live="polite"></div><button class="fsb vsh" id="vshare2" type="button" aria-label="Share this view" title="Share this view: an image of the garden as it is on your screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="vrow"><p class="hint">Tap a plant to see its name and details.</p><button type="button" class="vshare" id="vshare" title="Save or share exactly the part of the garden on your screen">Share this view</button></div></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -1038,10 +1038,16 @@ filt();
 
 // full screen: share the view as an image (what is lit stays lit)
 {const SP=['stop-color','stop-opacity','flood-color','flood-opacity','lighting-color','fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-opacity','stroke-linejoin','stroke-linecap','paint-order','opacity','display','visibility','filter','font-family','font-size','font-weight','font-style','letter-spacing','text-anchor','dominant-baseline','text-transform','scale','transform-origin','transform-box'];
- async function shot(){const under=document.body.classList.contains('fs-under'),src=document.getElementById(under?'under':'wheel');await document.fonts.ready;
+ // an svg drawn as an image can't reach the page's web fonts: inline the latin ones as data (once), so names keep their font
+ let fontCss=null;const embedFonts=()=>fontCss||(fontCss=(async()=>{const l=document.querySelector('link[href*="fonts.googleapis.com/css"]');if(!l)return '';
+  const css=await (await fetch(l.href)).text(),faces=(css.match(/@font-face\s*{[^}]*}/g)||[]).filter(f=>/U\+0000-00FF/.test(f));
+  const out=await Promise.all(faces.map(async f=>{const u=(f.match(/url\(([^)]+)\)/)||[])[1];if(!u)return '';const b=await (await fetch(u)).blob();
+   const d=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});return f.replace(u,d)}));return out.join('\n')})().catch(()=>''));
+ async function shot(crop){const under=!crop&&document.body.classList.contains('fs-under'),src=document.getElementById(under?'under':'wheel');await document.fonts.ready;
   const cl=src.cloneNode(true),A=[src,...src.querySelectorAll('*')],B=[cl,...cl.querySelectorAll('*')];
   A.forEach((e,i)=>{const cs=getComputedStyle(e);B[i].setAttribute('style',SP.map(k=>k+':'+cs.getPropertyValue(k).replace(/url\("?[^)"]*#([^)"]+)"?\)/g,'url(#$1)')).join(';'));B[i].removeAttribute('class')});
-  const vb=src.viewBox.baseVal,defs=document.querySelector('body>svg[width="0"]');if(defs)cl.insertAdjacentHTML('afterbegin',defs.innerHTML);
+  const vb=crop||src.viewBox.baseVal;if(crop)cl.setAttribute('viewBox',[vb.x,vb.y,vb.width,vb.height].join(' '));const defs=document.querySelector('body>svg[width="0"]');if(defs)cl.insertAdjacentHTML('afterbegin',defs.innerHTML);
+  const fc=await embedFonts();if(fc){const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent=fc;cl.prepend(st)}
   const bg=getComputedStyle(document.body).backgroundColor;cl.insertAdjacentHTML('afterbegin',`<rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="${bg}"/>`);
   const Wd=1600,Hd=Math.round(Wd*vb.height/vb.width);cl.setAttribute('width',Wd);cl.setAttribute('height',Hd);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));
@@ -1051,12 +1057,19 @@ filt();
   g.fillStyle='#eef5e9';g.font='400 34px "Young Serif", Georgia, serif';g.fillText('The Garden of EVE',40,Hd+44);g.fillStyle='#a8c9a6';g.font='500 22px Figtree, sans-serif';
   let t=what;while(g.measureText(t).width>Wd-360&&t.length>8)t=t.slice(0,-2);if(t!==what)t=t.trim()+'…';g.fillText(t,40,Hd+76);
   g.fillStyle='#f2c98a';g.font='700 32px Figtree, sans-serif';g.textAlign='right';g.fillText('#evestack',Wd-40,Hd+58);
-  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),what,name:under?'garden-of-eve-underground.png':'garden-of-eve.png'}}
- document.getElementById('fsshot').addEventListener('click',async e=>{const b=e.currentTarget,l=b.textContent;b.textContent='Making it…';
-  try{const {blob,what,name}=await shot(),f=new File([blob],name,{type:'image/png'}),txt=what+' · in the Garden of EVE #evestack\n'+location.origin+location.pathname;
+  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),what,name:under?'garden-of-eve-underground.png':crop?'garden-of-eve-view.png':'garden-of-eve.png'}}
+ const onScreen=()=>{const W=document.getElementById('wheel'),v=W.viewBox.baseVal,r=W.getBoundingClientRect(),fb=document.querySelector('.fbar')?.getBoundingClientRect();
+  const k=Math.min(r.width/v.width,r.height/v.height),ox=r.left+(r.width-v.width*k)/2,oy=r.top+(r.height-v.height*k)/2;
+  const top=Math.max(0,fb&&fb.top<=12?fb.bottom:0),L=Math.max(ox,0),T=Math.max(oy,top),R=Math.min(ox+v.width*k,innerWidth),Bm=Math.min(oy+v.height*k,innerHeight);
+  if(R-L<40||Bm-T<40)return {x:v.x,y:v.y,width:v.width,height:v.height};
+  return {x:v.x+(L-ox)/k,y:v.y+(T-oy)/k,width:(R-L)/k,height:(Bm-T)/k}};
+ const send=async(b,crop)=>{const ic=b.classList.contains('vsh'),l=ic?b.innerHTML:b.textContent,say=t=>{if(ic){b.title=t;b.style.opacity=t==='Making it…'?'.5':''}else b.textContent=t};say('Making it…');
+  try{const {blob,what,name}=await shot(crop),f=new File([blob],name,{type:'image/png'}),txt=what+' · in the Garden of EVE #evestack\n'+location.origin+location.pathname;
    if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:txt}).catch(()=>{})}
    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-   b.textContent='Saved ✓'}catch(err){b.textContent='Couldn’t make it'}setTimeout(()=>b.textContent=l,2200)});}
+   say('Saved ✓')}catch(err){say('Couldn’t make it')}setTimeout(()=>{if(ic){b.title='Share this view: an image of the garden as it is on your screen';b.style.opacity=''}else b.textContent=l},2200)};
+ document.getElementById('fsshot').addEventListener('click',e=>send(e.currentTarget));
+ ['vshare','vshare2'].forEach(id=>document.getElementById(id).addEventListener('click',e=>send(e.currentTarget,onScreen())));}
 // installable: register the offline cache; offer Install where the browser allows it
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 {let ask=null;const ib=document.getElementById('inst');
