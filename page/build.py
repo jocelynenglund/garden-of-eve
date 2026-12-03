@@ -54,6 +54,13 @@ PK = [{
 } for file, q in packets]
 
 import html as _h, re as _re
+def inline(t):
+    x = _h.escape(' '.join(t.split()), quote=False)
+    x = _re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
+    x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
+    x = _re.sub(r'(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])', r'<i>\1</i>', x)
+    x = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{_h.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)} ↗</a>', x)
+    return x
 def md(text):
     out, code = [], []
     def keep(m):
@@ -63,20 +70,22 @@ def md(text):
     for para in _re.split(r'\n\s*\n', text.strip()):
         if _re.fullmatch(r'\x00\d+\x00', para.strip()):
             out.append(code[int(para.strip()[1:-1])]); continue
+        if all(l.startswith('- ') for l in para.strip().split('\n')):
+            out.append('<ul>' + ''.join(f'<li>{inline(l[2:])}</li>' for l in para.strip().split('\n')) + '</ul>'); continue
         if para.startswith('## '):
             out.append(f'<h3>{_h.escape(para[3:].strip(), quote=False)}</h3>'); continue
-        x = _h.escape(' '.join(para.split()), quote=False)
-        x = _re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
-        x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
-        x = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{_h.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)} ↗</a>', x)
-        out.append(f'<p>{x}</p>')
+        out.append(f'<p>{inline(para)}</p>')
     return ''.join(out)
 NOTES = [{'t': n['title'], 'h': md(n['body']), 'file': f} for f, n in notes if 'chapter' not in n]
 CHAP = {n['chapter']: (n['title'], md(n['body']), f) for f, n in notes if 'chapter' in n}
 
+CH_ORDER = [('event-modeling', 'modeling', 'Event modeling', '#cfe6c4'), ('vertical-slices', 'slices', 'Vertical slices', '#c9daf0'), ('event-sourcing', 'sourcing', 'Event sourcing', '#efd3bd')]
+assert set(CHAP) == {c[0] for c in CH_ORDER}, f'notebook/chapters should hold exactly {[c[0] for c in CH_ORDER]}, found {sorted(CHAP)}'
+TABS = ''.join(f'<button type="button" role="tab" data-ch="{k}" aria-selected="{str(n == 0).lower()}"{"" if n == 0 else " tabindex=\"-1\""} style="--tc:{col}">{t}</button>' for n, (_, k, t, col) in enumerate(CH_ORDER))
+PAGES = '\n'.join(f'  <div class="bpage" data-ch="{k}"{"" if n == 0 else " hidden"}><h2>{_h.escape(CHAP[f][0])}</h2><div class="chap">{CHAP[f][1]}</div><a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/{CHAP[f][2]}" target="_blank" rel="noopener">✎ Edit this page on GitHub ↗</a></div>' for n, (f, k, t, col) in enumerate(CH_ORDER))
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
 html = open(os.path.join(ROOT, 'page', 'wheel.html')).read()
-html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES)).replace('<!--CHAPTER:vertical-slices-->', (lambda c: f'<h2>{_h.escape(c[0])}</h2><div class="chap">{c[1]}</div><a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/{c[2]}" target="_blank" rel="noopener">✎ Edit this page on GitHub ↗</a>')(CHAP['vertical-slices']))
+html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES)).replace('<!--CHAPTER-TABS-->', TABS).replace('<!--CHAPTER-PAGES-->', PAGES)
 open(os.path.join(ROOT, 'page', 'index.html'), 'w').write(html)
 
 planted = [p for p in D if not (p['o'] or p['wd'] or p['tn'])]
