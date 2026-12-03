@@ -1001,7 +1001,8 @@ filt();
  const dots=p=>`<span class="edots" aria-hidden="true">${SP.map(([k,l,c])=>`<i class="${p.c.includes(k)?'':'off'}" style="background:${c}">${l}</i>`).join('')}</span>`;
  const rows=()=>{const r=[];SP.forEach((_,k)=>{const n=nameAt(k),pv=own[k]!=null&&priv[k],L=r[r.length-1];const ai=own[k]==null&&D[cur()[k]].a?D[cur()[k]].ak||'built-in':'';const hg=own[k]!=null;if(L&&L.n===n&&L.pv===pv&&L.hg===hg)L.ks.push(k);else r.push({n,pv,ai,hg,ks:[k]})});return r};
  const label=ks=>ks.length===3?'All three':ks.map(k=>SP[k][4]).join(', ').replace(', B',', b').replace(', K',', k');
- const link=()=>location.origin+location.pathname+'?stack='+cur().map((i,k)=>own[k]!=null&&own[k].trim()?'~'+(priv[k]?'!':'')+encodeURIComponent(own[k].trim()).replace(/%20/g,'+'):id(D[i])).join(',')+(title()!=='My EVE stack'?'&t='+encodeURIComponent(title()).replace(/%20/g,'+'):'');
+ const enc=v=>encodeURIComponent(v).replace(/[!'()*~._-]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g,'+');
+ const link=()=>location.origin+location.pathname+'?stack='+cur().map((i,k)=>own[k]!=null&&own[k].trim()?'~'+(priv[k]?'_':'')+enc(own[k].trim()):id(D[i])).join(',')+(title()!=='My EVE stack'?'&t='+enc(title()):'');
  const text=()=>{const r=rows(),nn=x=>x.n+(x.pv?' (in-house)':x.hg?' (home-grown)':'');return title()+': '+(r.length===1?nn(r[0])+' for all three':r.map(nn).join(' + '))+'. What’s yours? #evestack\n'+link()};
  const setAll=i=>{SP.forEach(([k],j)=>{const n=T[j].indexOf(i);if(n>=0){at[j]=n;own[j]=null}});draw()};
  function draw(){const c=cur();
@@ -1058,16 +1059,16 @@ filt();
  const qs=new URLSearchParams(location.search).get('stack');
  // keep the visitor's own stack in this browser: picks, typed tools, private marks and title
  const KEY='garden-of-eve:stack';let touched=false;
- function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:cur().map(i=>id(D[i])),own,priv,title:document.getElementById('ctitle').value}))}catch{}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:cur().map(i=>id(D[i])),own,priv,tie,title:document.getElementById('ctitle').value}))}catch{}}
  ['pointerdown','keydown','input','change'].forEach(t=>bnd.addEventListener(t,()=>{touched=true},true));
  if(!qs){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){
   (Array.isArray(v.ids)?v.ids:[]).slice(0,3).forEach((s,k)=>{const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});
   if(Array.isArray(v.own))own=[0,1,2].map(k=>typeof v.own[k]==='string'?v.own[k].replace(/[\u0000-\u001f]/g,'').slice(0,40):null);
-  if(Array.isArray(v.priv))priv=[0,1,2].map(k=>v.priv[k]===true);
+  if(Array.isArray(v.priv))priv=[0,1,2].map(k=>v.priv[k]===true);tie=v.tie===true&&own.every(x=>x!=null&&x===own[0]);
   if(typeof v.title==='string')document.getElementById('ctitle').value=v.title.replace(/[\u0000-\u001f]/g,'').slice(0,32)}}catch{}}
  const opener=document.getElementById('spine');opener.onclick=()=>{draw();bnd.showModal()};
  bnd.addEventListener('close',()=>{W.querySelectorAll('.p.stk').forEach(e=>e.classList.remove('stk'));if(!qs)window.soilPin?.([])});
- if(qs){const ids=qs.split(',');ids.slice(0,3).forEach((s,k)=>{if(s[0]==='~'){let v=s.slice(1);priv[k]=v[0]==='!';if(priv[k])v=v.slice(1);try{v=decodeURIComponent(v.replace(/\+/g,' '))}catch{}own[k]=v.replace(/[\u0000-\u001f]/g,'').slice(0,40);return}const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});tie=own.every(v=>v!=null&&v===own[0]);{const t=new URLSearchParams(location.search).get('t');if(t)document.getElementById('ctitle').value=t.replace(/[\u0000-\u001f]/g,'').slice(0,32)}draw();if(anyOwn())setTimeout(()=>{try{bnd.showModal()}catch{}},300);
+ if(qs){const ids=qs.split(',');ids.slice(0,3).forEach((s,k)=>{if(s[0]==='~'){let v=s.slice(1);priv[k]=v[0]==='!'||v[0]==='_';if(priv[k])v=v.slice(1);try{v=decodeURIComponent(v.replace(/\+/g,' '))}catch{}own[k]=v.replace(/[\u0000-\u001f]/g,'').slice(0,40);return}const n=T[k].findIndex(i=>id(D[i])===s);if(n>=0)at[k]=n});tie=own.every(v=>v!=null&&v===own[0]);{const t=new URLSearchParams(location.search).get('t');if(t)document.getElementById('ctitle').value=t.replace(/[\u0000-\u001f]/g,'').slice(0,32)}draw();if(anyOwn())setTimeout(()=>{try{bnd.showModal()}catch{}},300);
   const keep=()=>cur().forEach(i=>W.querySelector(`.p[data-i="${i}"]`)?.classList.add('stk'));keep();bnd.addEventListener('close',keep);}
  window.stackWhat=()=>{const r=rows();return r.length===1?r[0].n+' for all three':r.map(x=>x.n).join(' + ')};window.stackLit=()=>!!W.querySelector('.p.stk')}
 }
