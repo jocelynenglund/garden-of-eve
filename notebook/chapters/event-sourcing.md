@@ -56,3 +56,11 @@ Two people can plant at the same moment. An event store protects a stream with i
 ## Why it helps
 
 You keep the whole story: audits, debugging and "what did this look like last Tuesday" come for free, new views can be built from old events, and the events are exactly the orange notes on the Event Modeling board, so the model and the stored data speak the same language. The cost is a different way of thinking about data, and care when an event's shape has to change. The tools in the Event sourcing bed are event stores and the libraries that read and write them.
+
+## Sources and further reading
+
+- [Event Sourcing FAQ](https://eventmodelers.ai/docs/eventsourcing-faq/) (eventmodelers.ai docs)
+- [The day event sourcing finally made sense](https://eventmodelers.ai/docs/blog/event-sourcing-simple/) (eventmodelers.ai docs)
+- [How does DCB affect Event Modeling?](https://eventmodelers.ai/docs/blog/dcb-dynamic-consistency-boundary-event-modeling/) (eventmodelers.ai docs)
+- [Event Modeling: What is it?](https://eventmodeling.org/posts/what-is-event-modeling/), on how the events on the board are the ones you store (eventmodeling.org)
+- Martin Dilger, [Understanding Eventsourcing](https://leanpub.com/eventmodeling-and-eventsourcing), a book on Event Modeling, event sourcing and slices together (Leanpub)

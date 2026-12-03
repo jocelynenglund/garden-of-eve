@@ -105,3 +105,10 @@ Assert.Empty(then);   // planting it again records nothing
 ```
 
 `IEventStore` stands for whichever event store you use. With a library such as Wolverine or MediatR, `Decide` becomes the handler and the library routes the command to it; the shape of the slice stays the same.
+
+## Sources and further reading
+
+- [Reliably planning software with slices](https://eventmodelers.ai/docs/blog/planning-software-slices/) (eventmodelers.ai docs)
+- [How simple should a command handler be?](https://eventmodelers.ai/docs/blog/command-handler-simplicity/) (eventmodelers.ai docs)
+- Adam Dymitruk, [Event Modeling: What is it?](https://eventmodeling.org/posts/what-is-event-modeling/), where each step on the board becomes a slice (eventmodeling.org)
+- Martin Dilger, [Understanding Eventsourcing](https://leanpub.com/eventmodeling-and-eventsourcing), a book on Event Modeling, event sourcing and slices together (Leanpub)
