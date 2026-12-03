@@ -39,3 +39,11 @@ Each slice gets examples written as **Given / When / Then**: given these events,
 ## Why it helps
 
 The model is a blueprint the whole team can check before code is written: every field on a screen has to come from an event, and every event has to come from a command or a translation. Because the work is already cut into slices, each slice can be built, tested and estimated on its own, which is where the other two beds come in. The tools in the Event modeling bed are boards and editors for drawing this, some with code generation.
+
+## Sources and further reading
+
+- Adam Dymitruk, [Event Modeling: What is it?](https://eventmodeling.org/posts/what-is-event-modeling/), the original description (eventmodeling.org)
+- [Event Modeling cheat sheet](https://eventmodeling.org/posts/event-modeling-cheatsheet/) (eventmodeling.org)
+- [Event Modeling FAQ](https://eventmodelers.ai/docs/eventmodeling-faq/) (eventmodelers.ai docs)
+- [Describing business rules with Given/When/Then](https://eventmodelers.ai/docs/blog/eventmodeling-with-given-when-then/) (eventmodelers.ai docs)
+- Martin Dilger, [Understanding Eventsourcing](https://leanpub.com/eventmodeling-and-eventsourcing), a book on Event Modeling, event sourcing and slices together (Leanpub)
