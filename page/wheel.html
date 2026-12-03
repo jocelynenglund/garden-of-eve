@@ -54,7 +54,7 @@ h2{font:400 clamp(26px,3vw,34px)/1.1 'Young Serif',Georgia,serif;margin:0 0 12px
 .wheel .fr1,.wheel .fr2{fill:none;opacity:0}.wheel .fr1{stroke:#0c1f11;stroke-width:4.5}.wheel .fr2{stroke:#fff;stroke-width:3}
 .wheel .p:focus-visible .fr1,.wheel .p:focus-visible .fr2{opacity:1}
 .wheel .p:hover .lb,.wheel .p:focus-visible .lb{fill:var(--ink)}
-.zbar{display:none}
+.cshare{border:0;font:inherit;font-weight:700;cursor:pointer;background:#f2c98a;color:#1d2a1f;margin-left:6px}.zbar{display:none}.vsh{display:none}@media(min-width:961px){.vsh{display:inline-grid;place-items:center}.vrow .vshare{display:none}}.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.vrow .hint{margin:0}.vshare{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}.vshare:hover{border-color:var(--ink)}
 .wheel.zoomed{overflow:hidden;border-radius:18px;background:var(--bg2)}
 .wheel .lb{font:600 18px Figtree,sans-serif;fill:var(--lab);text-anchor:middle;paint-order:stroke;stroke:var(--bedc,transparent);stroke-width:5px;stroke-linejoin:round}
 .wheel .ow{font:400 20px 'Young Serif',serif;fill:var(--soft);opacity:.85}
@@ -397,10 +397,10 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
    <button class="chip" data-f="r" aria-pressed="false" title="The event model can live as text files in your own repository"><svg width="15" height="15" aria-hidden="true"><use href="#repo"/></svg>Event model in repo</button>
    <button class="chip" data-f="open" aria-pressed="false" title="Open source, including open core with paid extras">Open source</button>
   </div>
-  <div class="count" id="count" aria-live="polite"></div><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
+  <div class="count" id="count" aria-live="polite"></div><button class="fsb vsh" id="vshare2" type="button" aria-label="Share this view" title="Share this view: an image of the garden as it is on your screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="fsb" id="fsb" type="button" aria-label="Full screen" title="Full screen">⛶</button>
  </div>
 </div><div class="wrap stage">
-<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><p class="hint">Tap a plant to see its name and details.</p></div>
+<div class="wheelbox"><a class="skip" href="#filters">Skip the garden, go to the filters</a><div class="zbar" id="zbar" role="group" aria-label="Zoom the garden"><span>Zoom in:</span><button type="button" data-z="modeling" style="--zc:var(--b1)">Event modeling</button><button type="button" data-z="slices" style="--zc:var(--b2)">Vertical slices</button><button type="button" data-z="sourcing" style="--zc:var(--b3)">Event sourcing</button><button type="button" data-z="centre" style="--zc:#cfe3c3">Centre</button><button type="button" data-z="all" class="zall" hidden>Whole garden</button></div><svg class="wheel" id="wheel" tabindex="-1" focusable="false" viewBox="-110 -100 1220 1220" role="group" aria-label="The garden: arrow keys move between plants, Enter opens one"></svg><div class="vrow"><p class="hint">Tap a plant to see its name and details.</p><button type="button" class="vshare" id="vshare" title="Save or share exactly the part of the garden on your screen">Share this view</button></div></div>
 <aside class="side">
  <div class="panel" id="now"></div>
  <button type="button" class="spine" id="spine" aria-haspopup="dialog"><span class="rib" aria-hidden="true"></span><span class="lbl"><b>Build your EVE stack</b><span>#evestack</span></span><span class="rib" aria-hidden="true"></span></button>
@@ -469,7 +469,7 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
   <div class="bacts"><button type="button" class="pri" id="bdl">Download image</button><button type="button" id="bcp">Copy text and link</button><button type="button" id="bsh" hidden>Share…</button><button type="button" id="brn">Shuffle</button></div>
   <div class="bshare" id="btxt"></div><p class="bnote" id="bmsg" aria-live="polite">The image is made in your browser. Your picks and title are kept in this browser only, never sent anywhere, and no pull request is needed. A tool you type yourself goes on your card, but the link then opens the plain garden.</p></div>
 </div></dialog>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><p class="ptag" id="dtag"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><button class="x" id="dx">Close</button><div class="dlh"><span id="dl"></span><h2 id="dt" tabindex="-1"></h2></div><p class="by" id="dby"></p><p class="ptag" id="dtag"></p><div class="evel" id="deve"></div><a id="dv" class="vbtn" target="_blank" rel="noopener"></a> <button type="button" class="vbtn cshare" id="cshare" title="An image of the garden as it is on your screen, with this card beside it; the link opens this card">Share view with this card</button><p id="dw"></p></div><div class="db"><div id="dfam"></div><dl id="dd"></dl><p class="dfix">Something wrong or missing here? <a id="dfix" target="_blank" rel="noopener">Suggest a fix ↗</a> or <a id="dedit" target="_blank" rel="noopener">edit this plant on GitHub ↗</a></p></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="appleg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ef5a4a"/><stop offset="1" stop-color="#a8231d"/></radialGradient>
@@ -780,7 +780,8 @@ const linkRow=(title,links)=>{const L=(links||[]).filter(l=>okUrl(l.url));return
 const reachRows=p=>linkRow('People',p.pp)+linkRow('Contact',p.ct)+linkRow('News and updates',p.nw);
 const fixLink=(n,file)=>{document.getElementById('dedit').href='https://github.com/jocelynenglund/garden-of-eve/edit/main/'+file;document.getElementById('dfix').href='https://github.com/jocelynenglund/garden-of-eve/issues/new?template=fix-a-plant.yml&labels=fix&title='+encodeURIComponent('Fix: '+n)+'&plant='+encodeURIComponent(n)};
 const link=u=>/^https?:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a>`:esc(u);
-function open(i){FL.classList.remove('on');FL.hidden=true;const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML='';
+let cardI=null;
+function open(i){cardI=i;FL.classList.remove('on');FL.hidden=true;const p=D[i];vine(i);fixLink(p.n,p.file);document.getElementById('deve').innerHTML='';
  document.getElementById('dfam').innerHTML=famTree(p);document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=ltree(p,96,partsOf(p));
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
  document.getElementById('dtag').innerHTML=ptag(p);document.getElementById('dtag').hidden=false;const by=document.getElementById('dby');by.textContent=p.tn?'A personal project, not offered commercially':p.fm?'by '+p.fm:'';by.hidden=!by.textContent;
@@ -790,6 +791,8 @@ function open(i){FL.classList.remove('on');FL.hidden=true;const p=D[i];vine(i);f
  const DXL={modeling:'Event modeling',slices:'Vertical slices',sourcing:'Event sourcing',dcb:'DCB'};
  const dx=p.dx?Object.keys(DXL).filter(k=>p.dx[k]?.length).map(k=>`<div class="dxr"><span>${DXL[k]}</span><span>${p.dx[k].filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</span></div>`).join(''):'';
  document.getElementById('dd').innerHTML=(dx?`<dt>How it's built</dt><dd class="dx">${dx}</dd>`:'')+reachRows(p)+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(p.src?.length?`<dt>Sources</dt><dd>${p.src.map(link).join('<br>')}</dd>`:'');if(!dlg.open)dlg.showModal();else{dlg.querySelector('.db').scrollTop=0;dlg.scrollTop=0;document.getElementById('dt').focus()}}
+// for the share code outside this block: the plant whose card is open, opening a card by file name, and the words the info box uses
+window.eveCard={now:()=>cardI!=null?D[cardI]:null,el:()=>cardI!=null?W.querySelector(`.p[data-i="${cardI}"]`):null,open:id=>{const k=D.findIndex(p=>(p.file||'').replace(/^.*\//,'').replace(/\.json$/,'')===id);if(k>=0)open(k);return k>=0},BEDS,LK,AKP};
 // keyboard: one tab stop in the garden, arrow keys move between visible plants
 const els=[...W.querySelectorAll('.p')].sort((x,y)=>+x.dataset.o - +y.dataset.o);
 let cur=els[0];
@@ -808,7 +811,7 @@ W.addEventListener('focusin',e=>{const t=e.target.closest('.p');if(t){cur=t;setT
 // seed packets in the garden: the same preview and card as a plant
 const pkIcon=`<svg width="30" height="36" viewBox="-15 -18 30 36" aria-hidden="true"><rect x="-13" y="-17" width="26" height="32" rx="2" fill="#fbf4e2" stroke="#b9a46e" stroke-width="1.6"/><path d="M-13-17h26v7h-26z" fill="#efe1bb"/><circle cy="3" r="6" fill="#4d8fb8"/><path d="M0 3v-7M0 3q-5-6-7-2M0 3q5-6 7-2" stroke="#fbf4e2" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;
 const showPk=p=>{now.innerHTML=`<div class="now"><span class="nl" style="--rc:${RING[p.lc]||RING.none}">${pkIcon}</span><div><b>${esc(p.n)}</b><div class="by">${esc(p.m)}</div><div class="pills"><span class="pill" style="--pc:var(--b1)">Seed packet</span><span class="pill l">${esc(p.f)}</span><span class="pill l">${esc(LK[p.lc]||p.lic)}${p.lu?'?':''}</span>${p.ai?`<span class="pill l" title="${AKL[p.ak]||'AI'}">${icon(sparkOf(p.ak))}${AKP[p.ak]||'AI'}</span>`:''}</div></div></div><p style="margin:4px 0 0;font-size:15px">${esc(p.w.length>200?p.w.slice(0,197)+'…':p.w)}</p><p class="count">${touch?'Tap':'Click'} for licence, status and links.</p>`};
-function openPk(i){const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
+function openPk(i){cardI=null;const p=PK[i];fixLink(p.n+' (seed packet)',p.file);document.getElementById('deve').innerHTML='';document.getElementById('dfam').innerHTML='';
  document.getElementById('dt').textContent=p.n;document.getElementById('dl').innerHTML=`<span class="nl" style="--rc:${RING[p.lc]||RING.none};width:52px;height:52px">${pkIcon}</span>`;
  document.getElementById('dtag').hidden=true;const by=document.getElementById('dby');by.textContent=`A seed packet: a ${p.f} notation for event models`;by.hidden=false;
  const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/),cut=sents.length>2;document.getElementById('dw').textContent=sents.slice(0,2).join(' ');
@@ -1038,25 +1041,56 @@ filt();
 
 // full screen: share the view as an image (what is lit stays lit)
 {const SP=['stop-color','stop-opacity','flood-color','flood-opacity','lighting-color','fill','fill-opacity','stroke','stroke-width','stroke-dasharray','stroke-opacity','stroke-linejoin','stroke-linecap','paint-order','opacity','display','visibility','filter','font-family','font-size','font-weight','font-style','letter-spacing','text-anchor','dominant-baseline','text-transform','scale','transform-origin','transform-box'];
- async function shot(){const under=document.body.classList.contains('fs-under'),src=document.getElementById(under?'under':'wheel');await document.fonts.ready;
+ // an svg drawn as an image can't reach the page's web fonts: inline the latin ones as data (once), so names keep their font
+ let fontCss=null;const embedFonts=()=>fontCss||(fontCss=(async()=>{const l=document.querySelector('link[href*="fonts.googleapis.com/css"]');if(!l)return '';
+  const css=await (await fetch(l.href)).text(),faces=(css.match(/@font-face\s*{[^}]*}/g)||[]).filter(f=>/U\+0000-00FF/.test(f));
+  const out=await Promise.all(faces.map(async f=>{const u=(f.match(/url\(([^)]+)\)/)||[])[1];if(!u)return '';const b=await (await fetch(u)).blob();
+   const d=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});return f.replace(u,d)}));return out.join('\n')})().catch(()=>''));
+ async function shot(crop,info){const under=!crop&&document.body.classList.contains('fs-under'),src=document.getElementById(under?'under':'wheel');await document.fonts.ready;
   const cl=src.cloneNode(true),A=[src,...src.querySelectorAll('*')],B=[cl,...cl.querySelectorAll('*')];
   A.forEach((e,i)=>{const cs=getComputedStyle(e);B[i].setAttribute('style',SP.map(k=>k+':'+cs.getPropertyValue(k).replace(/url\("?[^)"]*#([^)"]+)"?\)/g,'url(#$1)')).join(';'));B[i].removeAttribute('class')});
-  const vb=src.viewBox.baseVal,defs=document.querySelector('body>svg[width="0"]');if(defs)cl.insertAdjacentHTML('afterbegin',defs.innerHTML);
+  const vb=crop||src.viewBox.baseVal;if(crop)cl.setAttribute('viewBox',[vb.x,vb.y,vb.width,vb.height].join(' '));const defs=document.querySelector('body>svg[width="0"]');if(defs)cl.insertAdjacentHTML('afterbegin',defs.innerHTML);
+  const fc=await embedFonts();if(fc){const st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent=fc;cl.prepend(st)}
   const bg=getComputedStyle(document.body).backgroundColor;cl.insertAdjacentHTML('afterbegin',`<rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="${bg}"/>`);
   const Wd=1600,Hd=Math.round(Wd*vb.height/vb.width);cl.setAttribute('width',Wd);cl.setAttribute('height',Hd);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
   const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));
   const img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url});
-  const F=96,cv=document.createElement('canvas');cv.width=Wd;cv.height=Hd+F;const g=cv.getContext('2d');g.drawImage(img,0,0,Wd,Hd);URL.revokeObjectURL(url);
-  g.fillStyle='#17301c';g.fillRect(0,Hd,Wd,F);const what=under?window.soilWhat():(window.stackLit?.()?window.stackWhat():'The landscape of the Event modeling · Vertical slices · Event sourcing stack');
+  const F=96,IW=info?600:0,cv=document.createElement('canvas');cv.width=Wd+IW;cv.height=Hd+F;const g=cv.getContext('2d');g.drawImage(img,0,0,Wd,Hd);URL.revokeObjectURL(url);
+  if(info)await infoBox(g,Wd,0,IW,Hd,info);
+  g.fillStyle='#17301c';g.fillRect(0,Hd,Wd+IW,F);const what=under?window.soilWhat():(window.stackLit?.()?window.stackWhat():'The landscape of the Event modeling · Vertical slices · Event sourcing stack');
   g.fillStyle='#eef5e9';g.font='400 34px "Young Serif", Georgia, serif';g.fillText('The Garden of EVE',40,Hd+44);g.fillStyle='#a8c9a6';g.font='500 22px Figtree, sans-serif';
   let t=what;while(g.measureText(t).width>Wd-360&&t.length>8)t=t.slice(0,-2);if(t!==what)t=t.trim()+'…';g.fillText(t,40,Hd+76);
-  g.fillStyle='#f2c98a';g.font='700 32px Figtree, sans-serif';g.textAlign='right';g.fillText('#evestack',Wd-40,Hd+58);
-  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),what,name:under?'garden-of-eve-underground.png':'garden-of-eve.png'}}
- document.getElementById('fsshot').addEventListener('click',async e=>{const b=e.currentTarget,l=b.textContent;b.textContent='Making it…';
-  try{const {blob,what,name}=await shot(),f=new File([blob],name,{type:'image/png'}),txt=what+' · in the Garden of EVE #evestack\n'+location.origin+location.pathname;
+  g.fillStyle='#f2c98a';g.font='700 32px Figtree, sans-serif';g.textAlign='right';g.fillText('#evestack',Wd+IW-40,Hd+58);g.textAlign='left';
+  return {blob:await new Promise(r=>cv.toBlob(r,'image/png')),what,name:under?'garden-of-eve-underground.png':crop?'garden-of-eve-view.png':'garden-of-eve.png'}}
+ // the plant's info box, drawn in a column beside the garden: logo, name, maker, beds and marks, what it is, its site
+ const wrap=(g,t,x,y,w,lh,max)=>{const ws=t.split(/\s+/);let line='',n=0;for(const wd of ws){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>w&&line){if(++n>=max){g.fillText(line.replace(/[,.;:]?$/,'…'),x,y);return y+lh}g.fillText(line,x,y);y+=lh;line=wd}else line=tt}if(line){g.fillText(line,x,y);y+=lh}return y};
+ async function infoBox(g,x0,y0,w,h,p){g.fillStyle='#fbf8ee';g.fillRect(x0,y0,w,h);g.fillStyle='#17301c';g.fillRect(x0,y0,6,h);
+  const X=x0+48,TW=w-96;let y=y0+64;
+  if(p.lg){try{const im=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=p.lg});g.save();g.beginPath();g.arc(X+48,y+48,48,0,7);g.fillStyle='#fff';g.fill();g.clip();const k=Math.min(72/im.width,72/im.height);g.drawImage(im,X+48-im.width*k/2,y+48-im.height*k/2,im.width*k,im.height*k);g.restore();g.lineWidth=5;g.strokeStyle='#4c9a57';g.beginPath();g.arc(X+48,y+48,48,0,7);g.stroke();y+=128}catch{}}
+  g.fillStyle='#1d2a1f';g.font='400 46px "Young Serif", Georgia, serif';y=wrap(g,p.n,X,y+40,TW,54,3);
+  const by=p.tn?'A personal project':p.fm?'by '+p.fm:'';if(by){g.fillStyle='#55634f';g.font='500 24px Figtree, sans-serif';y=wrap(g,by,X,y+2,TW,32,2)}
+  y+=22;g.font='600 22px Figtree, sans-serif';let px=X;const pill=(t,c)=>{const tw=g.measureText(t).width+32;if(px+tw>X+TW){px=X;y+=50}g.fillStyle=c;g.beginPath();g.roundRect(px,y,tw,38,19);g.fill();g.fillStyle='#1d2a1f';g.fillText(t,px+16,y+26);px+=tw+10};
+  const {BEDS,LK,AKP}=window.eveCard,BC={modeling:'#cfe6c4',slices:'#cfe0f2',sourcing:'#f6d9c4'};p.c.forEach(k=>pill(BEDS.find(b=>b.k===k).t,BC[k]));
+  if(LK[p.k])pill(LK[p.k],'#ece6d4');if(p.d)pill('DCB','#f3d0cb');if(p.a)pill(AKP[p.ak]||'AI','#f6e2b8');if(p.r)pill('Model in repo','#d9ddf6');y+=82;
+  g.fillStyle='#2b3a2c';g.font='400 25px Figtree, sans-serif';const sents=p.w.split(/(?<=[.!?])\s+(?=[A-Z'"(])/);y=wrap(g,sents.slice(0,2).join(' '),X,y,TW,36,Math.max(3,Math.floor((h-y-110)/36)));
+  if(/^https?:\/\//.test(p.u)){g.fillStyle='#2f6a3a';g.font='700 24px Figtree, sans-serif';wrap(g,p.u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),X,Math.min(y+24,y0+h-40),TW,30,1)}}
+ const onScreen=must=>{const W=document.getElementById('wheel'),v=W.viewBox.baseVal,r=W.getBoundingClientRect(),fb=document.querySelector('.fbar')?.getBoundingClientRect();
+  const k=Math.min(r.width/v.width,r.height/v.height),ox=r.left+(r.width-v.width*k)/2,oy=r.top+(r.height-v.height*k)/2;
+  const top=Math.max(0,fb&&fb.top<=12?fb.bottom:0),L=Math.max(ox,0),T=Math.max(oy,top),R=Math.min(ox+v.width*k,innerWidth),Bm=Math.min(oy+v.height*k,innerHeight);
+  const mr=must?.getBoundingClientRect(),mx=mr&&mr.left+mr.width/2,my=mr&&mr.top+mr.height/2;
+  if(R-L<40||Bm-T<40||(mr&&(mx<L||mx>R||my<T||my>Bm)))return {x:v.x,y:v.y,width:v.width,height:v.height};
+  return {x:v.x+(L-ox)/k,y:v.y+(T-oy)/k,width:(R-L)/k,height:(Bm-T)/k}};
+ const pid=p=>(p.file||'').replace(/^.*\//,'').replace(/\.json$/,'');
+ const send=async(b,crop,info)=>{const ic=b.classList.contains('vsh'),l=ic?b.innerHTML:b.textContent,say=t=>{if(ic){b.title=t;b.style.opacity=t==='Making it…'?'.5':''}else b.textContent=t};say('Making it…');
+  try{const {blob,what:w0,name:n0}=await shot(crop,info),what=info?info.n+' · '+w0:w0,name=info?'garden-of-eve-'+pid(info)+'.png':n0,f=new File([blob],name,{type:'image/png'}),txt=what+' · in the Garden of EVE #evestack\n'+location.origin+location.pathname+(info?'?plant='+encodeURIComponent(pid(info)):'');
    if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:txt}).catch(()=>{})}
    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-   b.textContent='Saved ✓'}catch(err){b.textContent='Couldn’t make it'}setTimeout(()=>b.textContent=l,2200)});}
+   say('Saved ✓')}catch(err){say('Couldn’t make it')}setTimeout(()=>{if(ic){b.title='Share this view: an image of the garden as it is on your screen';b.style.opacity=''}else b.textContent=l},2200)};
+ document.getElementById('fsshot').addEventListener('click',e=>send(e.currentTarget));
+ document.getElementById('cshare').addEventListener('click',e=>{const p=window.eveCard.now();if(p)send(e.currentTarget,onScreen(window.eveCard.el()),p)});
+ // ?plant=<file name> pops that plant's card open on arrival
+ {const q=new URLSearchParams(location.search).get('plant');if(q)addEventListener('load',()=>setTimeout(()=>window.eveCard.open(q),400))}
+ ['vshare','vshare2'].forEach(id=>document.getElementById(id).addEventListener('click',e=>send(e.currentTarget,onScreen())));}
 // installable: register the offline cache; offer Install where the browser allows it
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 {let ask=null;const ib=document.getElementById('inst');
