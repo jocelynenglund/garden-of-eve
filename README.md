@@ -8,7 +8,7 @@ Live: https://jocelynenglund.github.io/garden-of-eve/ (GitHub Pages, rebuilt and
 
 ## How it's planted
 - **Three beds:** Event modeling, Vertical slices, Event sourcing. A provider grows in each bed it covers.
-- **Paths:** providers that span two beds stand as trees on the path between them.
+- **Mixed beds:** where two beds meet, their soils mix; providers that span both stand there as trees.
 - **The centre:** providers with an Event Modeling tool of their own that also build slices and event-sourced code (EM-Studio, prooph board, Cratis).
 - **Event modeling bed rule:** a tool of your own where you draw or edit the event model. Reading someone else's board, or drawing existing code, doesn't count.
 - **Over the wall:** neighbouring methods that don't support Event Modeling itself, and things that aren't event stores (Kafka).
