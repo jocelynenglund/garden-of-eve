@@ -55,9 +55,16 @@ PK = [{
 
 import html as _h, re as _re
 def md(text):
-    out = []
+    out, code = [], []
+    def keep(m):
+        code.append(f'<pre class="nbcode" tabindex="0"><code>{_h.escape(m.group(2).strip(chr(10)), quote=False)}</code></pre>')
+        return f'\n\n\x00{len(code) - 1}\x00\n\n'
+    text = _re.sub(r'^```([\w#+-]*)\n(.*?)^```\s*$', keep, text, flags=_re.S | _re.M)
     for para in _re.split(r'\n\s*\n', text.strip()):
+        if _re.fullmatch(r'\x00\d+\x00', para.strip()):
+            out.append(code[int(para.strip()[1:-1])]); continue
         x = _h.escape(' '.join(para.split()), quote=False)
+        x = _re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
         x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
         x = _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{_h.escape(m.group(2))}" target="_blank" rel="noopener">{m.group(1)} ↗</a>', x)
         out.append(f'<p>{x}</p>')

@@ -192,7 +192,9 @@ def load_notes(root, out):
             out.append(f'{where}: start with a title line, like "# What I noticed"'); continue
         body = '\n'.join(lines[1:]).strip()
         if not body: out.append(f'{where}: the note has a title but no text')
-        if '<' in body: out.append(f'{where}: write plain Markdown, no HTML tags')
+        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'^```.*?^```\s*$', '', body, flags=re.S | re.M))  # code may hold < (it is shown as text)
+        if '<' in prose: out.append(f'{where}: write plain Markdown, no HTML tags (code goes in ``` blocks)')
+        if body.count('```') % 2: out.append(f'{where}: a ``` code block is not closed')
         for u in re.findall(r'\]\(([^)]*)\)', body):
             if not is_link(u): out.append(f'{where}: link {u!r} should be a web address (https://...)')
         notes.append((where, {'title': lines[0][2:].strip(), 'body': body}))
