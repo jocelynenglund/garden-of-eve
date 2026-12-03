@@ -614,10 +614,10 @@ BEDS.forEach(b=>{const d=arcPath(R0,486,b.a0,b.a1);svg+=`<g class="bed" data-bed
 // mixed beds: where two beds meet and trees grow in both, a band of both soils mixed, fading into each bed; the path runs through it
 spokes.forEach((sp,j)=>{const [ba,bb]=sp.pair.map(k=>BEDS.find(b=>b.k===k)),hw=MIXW,a=sp.a*Math.PI/180,t=[Math.cos(a),Math.sin(a)],[x0,y0]=pt(R0,sp.a),[x1,y1]=pt(486,sp.a);
  const c=(x,y,k)=>`${f1(x+t[0]*hw*k)},${f1(y+t[1]*hw*k)}`,poly=`${c(x0,y0,-1)} ${c(x1,y1,-1)} ${c(x1,y1,1)} ${c(x0,y0,1)}`;
- // rows of both soils, fading out at both edges into the beds (no edging)
- svg+=`<pattern id="mix${j}" patternUnits="userSpaceOnUse" width="28" height="28" patternTransform="rotate(${f1(sp.a)} ${C} ${C})"><rect width="28" height="28" style="fill:${ba.c}"/><rect width="14" height="28" style="fill:${bb.c}"/></pattern>`;
- svg+=`<linearGradient id="mixf${j}" gradientUnits="userSpaceOnUse" x1="${f1(x0-t[0]*hw)}" y1="${f1(y0-t[1]*hw)}" x2="${f1(x0+t[0]*hw)}" y2="${f1(y0+t[1]*hw)}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mixm${j}" maskUnits="userSpaceOnUse" x="0" y="0" width="${2*C}" height="${2*C}"><polygon points="${poly}" fill="url(#mixf${j})"/></mask>`;
- svg+=`<g class="mixbed" clip-path="url(#bedclip)" mask="url(#mixm${j})"><title>Mixed bed: ${esc(ba.t)} and ${esc(bb.t)}</title><polygon points="${poly}" fill="url(#mix${j})"/><polygon points="${poly}" fill="url(#soil)"/></g>`;});
+ // one bed's soil turning into the other's across the band: a smooth gradient, no edging
+ const tint=k=>`color-mix(in oklab,${k.c} 78%,${k.dot})`;
+ svg+=`<linearGradient id="mix${j}" gradientUnits="userSpaceOnUse" x1="${f1(x0-t[0]*hw)}" y1="${f1(y0-t[1]*hw)}" x2="${f1(x0+t[0]*hw)}" y2="${f1(y0+t[1]*hw)}"><stop offset="0" style="stop-color:${ba.c}"/><stop offset=".12" style="stop-color:${tint(ba)}"/><stop offset=".88" style="stop-color:${tint(bb)}"/><stop offset="1" style="stop-color:${bb.c}"/></linearGradient>`;
+ svg+=`<g class="mixbed" clip-path="url(#bedclip)"><title>Mixed bed: ${esc(ba.t)} and ${esc(bb.t)}</title><polygon points="${poly}" fill="url(#mix${j})"/><polygon points="${poly}" fill="url(#soil)"/></g>`;});
 // soft shadow cast by the hedge onto the beds
 svg+=`<circle cx="${C+4}" cy="${C+8}" r="482" fill="none" stroke="#163a1c" stroke-opacity=".32" stroke-width="22" filter="url(#soft6)" pointer-events="none"/>`;
 // gravel paths: shadowed edge, gravel, pebbles
