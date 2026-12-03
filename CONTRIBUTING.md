@@ -22,7 +22,7 @@ Where your plant grows (bed, path or centre) follows the rules below, the same f
 - **Event sourcing bed:** stores events, or builds on an event store.
 - **Paths:** covers two beds (a tree). **Centre:** its own Event Modeling tool that also builds slices and event-sourced code.
 - **Over the wall** (`"placement": "over-the-wall"`): neighbouring methods that don't support Event Modeling itself, and things that aren't event stores.
-- **Not planted** (`"placement": "not-planted"`): quiet tools and entries that couldn't be confirmed.
+- **Not planted** (`"placement": "not-planted"`): quiet tools and entries that couldn't be confirmed. They stay in the data but aren't shown.
 - **Seed packets** (`packets/`): text languages for writing an event model. A packet isn't a plant; `grows_in` names the plants it grows in. A packet lights up under the garden's filters on its own facts: `dcb: {"mark": true, "text": "…"}` only when the notation itself can write down DCB (tags, consistency boundaries), `ai`, and its licence; languages and databases go through the plants it grows in.
 
 ## A plant's fields
@@ -70,7 +70,7 @@ Start from `packets/_template.json`. A packet is a text notation for an event mo
 | `people`, `contact`, `news` | As for a plant; people are opt-in only |
 
 ## The gardener's notebook
-The notebook tab holds an explainer for each part of the stack (`notebook/chapters/`), the gardener's notes and the plants left unplanted. Each note is a Markdown file in `notebook/`, named with two digits for its place, like `11-my-note.md` (start from `notebook/_template.md`): a `# Title` line, then short paragraphs. `**bold**` and `[links](https://…)` work; HTML doesn't. Every note on the page has *Edit this note on GitHub*.
+The notebook tab holds an explainer for each part of the stack, one Markdown file each in `notebook/chapters/` (`event-modeling.md`, `vertical-slices.md`, `event-sourcing.md`): a `# Title` line, then paragraphs. `## Headings`, `- ` lists, `**bold**`, `*italic*`, `` `code` ``, ``` code blocks and `[links](https://…)` work; HTML doesn't. Every page has *Edit this page on GitHub*.
 
 ## Build and check
 ```sh
