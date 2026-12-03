@@ -76,7 +76,6 @@ def md(text):
             out.append(f'<h3>{_h.escape(para[3:].strip(), quote=False)}</h3>'); continue
         out.append(f'<p>{inline(para)}</p>')
     return ''.join(out)
-NOTES = [{'t': n['title'], 'h': md(n['body']), 'file': f} for f, n in notes if 'chapter' not in n]
 CHAP = {n['chapter']: (n['title'], md(n['body']), f) for f, n in notes if 'chapter' in n}
 
 CH_ORDER = [('event-modeling', 'modeling', 'Event modeling', '#cfe6c4'), ('vertical-slices', 'slices', 'Vertical slices', '#c9daf0'), ('event-sourcing', 'sourcing', 'Event sourcing', '#efd3bd')]
@@ -85,7 +84,7 @@ TABS = ''.join(f'<button type="button" role="tab" data-ch="{k}" aria-selected="{
 PAGES = '\n'.join(f'  <div class="bpage" data-ch="{k}"{"" if n == 0 else " hidden"}><h2>{_h.escape(CHAP[f][0])}</h2><div class="chap">{CHAP[f][1]}</div><a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/{CHAP[f][2]}" target="_blank" rel="noopener">✎ Edit this page on GitHub ↗</a></div>' for n, (f, k, t, col) in enumerate(CH_ORDER))
 js = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
 html = open(os.path.join(ROOT, 'page', 'wheel.html')).read()
-html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('/*NOTES*/[]', js(NOTES)).replace('<!--CHAPTER-TABS-->', TABS).replace('<!--CHAPTER-PAGES-->', PAGES)
+html = html.replace('/*DATA*/[]', js(D)).replace('/*FAM*/[]', js(families)).replace('/*PACK*/[]', js(PK)).replace('<!--CHAPTER-TABS-->', TABS).replace('<!--CHAPTER-PAGES-->', PAGES)
 open(os.path.join(ROOT, 'page', 'index.html'), 'w').write(html)
 
 planted = [p for p in D if not (p['o'] or p['wd'] or p['tn'])]

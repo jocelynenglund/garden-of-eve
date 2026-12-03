@@ -179,25 +179,8 @@ def load_and_check(root):
 
 
 def load_notes(root, out):
-    """The gardener's notebook: notebook/NN-name.md, a '# Title' line, then paragraphs (**bold** and [links](https://...))."""
+    """The notebook's explainers: notebook/chapters/<part>.md, a '# Title' line, then Markdown."""
     notes, d = [], os.path.join(root, 'notebook')
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        if f.startswith('_') or not f.endswith('.md'): continue
-        where = f'notebook/{f}'
-        if not re.match(r'^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$', f):
-            out.append(f'{where}: name it with two digits for its place and lowercase words, like "11-my-note.md"')
-        text = open(os.path.join(d, f), encoding='utf-8').read().strip()
-        lines = text.split('\n')
-        if not lines or not lines[0].startswith('# '):
-            out.append(f'{where}: start with a title line, like "# What I noticed"'); continue
-        body = '\n'.join(lines[1:]).strip()
-        if not body: out.append(f'{where}: the note has a title but no text')
-        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'^```.*?^```\s*$', '', body, flags=re.S | re.M))  # code may hold < (it is shown as text)
-        if '<' in prose: out.append(f'{where}: write plain Markdown, no HTML tags (code goes in ``` blocks)')
-        if body.count('```') % 2: out.append(f'{where}: a ``` code block is not closed')
-        for u in re.findall(r'\]\(([^)]*)\)', body):
-            if not is_link(u): out.append(f'{where}: link {u!r} should be a web address (https://...)')
-        notes.append((where, {'title': lines[0][2:].strip(), 'body': body}))
     cd = os.path.join(d, 'chapters')  # notebook/chapters/<name>.md: a notebook tab of its own
     for f in sorted(os.listdir(cd)) if os.path.isdir(cd) else []:
         if f.startswith('_') or not f.endswith('.md'): continue

@@ -171,7 +171,6 @@ dialog::backdrop{background:#0c1a0fa6;backdrop-filter:blur(3px)}
 .cratis{background:radial-gradient(700px 300px at 100% 0,#2f6b3966,transparent 70%),var(--deep);color:#eef5e9;border-radius:24px;padding:24px 26px;margin-bottom:16px;box-shadow:var(--shadow2)}
 .cratis h3{font:400 26px/1.15 'Young Serif',serif;margin:0 0 10px}.cratis p{margin:0 0 10px;color:#d5e5ce;max-width:80ch}.cratis p:last-child{margin:0}
 .cratis b{color:#fff}
-.wild{columns:2 300px;padding-left:18px;color:var(--soft)}.wild li{margin-bottom:4px;break-inside:avoid}.wild b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 .hint{display:none;font-size:14px;color:var(--soft);margin:6px 0 0;text-align:center}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.side{display:contents}#now{order:1}}
@@ -447,11 +446,9 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 
 <section class="band tabp" style="padding-top:18px" data-tab="notes" id="notebook" hidden><div class="wrap">
 <div class="book">
- <div class="btabs" role="tablist" aria-label="Notebook chapters"><!--CHAPTER-TABS--><button type="button" role="tab" data-ch="notes" aria-selected="false" tabindex="-1" style="--tc:#ddd8e6">Gardener's notes</button><button type="button" role="tab" data-ch="wild" aria-selected="false" tabindex="-1" style="--tc:#efdcb8">Not planted</button></div>
+ <div class="btabs" role="tablist" aria-label="Notebook chapters"><!--CHAPTER-TABS--></div>
  <div class="leaf">
 <!--CHAPTER-PAGES-->
-  <div class="bpage" data-ch="notes" hidden><h2>Gardener's notes</h2><p class="bsub">What the gardener noticed while planting. Each note is a Markdown file in <code>notebook/</code>: <a href="https://github.com/jocelynenglund/garden-of-eve/tree/main/notebook" target="_blank" rel="noopener">add or edit one on GitHub ↗</a></p><div class="notes" id="notes"></div></div>
-  <div class="bpage" data-ch="wild" hidden><h2>Not planted: quiet or couldn't confirm</h2><p class="bsub">Tools the gardener looked at but didn't plant. Each is a plant file with <code>"placement": "not-planted"</code>.</p><ul class="wild" id="wild"></ul></div>
  </div>
 </div>
 </div></section>
@@ -488,7 +485,6 @@ body.fs #roots .soilwrap{max-width:calc((100vh - 84px) * 1200 / 680);max-width:c
 const D=/*DATA*/[];
 const FAM=/*FAM*/[];
 const PK=/*PACK*/[];
-const NOTES=/*NOTES*/[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BEDS=[{k:'modeling',t:'Event modeling',c:'var(--b1)',hi:'var(--b1hi)',dot:'#6fae5f'},{k:'slices',t:'Vertical slices',c:'var(--b2)',hi:'var(--b2hi)',dot:'#4d86c4'},{k:'sourcing',t:'Event sourcing',c:'var(--b3)',hi:'var(--b3hi)',dot:'#cf7f4c'}];
 const SHORT={'Event Modeling (eventmodeling.org) + Miro template':'eventmodeling.org','Mermaid Event Modeling diagram':'Mermaid','eventsourcing (Python) + UmaDB':'eventsourcing + UmaDB','Other DCB-native stores/libs (long tail)':'DCB long tail','Apache Kafka (as event store)':'Kafka','Akka Persistence':'Akka','Message DB + Eventide':'Message DB','Equinox (+ Propulsion)':'Equinox'};
@@ -833,7 +829,6 @@ document.querySelectorAll('.chip[data-f]').forEach(c=>c.onclick=()=>{f[c.dataset
 document.querySelectorAll('.chip[data-bed]').forEach(c=>c.onclick=()=>{f.bed=f.bed===c.dataset.bed?null:c.dataset.bed;document.querySelectorAll('.chip[data-bed]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bed===f.bed));filt()});
 q.addEventListener('input',filt);
 // the gardener's notebook: notes from notebook/*.md, chapters behind index tabs
-document.getElementById('notes').innerHTML=NOTES.map(n=>`<div class="note"><h3>${esc(n.t)}</h3>${n.h}<a class="ed" href="https://github.com/jocelynenglund/garden-of-eve/edit/main/${esc(n.file)}" target="_blank" rel="noopener">✎ Edit this note on GitHub ↗</a></div>`).join('');
 {const B=[...document.querySelectorAll('.btabs [role=tab]')],ch=c=>{B.forEach(b=>{const on=b.dataset.ch===c;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});document.querySelectorAll('.bpage').forEach(p=>p.hidden=p.dataset.ch!==c)};
  B.forEach((b,k)=>{b.onclick=()=>ch(b.dataset.ch);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=B[(k+(e.key==='ArrowRight'?1:B.length-1))%B.length];n.focus();n.click()}}});}
 // two pages: the garden (with its soil and seed rack) and the directory with the gardener's notes
@@ -924,7 +919,6 @@ document.getElementById('notes').innerHTML=NOTES.map(n=>`<div class="note"><h3>$
 }
 filt();
 // not planted
-document.getElementById('wild').innerHTML=D.filter(p=>p.wd).map(p=>`<li><b>${esc(p.n)}</b>: ${esc(p.s)}</li>`).join('');
 
 {const byName=n=>D.findIndex(p=>p.n===n);
  const PAL=[['#b8403a','#f6d6c8'],['#3d7a3f','#dcecd2'],['#2f5f9e','#d6e2f2'],['#c4862b','#f6e5c2'],['#2b8584','#d0ece9'],['#7a4b8a','#eadcef']];
