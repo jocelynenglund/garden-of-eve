@@ -552,7 +552,7 @@ spokes.forEach(s=>{const n=s.trees.length;if(n>1){const want=o=>{const sib=inGar
   const slots=s.trees.map((_,j)=>j),side=j=>j%2?1:-1,out=new Array(n);const pref=s.trees.filter(o=>want(o));
   pref.forEach(o=>{const j=[...slots].reverse().find(j=>out[j]==null&&side(j)===want(o));if(j!=null)out[j]=o});
   s.trees.filter(o=>!out.includes(o)).forEach(o=>{out[out.findIndex((v,j)=>v==null&&j<n)]=o});s.trees=out;}
- s.trees.forEach((o,j)=>{const r=n<2?300:185+j*(250/(n-1));const side=n<2?0:(j%2?1:-1);const off=side*60;const [x0,y0]=pt(r,s.a);const rad=s.a*Math.PI/180;items.push({...o,x:x0+off*Math.cos(rad),y:y0+off*Math.sin(rad),kind:'tree'});});s.margin=104;});
+ s.trees.forEach((o,j)=>{const r=n<2?300:170+j*(290/(n-1));const side=n<2?0:(j%2?1:-1);const off=side*70;const [x0,y0]=pt(r,s.a);const rad=s.a*Math.PI/180;items.push({...o,x:x0+off*Math.cos(rad),y:y0+off*Math.sin(rad),kind:'tree'});});s.margin=104;});
 const marginAt=(ang)=>spokes.find(s=>Math.abs(((s.a-ang)%360+540)%360-180)<1).margin;
 const RINGS=[192,270,348,426],SP=118;
 BEDS.forEach((b,j)=>{const list=singles[j];const mL=marginAt(b.a0),mR=marginAt(b.a1);
