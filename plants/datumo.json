@@ -106,7 +106,7 @@
   ],
   "storage": [
     {
-      "via": "FACT",
+      "via": "Fact",
       "db": [
         "File system"
       ]
