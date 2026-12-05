@@ -4,7 +4,7 @@
     "sourcing"
   ],
   "placement": "garden",
-  "what": "dcb.events lists: TamarackDB (Go), Tephra (Rust), Opossum (C#), Fact (Elixir), factos (Gleam), collie/fairway/go-crablet (Go), sliceworkz eventstore (Java), @dcb-es/event-store (Kraken Tech), boundless (TS), FactStore (Kotlin), wwwision/dcb-eventstore, gember, backslash (PHP), kroniko (Ruby), Disintegrate, Happenstance, skilj (Rust), dcb-store-scala.",
+  "what": "dcb.events lists: TamarackDB (Go), Tephra (Rust), Opossum (C#), factos (Gleam), collie/fairway/go-crablet (Go), sliceworkz eventstore (Java), @dcb-es/event-store (Kraken Tech), boundless (TS), FactStore (Kotlin), wwwision/dcb-eventstore, gember, backslash (PHP), kroniko (Ruby), Disintegrate, Happenstance, skilj (Rust), dcb-store-scala.",
   "url": "https://dcb.events/resources/libraries/",
   "maintainer": "various",
   "family": "",

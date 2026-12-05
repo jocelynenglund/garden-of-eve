@@ -1,0 +1,80 @@
+{
+  "name": "Fact",
+  "beds": [
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "File-system event store database for Elixir: events are plain files on disk you can inspect with grep and jq. Streams with optimistic concurrency, DCB queries over event types, tags and event data fields with conditional appends, catch-up subscriptions, a write-ahead log, Merkle tamper detection and encryption at rest.",
+  "url": "https://github.com/evntd/fact",
+  "maintainer": "Evntd",
+  "family": "",
+  "ecosystem": "Elixir 1.14+, OTP 26+; embedded, files on disk, no database server",
+  "status": "active: v0.4.2 (18 Nov 2026)",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: implements the DCB specification and extends it with queries over event data fields; listed on dcb.events"
+  },
+  "ai": "",
+  "ai_kind": "",
+  "event_model_in_repo": "",
+  "event_modeling_native": false,
+  "integrations": "Pluggable encoders, storage layouts and ID generation (Seam Architecture); backup, restore and Merkle mix tasks",
+  "logo": "logos/fact.png",
+  "docs": {
+    "sourcing": [
+      {
+        "label": "Getting started",
+        "url": "https://fact.hexdocs.pm/getting-started.html"
+      },
+      {
+        "label": "Seam Architecture",
+        "url": "https://fact.hexdocs.pm/seam-architecture.html"
+      },
+      {
+        "label": "API reference",
+        "url": "https://fact.hexdocs.pm/api-reference.html"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Queries (Fact.QueryItem)",
+        "url": "https://fact.hexdocs.pm/Fact.QueryItem.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/evntd/fact",
+    "https://hex.pm/packages/fact",
+    "https://fact.hexdocs.pm/getting-started.html",
+    "https://dcb.events/resources/libraries/"
+  ],
+  "researched": "2026-12-04",
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/evntd/fact/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/evntd/fact/releases"
+    },
+    {
+      "label": "Hex",
+      "url": "https://hex.pm/packages/fact"
+    }
+  ],
+  "languages": [
+    "Elixir"
+  ],
+  "storage": [
+    "File system"
+  ],
+  "is_store": true
+}
