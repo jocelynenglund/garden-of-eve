@@ -1,0 +1,116 @@
+{
+  "name": "Datumo",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Opinionated event-sourcing framework for Elixir apps built from Event Modeling slices, on the FACT event store: each state change or state view is a small module, decided with a DCB append condition, its tests are the board's Given/When/Then scenarios, and architecture rules keep slices isolated. The event model is declared in code and compared with the board.",
+  "url": "https://github.com/ortegacmanuel/datumo",
+  "maintainer": "Manuel Ortega",
+  "family": "",
+  "ecosystem": "Elixir (Phoenix apps); FACT event store, files on disk, no database server",
+  "status": "early, active: v0.7.2 (2 Dec 2026); the API can change between minor versions until 1.0",
+  "licence": {
+    "class": "open",
+    "text": "MIT",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: each write slice declares its query (event types and tags); Datumo.Decide appends with a DCB append condition and retries if anything the decision read changed"
+  },
+  "ai": "The MIT Elixir·FACT build kit for eventmodelers.ai has your coding agent (Claude Code skills and a loop) build each board slice on Datumo; no AI in the framework itself",
+  "ai_kind": "agents",
+  "event_model_in_repo": "Yes: lib/<app>/model.ex declares chapters and slices in the board's words and is checked at compile time; each slice's scenarios live beside it; mix datumo.validate compares the model in code with a reference model written from the board.",
+  "event_modeling_native": true,
+  "integrations": "FACT; in-memory store for tests; Igniter installer; eventmodelers.ai through the Elixir·FACT build kit",
+  "logo": "",
+  "docs": {
+    "slices": [
+      {
+        "label": "Getting started",
+        "url": "https://datumo.hexdocs.pm/readme.html"
+      },
+      {
+        "label": "Write slices (StateChange)",
+        "url": "https://datumo.hexdocs.pm/Datumo.StateChange.html"
+      },
+      {
+        "label": "Read slices (StateView)",
+        "url": "https://datumo.hexdocs.pm/Datumo.StateView.html"
+      },
+      {
+        "label": "The model in code",
+        "url": "https://datumo.hexdocs.pm/Datumo.Model.html"
+      },
+      {
+        "label": "Scenarios",
+        "url": "https://datumo.hexdocs.pm/Datumo.Model.Scenarios.html"
+      },
+      {
+        "label": "Elixir·FACT build kit",
+        "url": "https://github.com/ortegacmanuel/eventmodelers-elixir-fact-kit"
+      },
+      {
+        "label": "Worked example: a lending library",
+        "url": "https://github.com/ortegacmanuel/eventmodelers-elixir-fact-library"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Store",
+        "url": "https://datumo.hexdocs.pm/Datumo.Store.html"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Decide (append condition)",
+        "url": "https://datumo.hexdocs.pm/Datumo.Decide.html"
+      },
+      {
+        "label": "Query",
+        "url": "https://datumo.hexdocs.pm/Datumo.Query.html"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/ortegacmanuel/datumo",
+    "https://hex.pm/packages/datumo",
+    "https://datumo.hexdocs.pm/readme.html",
+    "https://github.com/ortegacmanuel/eventmodelers-elixir-fact-kit"
+  ],
+  "researched": "2026-12-04",
+  "maintainer_checked": {
+    "who": "ortegacmanuel",
+    "date": "2026-12-04"
+  },
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/ortegacmanuel/datumo/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Changelog",
+      "url": "https://github.com/ortegacmanuel/datumo/blob/main/CHANGELOG.md"
+    },
+    {
+      "label": "Hex",
+      "url": "https://hex.pm/packages/datumo"
+    }
+  ],
+  "languages": [
+    "Elixir"
+  ],
+  "storage": [
+    {
+      "via": "Fact",
+      "db": [
+        "File system"
+      ]
+    }
+  ],
+  "is_store": false
+}
