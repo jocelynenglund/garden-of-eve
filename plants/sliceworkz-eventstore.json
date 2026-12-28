@@ -7,7 +7,7 @@
   "what": "Event store library for Java on PostgreSQL. Events carry tags; a decision reads the facts it needs across entities, and the append only succeeds if none of them changed (DCB). Typed streams, projections with bookmarks, upcasting of old events, crypto-shredding to erase personal data, and an importer to move events between stores. In-memory and JSON-file backends for tests and local development.",
   "url": "https://github.com/sliceworkz/eventstore",
   "maintainer": "Sliceworkz (Günther Van Roey)",
-  "family": "",
+  "family": "Sliceworkz",
   "ecosystem": "Java 21+; PostgreSQL 16+",
   "status": "active: v0.16.0 (13 Dec 2026), release candidate",
   "licence": {

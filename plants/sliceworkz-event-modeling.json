@@ -1,0 +1,87 @@
+{
+  "name": "Sliceworkz Event Modeling",
+  "beds": [
+    "slices",
+    "sourcing"
+  ],
+  "placement": "garden",
+  "what": "Java framework that turns an event model into running code, one slice per package: state changes, state views, automations and translations each have their own type. Every command is a DCB decision on the Sliceworkz EventStore. It handles the wiring, projections, retries and leader election, and has Given/When/Then helpers for testing slices.",
+  "url": "https://github.com/sliceworkz/eventmodeling",
+  "maintainer": "Sliceworkz (Günther Van Roey)",
+  "family": "Sliceworkz",
+  "ecosystem": "Java 21+; on the Sliceworkz EventStore",
+  "status": "active: v0.15.0 (28 Dec 2026), release candidate",
+  "licence": {
+    "class": "open",
+    "text": "LGPL-3.0",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": true,
+    "text": "yes: a command's events are only appended if none of the facts its decision models read have changed"
+  },
+  "ai": "",
+  "ai_kind": "",
+  "event_model_in_repo": "Partly: each slice is a package marked with its chapter, and its type (state change, state view, automation, translation) is derived from the code. There is no separate model file.",
+  "event_modeling_native": true,
+  "integrations": "Sliceworkz EventStore; read models in SQL",
+  "logo": "logos/sliceworkz-event-modeling.png",
+  "docs": {
+    "slices": [
+      {
+        "label": "Your first bounded context",
+        "url": "https://sliceworkz.github.io/eventmodeling/tutorials/your-first-bounded-context/"
+      },
+      {
+        "label": "Slice types",
+        "url": "https://sliceworkz.github.io/eventmodeling/reference/slice-types-and-members/"
+      },
+      {
+        "label": "Test slices",
+        "url": "https://sliceworkz.github.io/eventmodeling/how-to/test-slices/"
+      }
+    ],
+    "sourcing": [
+      {
+        "label": "Choosing a read model",
+        "url": "https://sliceworkz.github.io/eventmodeling/concepts/choosing-a-read-model/"
+      }
+    ],
+    "dcb": [
+      {
+        "label": "Commands and the consistency boundary",
+        "url": "https://sliceworkz.github.io/eventmodeling/concepts/commands-and-the-consistency-boundary/"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/sliceworkz/eventmodeling",
+    "https://sliceworkz.github.io/eventmodeling/",
+    "https://sliceworkz.com/open-source.html"
+  ],
+  "researched": "2026-12-28",
+  "contact": [
+    {
+      "label": "GitHub Issues",
+      "url": "https://github.com/sliceworkz/eventmodeling/issues"
+    }
+  ],
+  "news": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/sliceworkz/eventmodeling/releases"
+    }
+  ],
+  "languages": [
+    "Java"
+  ],
+  "storage": [
+    {
+      "via": "Sliceworkz EventStore",
+      "db": [
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "is_store": false
+}

@@ -35,5 +35,8 @@
   {"n":"kcap","parts":[],"note":"Formerly Capacitor (renamed Oct 2026): shared memory for coding agents, built on KurrentDB"}]},
  {"name":"the native web","offerings":[
   {"n":"EventSourcingDB","parts":["sourcing"],"planted":"EventSourcingDB","note":"Event store with DCB and an MCP server"},
-  {"n":"ESDM","parts":["modeling"],"planted":"ESDM (Event-Sourced Domain Modeling)","note":"YAML domain-model language kept in the repo"}]}
+  {"n":"ESDM","parts":["modeling"],"planted":"ESDM (Event-Sourced Domain Modeling)","note":"YAML domain-model language kept in the repo"}]},
+ {"name":"Sliceworkz","offerings":[
+  {"n":"Event Modeling","parts":["slices","sourcing"],"planted":"Sliceworkz Event Modeling","note":"LGPL-3.0: Java framework, one slice per package, every command a DCB decision"},
+  {"n":"EventStore","parts":["sourcing"],"planted":"Sliceworkz EventStore","note":"LGPL-3.0: Java event store on PostgreSQL, with DCB"}]}
 ]
