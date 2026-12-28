@@ -553,7 +553,7 @@ spokes.forEach(s=>{const n=s.trees.length;if(n>1){const want=o=>{const sib=inGar
   const slots=s.trees.map((_,j)=>j),side=j=>j%2?1:-1,out=new Array(n);const pref=s.trees.filter(o=>want(o));
   pref.forEach(o=>{const j=[...slots].reverse().find(j=>out[j]==null&&side(j)===want(o));if(j!=null)out[j]=o});
   s.trees.filter(o=>!out.includes(o)).forEach(o=>{out[out.findIndex((v,j)=>v==null&&j<n)]=o});s.trees=out;}
- s.trees.forEach((o,j)=>{const r=n<2?300:170+j*(290/(n-1));const side=n<2?0:(j%2?1:-1);const off=side*70;const [x0,y0]=pt(r,s.a);const rad=s.a*Math.PI/180;items.push({...o,x:x0+off*Math.cos(rad),y:y0+off*Math.sin(rad),kind:'tree'});});s.margin=104;});
+ s.trees.forEach((o,j)=>{const r=n<2?300:170+j*(290/(n-1));const side=n<2?0:(j%2?1:-1);const off=side*70;const [x0,y0]=pt(r,s.a);const rad=s.a*Math.PI/180;items.push({...o,x:x0+off*Math.cos(rad),y:y0+off*Math.sin(rad),kind:'tree',sa:s.a});});s.margin=104;});
 const marginAt=(ang)=>spokes.find(s=>Math.abs(((s.a-ang)%360+540)%360-180)<1).margin;
 const RINGS=[192,270,348,426],SP=118;
 BEDS.forEach((b,j)=>{const list=singles[j];const mL=marginAt(b.a0),mR=marginAt(b.a1);
@@ -576,20 +576,32 @@ BEDS.forEach((b,j)=>{const list=singles[j];const mL=marginAt(b.a0),mR=marginAt(b
    const [x,y]=pt(r,sp.a+sideSign*d/r*180/Math.PI);items.push({...o,x,y,ax:x,ay:y,kind:'plant',bed,grove:g.fm});});});}
 const words=s=>{if(s.length<=13)return [s];const cut=[...s.matchAll(/[ .]/g)].map(m=>m.index).sort((x,y)=>Math.abs(x-s.length/2)-Math.abs(y-s.length/2))[0];return cut==null?[s]:[s.slice(0,cut).trim(),s.slice(cut+(s[cut]===' '?1:0)).trim()]};
 // relax: push overlapping plants apart, keep each inside its bed
-{const box=o=>{const R=o.kind==='tree'?27:25,lines=words(short(o.p));const lw=Math.max(...lines.map(s=>s.length))*9.6;return {w:Math.max(2*R+20,lw+8),top:R+12,bot:R+16+lines.length*19}};
+{const box=o=>{const R=o.kind==='tree'?27:25,lines=words(short(o.p));const lw=Math.max(...lines.map(s=>s.length))*9;return {w:Math.max(2*R+20,lw+8),top:R+12,bot:R+16+lines.length*19}};
  items.forEach(o=>o.bx=box(o));
  const ang=(x,y)=>(Math.atan2(x-C,-(y-C))*180/Math.PI+360)%360;
- const clamp=o=>{if(o.kind!=='plant')return;const b=o.bed;let r=Math.hypot(o.x-C,o.y-C);r=Math.min(432,Math.max(185,r));
+ const clampTree=o=>{const t=o.sa*Math.PI/180,dx=o.x-C,dy=o.y-C;
+  const off=Math.max(-105,Math.min(105,dx*Math.cos(t)+dy*Math.sin(t)));let along=dx*Math.sin(t)-dy*Math.cos(t);
+  along=Math.min(Math.sqrt(462**2-off**2),Math.max(Math.sqrt(192**2-off**2),along));
+  o.x=C+along*Math.sin(t)+off*Math.cos(t);o.y=C-along*Math.cos(t)+off*Math.sin(t)};
+ const clamp=o=>{if(o.kind==='tree')return clampTree(o);if(o.kind!=='plant')return;const b=o.bed;let r=Math.hypot(o.x-C,o.y-C);r=Math.min(432,Math.max(185,r));
   let a=ang(o.x,o.y);let a0=((b.a0%360)+360)%360;let rel=((a-a0)%360+360)%360;if(rel>(b.a1-b.a0)+ (360-(b.a1-b.a0))/2)rel-=360;
   const mL=(marginAt(b.a0)+o.bx.w/2-30)/r*180/Math.PI,mR=(marginAt(b.a1)+o.bx.w/2-30)/r*180/Math.PI;rel=Math.min(b.a1-b.a0-mR,Math.max(mL,rel));
   [o.x,o.y]=pt(r,a0+rel);};
- for(let it=0;it<400;it++){let moved=0;
-  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j];if(A.kind!=='plant'&&B.kind!=='plant')continue;
+ // Start 0 is the plain layout, the others nudge every plant a little; the calmest result wins. The same start always gives
+ // the same garden. KNOWN starts are tried first: they settle today's plants at once, so the search only runs after planting.
+ const KNOWN=[312],TRIES=[...KNOWN,...Array.from({length:60},(_,k)=>k)];
+ const start=items.map(o=>[o.x,o.y]);let best=null,sd=1;const nudge=()=>((sd=(sd*16807)%2147483647)/2147483647-.5)*90;
+ for(const run of TRIES){if(best&&best.touch===0)break;let touch=0;sd=run*48271+1;for(let k=0;k<3;k++)nudge();
+ items.forEach((o,i)=>{[o.x,o.y]=start[i];if(run){o.x+=nudge();o.y+=nudge();clamp(o)}});
+ for(let it=0;it<240;it++){let moved=0;touch=0;
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j];
    const ox=Math.min(A.x+A.bx.w/2,B.x+B.bx.w/2)-Math.max(A.x-A.bx.w/2,B.x-B.bx.w/2)+4;
    const oy=Math.min(A.y+A.bx.bot,B.y+B.bx.bot)-Math.max(A.y-A.bx.top,B.y-B.bx.top)+4;
-   if(ox>0&&oy>0){moved++;const mv=o=>o.kind!=='plant'?0:o.grove?1:2;const ma=mv(A),mb=mv(B);const fa=ma===mb?.5:ma>mb?1:0,fb=1-fa;
+   if(ox>0&&oy>0){moved++;touch+=Math.min(ox,oy)>.5?Math.min(ox,oy):0;const mv=o=>o.kind!=='plant'?0:o.grove?1:2; /* two trees share the push; a tree doesn't move for a plant */const ma=mv(A),mb=mv(B);const fa=ma===mb?.5:ma>mb?1:0,fb=1-fa;
     if(ox<oy){const s=A.x<B.x?-1:1;A.x+=s*ox*fa;B.x-=s*ox*fb}else{const s=A.y<B.y?-1:1;A.y+=s*oy*fa;B.y-=s*oy*fb}}}
-  items.forEach(clamp);if(it<160)items.forEach(o=>{if(o.grove){o.x+=(o.ax-o.x)*.2;o.y+=(o.ay-o.y)*.2}});if(!moved&&it>=160)break;}
+  items.forEach(clamp);if(it<160)items.forEach(o=>{if(o.grove){o.x+=(o.ax-o.x)*.2;o.y+=(o.ay-o.y)*.2}});if(!touch&&it>=160)break;}
+ if(!best||touch<best.touch)best={touch,xy:items.map(o=>[o.x,o.y])};}
+ items.forEach((o,i)=>{[o.x,o.y]=best.xy[i]});
 }
 // over the wall: slots in the corners outside the hedge, each beside its own bed
 const SLOTS={modeling:[[75,-62],[-30,48],[830,-48],[960,22]],slices:[[1010,870],[870,1030],[1040,700]],sourcing:[[30,990],[-40,820],[180,1075]]};
