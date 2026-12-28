@@ -9,6 +9,7 @@
   "maintainer": "Spring team (Broadcom)",
   "family": "",
   "ecosystem": "Java/Spring",
+  "languages": ["Java", "Kotlin"],
   "status": "active (2.2.0)",
   "licence": {
     "class": "open",
