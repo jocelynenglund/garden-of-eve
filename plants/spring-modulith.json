@@ -3,12 +3,13 @@
   "beds": [
     "slices"
   ],
-  "placement": "over-the-wall",
-  "what": "Spring project for modular monoliths: application modules ('functional slices') that talk via events, with an event publication registry. Not event sourcing.",
+  "placement": "garden",
+  "what": "Spring project for modular monoliths: divides a Spring Boot app into application modules, each a unit of functionality with its own API and hidden internals, and checks that they respect each other's boundaries. Modules talk via events, with a publication registry for reliable delivery. How small a module is, up to one slice, is your choice. Not event sourcing.",
   "url": "https://spring.io/projects/spring-modulith",
   "maintainer": "Spring team (Broadcom)",
   "family": "",
   "ecosystem": "Java/Spring",
+  "languages": ["Java", "Kotlin"],
   "status": "active (2.2.0)",
   "licence": {
     "class": "open",
@@ -38,10 +39,12 @@
   },
   "sources": [
     "https://spring.io/projects/spring-modulith",
+    "https://docs.spring.io/spring-modulith/reference/fundamentals.html",
+    "https://docs.spring.io/spring-modulith/reference/verification.html",
     "https://docs.spring.io/spring-modulith/reference/events.html",
     "https://heise.de/-11180592"
   ],
-  "researched": "2026-12-02",
+  "researched": "2026-12-28",
   "contact": [
     {
       "label": "Community",
