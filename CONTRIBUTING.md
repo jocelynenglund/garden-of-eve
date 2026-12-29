@@ -79,5 +79,6 @@ The notebook tab holds an explainer for each part of the stack, one Markdown fil
 python3 -I tools/validate.py     # checks the data and says what to fix, in plain words
 python3 -I page/build.py         # writes page/index.html; open it in a browser
 npm ci && npm run check          # the page in Chrome at desktop, dark and phone sizes
+npm run layout                   # only if labels overlap after planting: finds a clean arrangement, then build again
 ```
 The same checks run on every pull request. Don't commit `page/index.html`: it is built after merge and published to GitHub Pages.

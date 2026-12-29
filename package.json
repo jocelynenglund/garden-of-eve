@@ -5,7 +5,8 @@
   "scripts": {
     "validate": "python3 -I tools/validate.py",
     "build": "python3 -I page/build.py",
-    "check": "node tools/check.mjs"
+    "check": "node tools/check.mjs",
+    "layout": "node tools/layout.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.49.0"
