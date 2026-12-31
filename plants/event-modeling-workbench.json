@@ -1,0 +1,52 @@
+{
+  "name": "Event Modeling Workbench",
+  "beds": [
+    "modeling"
+  ],
+  "placement": "garden",
+  "what": "An Event Modeling board that runs entirely in your browser: draw screens, commands, events and views with sample data and Given/When/Then, let the analyzer point out information with no source, and step back through the model's history. From the creator of Event Modeling.",
+  "url": "https://eventmodeling.ai/",
+  "maintainer": "Adam Dymitruk (creator of Event Modeling)",
+  "family": "",
+  "ecosystem": "Web (Rust + WebAssembly); models stay in the browser's storage",
+  "status": "active: last change 27 Dec 2026; no version numbers",
+  "licence": {
+    "class": "none",
+    "text": "free to use in the browser, code public on GitHub",
+    "unconfirmed": false
+  },
+  "dcb": {
+    "mark": false,
+    "text": "n/a"
+  },
+  "ai": "A chat that edits the model with your own LLM key or a local Ollama, and an MCP server so your own agent can read and change the board",
+  "ai_kind": "both",
+  "event_model_in_repo": "Yes: a model can be written and imported as a text file (EMD.md)",
+  "event_modeling_native": true,
+  "integrations": "MCP agents (Antigravity, Hermes); Ollama, OpenAI-compatible, Anthropic and Gemini APIs",
+  "logo": "",
+  "docs": {
+    "modeling": [
+      {
+        "label": "How it works (README)",
+        "url": "https://github.com/adymitruk/event-model-diagram-maker"
+      },
+      {
+        "label": "Read-only viewer",
+        "url": "https://eventmodeling.ai/emd/"
+      }
+    ]
+  },
+  "sources": [
+    "https://eventmodeling.ai/",
+    "https://github.com/adymitruk/event-model-diagram-maker",
+    "https://github.com/adymitruk/emd-module-ai",
+    "https://github.com/adymitruk/emd-module-mcp"
+  ],
+  "researched": "2026-12-31",
+  "contact": [],
+  "news": [],
+  "languages": [],
+  "storage": [],
+  "is_store": false
+}
