@@ -589,7 +589,7 @@ const words=s=>{if(s.length<=13)return [s];const cut=[...s.matchAll(/[ .]/g)].ma
   [o.x,o.y]=pt(r,a0+rel);};
  // Every START gives its own arrangement, always the same one: 0 is the plain layout, the others first nudge each plant a little.
  // Planted something and labels touch? `npm run layout` finds a START that passes the garden check.
- const START=162;let sd=START*48271+1;const nudge=()=>((sd=(sd*16807)%2147483647)/2147483647-.5)*90;for(let k=0;k<3;k++)nudge();
+ const START=0;let sd=START*48271+1;const nudge=()=>((sd=(sd*16807)%2147483647)/2147483647-.5)*90;for(let k=0;k<3;k++)nudge();
  if(START)items.forEach(o=>{o.x+=nudge();o.y+=nudge();clamp(o)});
  for(let it=0;it<240;it++){let moved=0,touch=0;
   for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j];
